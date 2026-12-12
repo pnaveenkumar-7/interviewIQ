@@ -12,11 +12,13 @@ receive fixes.
 
 Use one of these private channels:
 
-1. Open a private **GitHub Security Advisory** for this repository:
-   <https://github.com/pnaveenkumar-7/interviewiq/security/advisories/new>
-   (available once the repository is public).
+1. Use **GitHub private vulnerability reporting** for this repository: open the
+   *Security* tab, choose *Report a vulnerability*, and submit a private
+   **GitHub Security Advisory**
+   (<https://github.com/pnaveenkumar-7/interviewIQ/security/advisories/new>;
+   available once the repository is public and private reporting is enabled).
 2. If advisories are not available, email the maintainer at
-   **[INSERT SECURITY CONTACT EMAIL]**.
+   **`<YOUR PROJECT EMAIL HERE>`**.
 
 Include enough detail to reproduce the issue:
 
