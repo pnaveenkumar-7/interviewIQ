@@ -632,13 +632,17 @@ def test_batch_double_request_does_not_duplicate_scores(app, seeded_db):
         assert Score.query.filter_by(answer_id=ans1.id).count() == 1
 
 
-def test_evaluate_session_endpoint(client, seeded_db, app):
+def test_evaluate_session_endpoint(client, seeded_db, app, monkeypatch):
     """
     Test the POST /interview/session/<id>/evaluate-session AJAX endpoint:
     - Requires CSRF token and login.
     - Evaluates all session answers in one call using mock client.
     - Returns JSON status 'ok' and overall score.
     """
+    # The route only calls the evaluator when a key is configured. Pin a
+    # placeholder key so the test never depends on a developer's local .env.
+    monkeypatch.setitem(app.config, "GEMINI_API_KEY", "test-key")
+
     with app.app_context():
         user = User(name="Endpoint User", email="endpoint_user@test.com", role="student")
         user.set_password("Password123")
