@@ -18,7 +18,7 @@ Use one of these private channels:
    (<https://github.com/pnaveenkumar-7/interviewIQ/security/advisories/new>;
    available once the repository is public and private reporting is enabled).
 2. If advisories are not available, email the maintainer at
-   <YOUR EMAIL>.
+   naveenkumarp244@gmail.com.
 
 Include enough detail to reproduce the issue:
 
