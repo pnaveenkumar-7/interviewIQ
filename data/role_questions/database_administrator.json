@@ -1,0 +1,405 @@
+[
+  {
+    "text": "What is a relational database, and how are tables, rows, and columns organized?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "clarity",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "rdbms",
+      "sql",
+      "fundamentals"
+    ]
+  },
+  {
+    "text": "Explain the difference between a primary key, a unique key, and a foreign key.",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "keys",
+      "constraints",
+      "schema"
+    ]
+  },
+  {
+    "text": "What is the difference between INNER JOIN, LEFT JOIN, and RIGHT JOIN in SQL?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "joins",
+      "sql",
+      "queries"
+    ]
+  },
+  {
+    "text": "Explain the difference between DELETE, TRUNCATE, and DROP commands in SQL.",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "ddl",
+      "dml",
+      "sql"
+    ]
+  },
+  {
+    "text": "What is a database view, and when is it useful?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "clarity",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "views",
+      "sql",
+      "abstraction"
+    ]
+  },
+  {
+    "text": "Explain the difference between WHERE and HAVING clauses in a SQL query.",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "where",
+      "having",
+      "aggregation"
+    ]
+  },
+  {
+    "text": "What is database normalization, and why do we aim for First, Second, and Third Normal Form?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "normalization",
+      "schema-design",
+      "rdbms"
+    ]
+  },
+  {
+    "text": "What is an index in a database, and how does it speed up SELECT queries?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "indexes",
+      "performance",
+      "sql"
+    ]
+  },
+  {
+    "text": "Explain what SQL NULL means and how IS NULL differs from an empty string.",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "clarity",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "null",
+      "sql",
+      "data-types"
+    ]
+  },
+  {
+    "text": "What is a stored procedure, and what are its advantages over plain ad-hoc queries?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "relevance",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "stored-procedures",
+      "sql",
+      "maintainability"
+    ]
+  },
+  {
+    "text": "Explain the difference between OLTP and OLAP database workloads.",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "oltp",
+      "olap",
+      "architecture"
+    ]
+  },
+  {
+    "text": "Why are regular database backups critical, and what is the difference between full and incremental backups?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "backups",
+      "recovery",
+      "dba"
+    ]
+  },
+  {
+    "text": "Explain the ACID properties of database transactions with a banking example.",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "acid",
+      "transactions",
+      "consistency"
+    ]
+  },
+  {
+    "text": "What is a deadlock in a database, and how can a DBA detect and resolve it?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "deadlock",
+      "locking",
+      "concurrency"
+    ]
+  },
+  {
+    "text": "How do you use EXPLAIN or an execution plan to optimize a slow SQL query?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "explain",
+      "query-tuning",
+      "performance"
+    ]
+  },
+  {
+    "text": "Explain the trade-off of having too many indexes on a write-heavy table.",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "clarity",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "indexes",
+      "writes",
+      "trade-offs"
+    ]
+  },
+  {
+    "text": "What is the difference between clustered and non-clustered indexes?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "clustered-index",
+      "b-tree",
+      "internals"
+    ]
+  },
+  {
+    "text": "Explain database replication and how primary-replica setups improve read scalability and failover.",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "replication",
+      "high-availability",
+      "failover"
+    ]
+  },
+  {
+    "text": "What are transaction isolation levels, and what anomalies like dirty reads do they prevent?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "isolation-levels",
+      "concurrency",
+      "acid"
+    ]
+  },
+  {
+    "text": "When would you choose denormalization or table partitioning in a large database?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "relevance",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "partitioning",
+      "denormalization",
+      "scaling"
+    ]
+  },
+  {
+    "text": "How do you test a database backup to make sure disaster recovery actually works?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "disaster-recovery",
+      "backups",
+      "rpo-rto"
+    ]
+  },
+  {
+    "text": "Explain how role-based access control and encryption at rest protect sensitive database tables.",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "rbac",
+      "encryption",
+      "security"
+    ]
+  },
+  {
+    "text": "What is connection pooling, and why is it important for high-traffic web applications?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "clarity",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "connection-pooling",
+      "performance",
+      "architecture"
+    ]
+  },
+  {
+    "text": "How does SQL differ from NoSQL databases like MongoDB, and when would you pick each?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "sql",
+      "nosql",
+      "architecture"
+    ]
+  },
+  {
+    "text": "How would you diagnose and resolve a sudden p99 latency spike in a production database administrator system?",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Correlate metrics, distributed traces, and slow logs\nCheck resource saturation (CPU, memory, I/O, locks)\nIsolate recent deploys or traffic pattern shifts\nApply targeted mitigation and add regression alerts",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "database_administrator",
+      "architecture"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "Explain a critical security or data-integrity failure mode in database administrator systems and how to prevent it.",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "completeness",
+    "ideal_points": "Identify the concrete threat vector or race condition\nExplain blast radius and detection signals\nImplement defense-in-depth validation and least privilege\nVerify recovery with automated tests",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "database_administrator",
+      "architecture"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "How do you design database administrator workflows for high availability, graceful degradation, and zero-downtime rollouts?",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "clarity",
+    "ideal_points": "Eliminate single points of failure with health checks\nUse circuit breakers, timeouts, and safe fallbacks\nDeploy backward-compatible schema and canary rollouts\nMonitor error budgets and automate rollback",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "database_administrator",
+      "architecture"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "What key architectural trade-offs do you evaluate when scaling a database administrator solution by 10x?",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "relevance",
+    "ideal_points": "Clarify read/write ratio and consistency requirements\nIdentify the primary bottleneck before optimizing\nCompare horizontal scaling, caching, and async queues\nQuantify operational complexity vs latency gains",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "database_administrator",
+      "architecture"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "Write an SQL query to find the second highest distinct salary from an Employees table, returning NULL if none exists.",
+    "type": "coding",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Use DISTINCT salaries ordered descending\nUse OFFSET 1 LIMIT 1 or MAX less than MAX\nReturn NULL when fewer than two distinct salaries\nAvoid failing on duplicate top salaries",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "sql",
+      "queries"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "Write an SQL query to detect duplicate email addresses in a Users table along with their occurrence counts.",
+    "type": "coding",
+    "difficulty": "easy",
+    "dimension_tag": "completeness",
+    "ideal_points": "GROUP BY lowercased or raw email column\nFilter with HAVING COUNT(*) > 1\nOrder by count descending\nHandle NULL emails appropriately",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "sql",
+      "data-integrity"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "Write an SQL query using a window function to compute a running 7-day total of daily order revenue.",
+    "type": "coding",
+    "difficulty": "medium",
+    "dimension_tag": "clarity",
+    "ideal_points": "Aggregate revenue per day first if needed\nUse SUM(revenue) OVER (ORDER BY day ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)\nOrder output chronologically\nHandle days cleanly",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "sql",
+      "window-functions"
+    ],
+    "source": "bank"
+  }
+]

@@ -1,0 +1,19 @@
+﻿answer_id,interview_type,simulated_tier,relevance,clarity,completeness,technical_accuracy,communication,improvement_tip
+1,technical,Strong,10,9,9,10,9,"To reach a 10/10, briefly mention memory allocation differences or that tuples can be used as dictionary keys."
+2,technical,Average,9,9,8,9,9,"To achieve a 10/10, briefly mention how passing mutable objects to functions can lead to side effects due to reference sharing."
+3,technical,Weak,10,9,8,10,9,"Mention the specific Python module used for this purpose, such as importing the copy module and using copy.copy() versus copy.deepcopy()."
+4,technical,Strong,10,9,9,9,9,"To achieve a perfect score, add a brief real-world code example or analogy for each pillar to demonstrate practical application."
+5,technical,Average,10,9,8,10,9,Add a quick code example or real-world analogy for both method overloading and method overriding to achieve a top-tier score.
+6,technical,Weak,8,8,7,9,8,"To achieve a top score, mention inheritance rules (single vs multiple) and the underlying design intent such as 'is-a' versus 'can-do'."
+7,technical,Strong,10,9,9,10,9,"To reach a 10/10, briefly mention the SQL query execution order to explicitly touch upon why WHERE executes before HAVING."
+8,technical,Average,10,9,9,9,9,"To reach a top-tier score, mention that a table can have multiple unique keys but only one primary key."
+9,technical,Weak,9,8,7,8,8,Explicitly define what each specific JOIN returns rather than grouping them together to demonstrate thorough technical understanding.
+10,technical,Strong,10,10,10,10,10,"Your answer is already comprehensive and accurate; to reach an even higher standard in advanced system design discussions, you could briefly mention the role of CDNs and load balancers during the server response phase."
+11,HR,Strong,10,9,9,N/A,9,"To reach a 10/10, briefly mention a specific academic achievement or GPA to further strengthen your introductory pitch."
+12,HR,Average,9,9,8,N/A,9,"To reach a top-tier score, mention a specific childhood experience, high school project, or specific technology that initially sparked your passion for computing."
+13,HR,Weak,7,8,5,N/A,8,"Include a brief, specific example from a course or academic project where you applied your Java skills and demonstrated your perseverance."
+14,HR,Strong,9,9,9,N/A,9,"Quantify your progress slightly more, such as mentioning the frequency of your presentations or a specific milestone achieved."
+15,behavioral,Strong,9,9,9,N/A,9,"To achieve a 10/10, briefly mention how you resolved a specific conflict or disagreement within the team during the collaboration phase."
+16,behavioral,Average,10,9,9,N/A,9,"To reach a 10, briefly mention how you followed up later to ensure they retained the concept during exams."
+17,behavioral,Weak,9,8,8,N/A,8,"To achieve a top score, structure your response using the STAR method explicitly and elaborate more on the specific prioritization and planning steps you took to deliver the project on time."
+18,behavioral,Strong,10,10,10,N/A,10,"To reach an absolute 10/10, briefly mention a specific quantifiable metric or challenge overcome during the deployment phase, such as handling API rate limits."

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Face Scan Verification{% endblock %}
+
+{% block content %}
+<div class="auth-shell">
+  <div class="card" style="max-width: 520px; margin: 2rem auto; text-align: center; padding: 2rem;">
+    <div style="display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%; background: rgba(59, 130, 246, 0.1); color: var(--primary); font-size: 2rem; margin-bottom: 1rem;">
+      📷
+    </div>
+    <h1 class="card-title" style="font-size: 1.5rem; margin-bottom: 0.5rem;">
+      {% if face_enrolled %}Face Scan Verification{% else %}Register Face for Interview{% endif %}
+    </h1>
+    <p class="card-subtitle" style="margin-bottom: 1.5rem;">
+      {% if face_enrolled %}
+        Look directly into the camera to verify your identity. Only a matching face will unlock your interview.
+      {% else %}
+        Please center your face to register your biometric face scan before beginning your interview.
+      {% endif %}
+    </p>
+
+    <!-- Camera / Biometric Scan Frame -->
+    <div style="position: relative; width: 100%; max-width: 380px; margin: 0 auto 1.25rem; border-radius: 12px; overflow: hidden; background: #0f172a; box-shadow: 0 4px 20px rgba(0,0,0,0.15); min-height: 280px; display: flex; align-items: center; justify-content: center;">
+      <video id="face-video" autoplay playsinline muted style="width: 100%; height: 100%; object-fit: cover; display: none;"></video>
+      <canvas id="face-canvas" hidden></canvas>
+
+      <!-- Placeholder before camera activates -->
+      <div id="camera-loading" style="color: #94a3b8; font-size: 0.9rem; padding: 2rem; text-align: center;">
+        <div style="margin-bottom: 0.75rem; font-size: 1.5rem;">📹</div>
+        Starting camera...<br>
+        <small style="color: #64748b;">Please allow camera permission in your browser.</small>
+      </div>
+
+      <!-- Biometric Scanning Target Overlay -->
+      <div id="scan-overlay" style="display: none; position: absolute; inset: 0; pointer-events: none; border: 2px dashed rgba(59, 130, 246, 0.6); border-radius: 12px;">
+        <div style="position: absolute; top: 10%; left: 18%; right: 18%; bottom: 10%; border: 2px solid rgba(59, 130, 246, 0.85); border-radius: 50%; box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);"></div>
+      </div>
+    </div>
+
+    <!-- Status message -->
+    <p id="capture-status" style="font-size: 0.875rem; color: var(--text-muted); min-height: 24px; margin-bottom: 1.25rem;">
+      Initializing camera...
+    </p>
+
+    <!-- Form -->
+    <form id="face-form" method="POST" action="{{ url_for('onboarding.verify_identity', next=next_url) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="action" value="{% if face_enrolled %}face_verify{% else %}enroll_face{% endif %}">
+      <input type="hidden" name="face_image_data" id="face-image-data">
+
+      <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+        <button type="button" class="btn btn-outline" id="restart-camera-btn" style="display: none;">
+          Retry Camera
+        </button>
+        <button type="button" class="btn btn-primary" id="scan-face-btn" disabled style="padding: 0.75rem 1.75rem; font-size: 1rem; font-weight: 600;">
+          {% if face_enrolled %}
+            🔍 Scan &amp; Verify Face
+          {% else %}
+            📸 Register Face &amp; Start Interview
+          {% endif %}
+        </button>
+      </div>
+    </form>
+
+    <div style="margin-top: 1.5rem; font-size: 0.75rem; color: var(--text-muted); border-top: 1px solid var(--border-color); padding-top: 1rem;">
+      🔒 <strong>Biometric Security:</strong> Live face scanning prevents unauthorized proxy interviews. If your face does not match the registered profile, the interview will not start.
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/onboarding_camera.js') }}" defer></script>
+{% endblock %}

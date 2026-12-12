@@ -1,0 +1,406 @@
+[
+  {
+    "text": "What is cloud computing, and how do IaaS, PaaS, and SaaS models differ?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "clarity",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "cloud",
+      "iaas",
+      "paas",
+      "saas"
+    ]
+  },
+  {
+    "text": "Explain what a virtual machine is and how it differs from a Docker container.",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "docker",
+      "containers",
+      "vm"
+    ]
+  },
+  {
+    "text": "What is CI/CD, and why is it important in modern software delivery?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "ci-cd",
+      "automation",
+      "devops"
+    ]
+  },
+  {
+    "text": "What is the purpose of a Dockerfile, and what are some common instructions inside it?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "dockerfile",
+      "docker",
+      "images"
+    ]
+  },
+  {
+    "text": "Explain what Git branching is and how pull requests support team collaboration.",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "clarity",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "git",
+      "branching",
+      "workflow"
+    ]
+  },
+  {
+    "text": "What is SSH, and how do key-based logins improve server security over passwords?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "ssh",
+      "linux",
+      "security"
+    ]
+  },
+  {
+    "text": "Explain basic Linux file permissions like read, write, and execute using chmod.",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "linux",
+      "permissions",
+      "chmod"
+    ]
+  },
+  {
+    "text": "What is a load balancer, and why do cloud applications use one?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "relevance",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "load-balancer",
+      "availability",
+      "networking"
+    ]
+  },
+  {
+    "text": "What is DNS, and what happens when a user types a domain name in a browser?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "clarity",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "dns",
+      "networking",
+      "web"
+    ]
+  },
+  {
+    "text": "Explain the difference between vertical scaling and horizontal scaling in the cloud.",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "scaling",
+      "cloud",
+      "architecture"
+    ]
+  },
+  {
+    "text": "What is object storage like Amazon S3, and how does it differ from block storage?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "s3",
+      "storage",
+      "aws"
+    ]
+  },
+  {
+    "text": "What is an environment variable, and why should secrets not be hardcoded in source code?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "secrets",
+      "env",
+      "security"
+    ]
+  },
+  {
+    "text": "How do you design a CI/CD pipeline with build, automated test, and deployment stages?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "ci-cd",
+      "pipeline",
+      "testing"
+    ]
+  },
+  {
+    "text": "Explain what Infrastructure as Code is and how tools like Terraform manage cloud resources.",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "iac",
+      "terraform",
+      "automation"
+    ]
+  },
+  {
+    "text": "How do Docker volumes work, and why are they needed for stateful containers?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "docker",
+      "volumes",
+      "storage"
+    ]
+  },
+  {
+    "text": "Explain the core components of Kubernetes such as Pods, Services, and Deployments.",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "kubernetes",
+      "pods",
+      "orchestration"
+    ]
+  },
+  {
+    "text": "What is a reverse proxy like Nginx, and how does it help in production deployments?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "clarity",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "nginx",
+      "reverse-proxy",
+      "deployment"
+    ]
+  },
+  {
+    "text": "How do blue-green and rolling deployments reduce downtime during releases?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "deployment",
+      "zero-downtime",
+      "devops"
+    ]
+  },
+  {
+    "text": "Explain the principle of least privilege in cloud IAM roles and policies.",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "iam",
+      "security",
+      "cloud"
+    ]
+  },
+  {
+    "text": "What is the difference between a public subnet and a private subnet in a VPC?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "vpc",
+      "networking",
+      "subnets"
+    ]
+  },
+  {
+    "text": "How do monitoring, logs, and alerts work together to troubleshoot a failing service?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "monitoring",
+      "logging",
+      "observability"
+    ]
+  },
+  {
+    "text": "Explain what health checks and auto-scaling groups do when traffic spikes.",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "relevance",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "autoscaling",
+      "health-check",
+      "reliability"
+    ]
+  },
+  {
+    "text": "How do multi-stage Docker builds reduce container image size and improve security?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "docker",
+      "optimization",
+      "security"
+    ]
+  },
+  {
+    "text": "What steps would you take if a production deployment starts returning 502 Bad Gateway errors?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "debugging",
+      "502",
+      "incident-response"
+    ]
+  },
+  {
+    "text": "How would you diagnose and resolve a sudden p99 latency spike in a production cloud devops associate system?",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Correlate metrics, distributed traces, and slow logs\nCheck resource saturation (CPU, memory, I/O, locks)\nIsolate recent deploys or traffic pattern shifts\nApply targeted mitigation and add regression alerts",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "cloud_devops_associate",
+      "architecture"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "Explain a critical security or data-integrity failure mode in cloud devops associate systems and how to prevent it.",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "completeness",
+    "ideal_points": "Identify the concrete threat vector or race condition\nExplain blast radius and detection signals\nImplement defense-in-depth validation and least privilege\nVerify recovery with automated tests",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "cloud_devops_associate",
+      "architecture"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "How do you design cloud devops associate workflows for high availability, graceful degradation, and zero-downtime rollouts?",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "clarity",
+    "ideal_points": "Eliminate single points of failure with health checks\nUse circuit breakers, timeouts, and safe fallbacks\nDeploy backward-compatible schema and canary rollouts\nMonitor error budgets and automate rollback",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "cloud_devops_associate",
+      "architecture"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "What key architectural trade-offs do you evaluate when scaling a cloud devops associate solution by 10x?",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "relevance",
+    "ideal_points": "Clarify read/write ratio and consistency requirements\nIdentify the primary bottleneck before optimizing\nCompare horizontal scaling, caching, and async queues\nQuantify operational complexity vs latency gains",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "cloud_devops_associate",
+      "architecture"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "Write a Python function that parses a log file stream and returns the top K most frequent HTTP 5xx error endpoints.",
+    "type": "coding",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Filter lines matching 5xx status codes\nExtract endpoint path and count with dict/Counter\nReturn top K sorted descending\nHandle malformed lines safely",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "logs",
+      "python"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "Write a function that merges base and environment-specific configuration dictionaries recursively without mutating the inputs.",
+    "type": "coding",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": "Copy base dictionary before merging\nRecursively merge nested dict keys\nOverride scalar or list values with env config\nPreserve untouched base keys",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "config",
+      "devops"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "Write a health-check aggregator function that takes service probe results and computes overall status as healthy, degraded, or down.",
+    "type": "coding",
+    "difficulty": "medium",
+    "dimension_tag": "clarity",
+    "ideal_points": "Check critical vs non-critical service statuses\nReturn down if any critical service fails\nReturn degraded if only non-critical services fail\nHandle empty probe list safely",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "monitoring",
+      "sre"
+    ],
+    "source": "bank"
+  }
+]

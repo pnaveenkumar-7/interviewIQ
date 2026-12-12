@@ -1,0 +1,405 @@
+[
+  {
+    "text": "What is an Activity in Android, and what are its main lifecycle callback methods?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "activity",
+      "lifecycle",
+      "android"
+    ]
+  },
+  {
+    "text": "Explain the difference between a Fragment and an Activity in Android.",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "clarity",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "fragment",
+      "activity",
+      "ui"
+    ]
+  },
+  {
+    "text": "What is an Intent in Android, and how do explicit and implicit intents differ?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "intent",
+      "navigation",
+      "android"
+    ]
+  },
+  {
+    "text": "What is the purpose of the AndroidManifest.xml file in an Android project?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "manifest",
+      "permissions",
+      "components"
+    ]
+  },
+  {
+    "text": "Explain the difference between LinearLayout, RelativeLayout, and ConstraintLayout.",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "clarity",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "layouts",
+      "xml",
+      "ui"
+    ]
+  },
+  {
+    "text": "What is RecyclerView, and why is it preferred over ListView for long lists?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "recyclerview",
+      "viewholder",
+      "performance"
+    ]
+  },
+  {
+    "text": "What is SharedPreferences in Android, and what kind of data should be stored in it?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "relevance",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "sharedpreferences",
+      "storage",
+      "android"
+    ]
+  },
+  {
+    "text": "Explain what Gradle does in an Android Studio project.",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "gradle",
+      "build",
+      "dependencies"
+    ]
+  },
+  {
+    "text": "What is the difference between dp and sp units in Android UI design?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "dp",
+      "sp",
+      "ui"
+    ]
+  },
+  {
+    "text": "What is a Toast in Android, and how does it differ from a Snackbar?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "clarity",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "toast",
+      "snackbar",
+      "ui"
+    ]
+  },
+  {
+    "text": "Explain what val and var mean in Kotlin and when to use each.",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "kotlin",
+      "variables",
+      "basics"
+    ]
+  },
+  {
+    "text": "What is null safety in Kotlin, and how do safe calls help prevent crashes?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "kotlin",
+      "null-safety",
+      "reliability"
+    ]
+  },
+  {
+    "text": "How does ViewModel survive configuration changes like screen rotation in Android?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "viewmodel",
+      "jetpack",
+      "lifecycle"
+    ]
+  },
+  {
+    "text": "Explain the difference between LiveData and StateFlow in Android architecture.",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "livedata",
+      "stateflow",
+      "kotlin"
+    ]
+  },
+  {
+    "text": "How do Kotlin Coroutines prevent blocking the main UI thread during network calls?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "coroutines",
+      "dispatchers",
+      "async"
+    ]
+  },
+  {
+    "text": "Explain how the Room persistence library works with SQLite in Android.",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "room",
+      "sqlite",
+      "dao"
+    ]
+  },
+  {
+    "text": "What is an ANR error in Android, and how do you diagnose and prevent it?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "anr",
+      "performance",
+      "debugging"
+    ]
+  },
+  {
+    "text": "How does Retrofit simplify REST API integration in an Android app?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "clarity",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "retrofit",
+      "rest-api",
+      "networking"
+    ]
+  },
+  {
+    "text": "Explain the MVVM architecture pattern in Android and the role of a Repository.",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "mvvm",
+      "repository",
+      "architecture"
+    ]
+  },
+  {
+    "text": "What is WorkManager, and when should you use it instead of a standard background thread?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "relevance",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "workmanager",
+      "background-tasks",
+      "jetpack"
+    ]
+  },
+  {
+    "text": "How do runtime permissions work in Android, and why were they introduced?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "permissions",
+      "security",
+      "android"
+    ]
+  },
+  {
+    "text": "Explain what Jetpack Compose is and how declarative UI differs from XML layouts.",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "clarity",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "compose",
+      "declarative-ui",
+      "kotlin"
+    ]
+  },
+  {
+    "text": "How would you detect and fix a memory leak caused by holding a Context reference?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "memory-leak",
+      "context",
+      "debugging"
+    ]
+  },
+  {
+    "text": "What is ProGuard or R8, and why is code shrinking important before releasing an APK?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "r8",
+      "proguard",
+      "release"
+    ]
+  },
+  {
+    "text": "How would you diagnose and resolve a sudden p99 latency spike in a production android developer system?",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Correlate metrics, distributed traces, and slow logs\nCheck resource saturation (CPU, memory, I/O, locks)\nIsolate recent deploys or traffic pattern shifts\nApply targeted mitigation and add regression alerts",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "android_developer",
+      "architecture"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "Explain a critical security or data-integrity failure mode in android developer systems and how to prevent it.",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "completeness",
+    "ideal_points": "Identify the concrete threat vector or race condition\nExplain blast radius and detection signals\nImplement defense-in-depth validation and least privilege\nVerify recovery with automated tests",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "android_developer",
+      "architecture"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "How do you design android developer workflows for high availability, graceful degradation, and zero-downtime rollouts?",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "clarity",
+    "ideal_points": "Eliminate single points of failure with health checks\nUse circuit breakers, timeouts, and safe fallbacks\nDeploy backward-compatible schema and canary rollouts\nMonitor error budgets and automate rollback",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "android_developer",
+      "architecture"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "What key architectural trade-offs do you evaluate when scaling a android developer solution by 10x?",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "relevance",
+    "ideal_points": "Clarify read/write ratio and consistency requirements\nIdentify the primary bottleneck before optimizing\nCompare horizontal scaling, caching, and async queues\nQuantify operational complexity vs latency gains",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "android_developer",
+      "architecture"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "Write a Kotlin or Java function to merge two sorted lists of notification timestamps into a single sorted list without duplicates.",
+    "type": "coding",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Use two pointers over both lists\nAdvance smaller timestamp and skip duplicates\nAppend remaining tail elements\nRuns in O(n + m) time",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "kotlin",
+      "algorithms"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "Write a small state-reducer function that updates a screen UI state with loading, success data, or error message immutably.",
+    "type": "coding",
+    "difficulty": "medium",
+    "dimension_tag": "clarity",
+    "ideal_points": "Define sealed or immutable state fields\nHandle Loading, Success, and Error events\nAvoid mutating previous state in place\nReturn a fresh state copy",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "mvvm",
+      "state"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "Write an LRU cache class with get and put operations in constant average time for caching thumbnail bitmaps.",
+    "type": "coding",
+    "difficulty": "hard",
+    "dimension_tag": "completeness",
+    "ideal_points": "Combine HashMap with doubly linked list\nMove accessed node to head on get\nEvict tail node when capacity exceeded\nHandle key updates without duplicating nodes",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "caching",
+      "android"
+    ],
+    "source": "bank"
+  }
+]

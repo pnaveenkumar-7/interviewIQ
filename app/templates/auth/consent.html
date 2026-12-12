@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Consent Required - AI Mock Interview Coach{% endblock %}
+
+{% block content %}
+<div class="consent-shell">
+  <div class="card" style="border-top: 4px solid var(--primary);">
+    <div style="text-align: center; margin-bottom: 1.25rem;">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-bottom: 0.5rem;">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+      <h1 class="card-title" style="font-size: 1.6rem;">Privacy Notice & Consent</h1>
+      <p class="card-subtitle" style="margin-bottom: 0;">
+        Please review and accept our updated Privacy Terms before continuing.
+      </p>
+    </div>
+
+    <div class="info-card" style="margin-bottom: 1.25rem;">
+      <p style="margin-bottom: 0.75rem;">
+        To participate in AI mock interviews and receive personalized feedback, please note:
+      </p>
+      <ul style="padding-left: 1.25rem; margin-bottom: 0.75rem; font-size: 0.88rem; line-height: 1.6; color: var(--text-muted);">
+        <li><strong>Audio &amp; Microphone:</strong> Microphone audio is processed live in your browser and is <strong>never recorded, stored, or uploaded</strong>. Speech is converted to text by your browser's speech recognition engine.</li>
+        <li><strong>Camera (Optional):</strong> Interview camera metrics are processed live in your browser; no interview video is recorded or uploaded. Separately, you may opt in to sending a still camera image to this server for face matching. The image is processed in memory and discarded; an encrypted face template is stored. You can decline and use an emailed verification code instead.</li>
+        <li><strong>Scoring:</strong> Answer text (and any resume-derived interview question text plus your answer) is transmitted to Google's Gemini API for automated rubric evaluation. Your uploaded resume text and resume analysis are never sent to Gemini. Delivery and camera estimates are feedback only and do not affect your scores.</li>
+        <li><strong>Resume Upload &amp; Local Processing:</strong> When you upload a resume, the original file is deleted immediately after text extraction. Contact details (emails, phone numbers, and street addresses) are stripped, and the cleaned text is processed only by the local Ollama model to generate structured feedback and tailored interview questions. You can delete your stored resume, analysis, and generated resume questions anytime using the <em>Delete my resume</em> button.</li>
+        <li><strong>Faculty access &amp; optional research study:</strong> Placement officers can view your cohort dashboard metrics. Separately, if you opt in below, anonymized text transcripts (no name or contact details; never audio, video, or camera data) may be reviewed by faculty to evaluate this project. Leaving that box unchecked will not affect your use of the app.</li>
+        <li><strong>Your control:</strong> You may permanently delete your account and all practice data at any time from your dashboard.</li>
+      </ul>
+      <p style="margin: 0; font-size: 0.88rem;">
+        You can read the full, detailed policy here: <a href="{{ url_for('privacy.privacy') }}" target="_blank" style="font-weight: 600;">Read Privacy Notice (v{{ policy_version }}) &nearr;</a>
+      </p>
+    </div>
+
+    <!-- Consent Form with Sticky Accept Bar -->
+    <form action="{{ url_for('privacy.consent') }}" method="POST">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <div class="form-group">
+        <label style="display: flex; align-items: flex-start; gap: 0.65rem; font-weight: normal; cursor: pointer;">
+          <input type="checkbox" name="agree_privacy" id="agree_privacy" required style="width: auto; min-height: auto; margin-top: 0.25rem;">
+          <span style="font-size: 0.92rem; color: var(--text-color);">
+            I confirm that I have read and agree to the <strong>Privacy Notice (Version {{ policy_version }})</strong>.
+          </span>
+        </label>
+      </div>
+
+      <div class="info-card" style="margin-bottom: 1rem;">
+        <label style="display: flex; align-items: flex-start; gap: 0.65rem; font-weight: normal; cursor: pointer; margin: 0;">
+          <input type="checkbox" name="research_opt_in" id="research_opt_in" {% if research_opt_in %}checked{% endif %} style="width: auto; min-height: auto; margin-top: 0.25rem;">
+          <span style="font-size: 0.88rem; color: var(--text-color); line-height: 1.45;">
+            <strong>(Optional)</strong> Allow my anonymized interview answers to be reviewed by faculty for evaluating this project.
+            <span class="form-hint">
+              Faculty see only anonymized text transcripts (anonymous codes like S001, no name or contact details). Audio, video, and camera data are never shared. Opting out has no effect on your use of the app, and you can withdraw anytime from your dashboard.
+            </span>
+          </span>
+        </label>
+      </div>
+
+      <div class="sticky-accept-bar">
+        <button type="submit" class="btn btn-primary btn-block">
+          Agree &amp; Continue to Dashboard
+        </button>
+      </div>
+    </form>
+
+    <div style="margin-top: 1.25rem; text-align: center; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">
+        Prefer not to accept at this time?
+      </p>
+      <form action="{{ url_for('auth.logout') }}" method="POST" style="display: inline;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-outline btn-sm">Log Out</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

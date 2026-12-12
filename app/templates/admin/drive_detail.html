@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+
+{% block title %}{{ drive.company_name }} - Placement Drive{% endblock %}
+
+{% block content %}
+<div class="stack-lg">
+  <div class="page-header">
+    <div>
+      <a href="{{ url_for('admin.placement_drives_list') }}" style="font-size: 0.85rem; font-weight: 600;">&larr; Back to Placement Drives</a>
+      <h1 class="page-title" style="margin-top: 0.25rem;">{{ drive.company_name }} &mdash; {{ drive.job_role }}</h1>
+      <p class="page-subtitle">
+        Min PRI Cutoff: <strong>{{ "%.1f"|format(drive.min_pri_score or 0) }} / 10</strong>
+        &middot; Rounds: <strong>{{ drive.total_rounds or 1 }}</strong>{% if drive.rounds_detail %} ({{ drive.rounds_detail }}){% endif %}
+        &middot; Batch: <strong>{{ drive.allowed_batch.name if drive.allowed_batch else 'All Batches' }}</strong>
+        {% if drive.package_ctc %}&middot; CTC: <strong>{{ drive.package_ctc }}</strong>{% endif %}
+      </p>
+    </div>
+
+    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+      <form method="POST" action="{{ url_for('admin.placement_drive_notify', drive_id=drive.id) }}" style="margin: 0;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-primary btn-sm">📧 Email Eligible Students</button>
+      </form>
+      <a href="{{ url_for('admin.placement_drive_export', drive_id=drive.id) }}" class="btn btn-outline btn-sm">📥 CSV</a>
+      <a href="{{ url_for('admin.placement_drive_export_xlsx', drive_id=drive.id) }}" class="btn btn-outline btn-sm">📊 Excel (.xlsx)</a>
+      <a href="{{ url_for('admin.placement_drive_export_zip', drive_id=drive.id) }}" class="btn btn-outline btn-sm">📦 Resumes + Data (ZIP)</a>
+      <form method="POST" action="{{ url_for('admin.placement_drive_update_status', drive_id=drive.id) }}" style="display: flex; gap: 0.4rem; align-items: center; margin: 0;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <select name="status" class="form-control" style="width: auto;" onchange="this.form.submit()">
+          {% for st in valid_drive_statuses %}
+            <option value="{{ st }}" {% if drive.status == st %}selected{% endif %}>Status: {{ st|capitalize }}</option>
+          {% endfor %}
+        </select>
+      </form>
+      <form method="POST" action="{{ url_for('admin.placement_drive_delete', drive_id=drive.id) }}" style="margin: 0;" onsubmit="return confirm('Delete this placement drive and all its applications?');">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-outline btn-sm" style="color: var(--danger); border-color: var(--danger-border);">Delete Drive</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bulk Status Update via Excel (.xlsx) or CSV -->
+  <div class="card">
+    <h2 class="card-title">Bulk Update Applicant Status (Excel / CSV Upload)</h2>
+    <p class="card-subtitle">
+      Upload an <code>.xlsx</code> or <code>.csv</code> sheet with columns <strong>Email</strong>, <strong>Status</strong> (<code>applied</code>, <code>shortlisted</code>, <code>next round</code>, <code>selected</code>, <code>rejected</code>), and optional <strong>Round</strong>.
+    </p>
+    <form method="POST" action="{{ url_for('admin.placement_drive_bulk_status', drive_id=drive.id) }}" enctype="multipart/form-data" style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; margin-top: 0.5rem;">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="file" name="status_file" accept=".xlsx,.csv" class="form-control" style="max-width: 340px;" required>
+      <button type="submit" class="btn btn-primary btn-sm">Upload &amp; Update Statuses</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">Applicants &amp; Shortlisting ({{ applications|length }})</h2>
+
+    {% if applications %}
+      <div class="table-wrap" style="margin-top: 0.75rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Batch</th>
+              <th style="text-align: center;">PRI Snapshot</th>
+              <th style="text-align: center;">Current Stage</th>
+              <th style="text-align: right;">Update Stage</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for app_row in applications %}
+              {% set custom_ans = app_row.get_custom_answers() %}
+              <tr>
+                <td>
+                  <a href="{{ url_for('admin.student_detail', student_id=app_row.student.id) }}" style="font-weight: 700;">{{ app_row.student.name }}</a>
+                  <div class="form-hint" style="margin: 0;">{{ app_row.student.email }}</div>
+                  {% if custom_ans %}
+                    <details style="margin-top: 0.35rem; font-size: 0.8rem;">
+                      <summary style="cursor: pointer; color: var(--primary); font-weight: 600;">View Custom Answers ({{ custom_ans|length }})</summary>
+                      <ul style="margin: 0.35rem 0 0 1rem; color: var(--text-muted);">
+                        {% for q, a in custom_ans.items() %}
+                          <li>
+                            <strong>{{ q }}:</strong>
+                            {% if a is string and a.startswith('FILE:') and '|' in a %}
+                              {% set fname = a.split('|', 1)[1] %}
+                              {% set view_url = url_for('admin.placement_application_download_file', drive_id=drive.id, app_id=app_row.id, q=q, inline=1) %}
+                              {% set dl_url = url_for('admin.placement_application_download_file', drive_id=drive.id, app_id=app_row.id, q=q) %}
+                              <span>📎 {{ fname }}</span>
+                              <button
+                                type="button"
+                                class="btn btn-outline btn-sm btn-preview-file"
+                                data-file-url="{{ view_url }}"
+                                data-dl-url="{{ dl_url }}"
+                                data-file-name="{{ fname }}"
+                                style="padding: 0.1rem 0.45rem; font-size: 0.74rem; margin-left: 0.3rem;"
+                              >👁️ View</button>
+                              <a href="{{ dl_url }}" style="font-size: 0.76rem; margin-left: 0.25rem;">Download</a>
+                            {% else %}
+                              {{ a }}
+                            {% endif %}
+                          </li>
+                        {% endfor %}
+                      </ul>
+                    </details>
+                  {% endif %}
+                </td>
+                <td>{{ app_row.student.batch.name if app_row.student.batch else 'Unassigned' }}</td>
+                <td style="text-align: center; font-weight: 800; color: var(--accent);">
+                  {% if app_row.pri_snapshot is not none %}{{ "%.1f"|format(app_row.pri_snapshot) }} / 10{% else %}&mdash;{% endif %}
+                </td>
+                <td style="text-align: center;">
+                  <span class="badge {% if app_row.status == 'selected' %}badge-success{% elif app_row.status in ('shortlisted', 'interview_round') %}badge-info{% elif app_row.status == 'rejected' %}badge-danger{% else %}badge-neutral{% endif %}">
+                    {{ app_row.status|replace('_', ' ')|title }}
+                  </span>
+                  {% if app_row.current_round %}
+                    <div class="form-hint" style="margin: 0.2rem 0 0;">{{ app_row.current_round }}</div>
+                  {% endif %}
+                </td>
+                <td style="text-align: right;">
+                  <form method="POST" action="{{ url_for('admin.placement_application_update_status', drive_id=drive.id, app_id=app_row.id) }}" style="display: inline-flex; gap: 0.35rem; margin: 0;">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <select name="status" class="form-control" style="width: auto; padding: 0.25rem 0.5rem; font-size: 0.82rem;" onchange="this.form.submit()">
+                      {% for st in valid_statuses %}
+                        <option value="{{ st }}" {% if app_row.status == st %}selected{% endif %}>{{ st|replace('_', ' ')|title }}</option>
+                      {% endfor %}
+                    </select>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <p style="margin-bottom: 0;">No students have applied to this drive yet.</p>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Inline File Viewer Modal -->
+<div id="file-viewer-modal" style="display: none; position: fixed; inset: 0; z-index: 100; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(3px); align-items: center; justify-content: center; padding: 1.25rem;">
+  <div class="card" style="width: 100%; max-width: 900px; max-height: 90vh; display: flex; flex-direction: column; gap: 0.75rem; padding: 1rem 1.25rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;">
+      <strong id="fv-title" style="font-size: 1rem;">File Preview</strong>
+      <div style="display: flex; gap: 0.5rem; align-items: center;">
+        <a id="fv-newtab" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Open in New Tab</a>
+        <a id="fv-download" href="#" class="btn btn-primary btn-sm">Download</a>
+        <button type="button" id="fv-close" class="btn btn-outline btn-sm">&times; Close</button>
+      </div>
+    </div>
+    <div id="fv-body" style="flex: 1; min-height: 480px; border: 1px solid var(--border-color); border-radius: var(--radius-md); overflow: hidden; background: var(--surface-subtle); display: flex; align-items: center; justify-content: center;">
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var modal = document.getElementById("file-viewer-modal");
+  var fvTitle = document.getElementById("fv-title");
+  var fvBody = document.getElementById("fv-body");
+  var fvNewTab = document.getElementById("fv-newtab");
+  var fvDownload = document.getElementById("fv-download");
+  var fvClose = document.getElementById("fv-close");
+
+  function closeModal() {
+    if (!modal) return;
+    modal.style.display = "none";
+    if (fvBody) fvBody.innerHTML = "";
+  }
+
+  document.querySelectorAll(".btn-preview-file").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var viewUrl = btn.getAttribute("data-file-url");
+      var dlUrl = btn.getAttribute("data-dl-url");
+      var fname = btn.getAttribute("data-file-name") || "File";
+      var lower = fname.toLowerCase();
+
+      if (fvTitle) fvTitle.textContent = "Preview: " + fname;
+      if (fvNewTab) fvNewTab.href = viewUrl;
+      if (fvDownload) fvDownload.href = dlUrl;
+      if (fvBody) {
+        fvBody.innerHTML = "";
+        if (lower.endsWith(".png") || lower.endsWith(".jpg") || lower.endsWith(".jpeg")) {
+          var img = document.createElement("img");
+          img.src = viewUrl;
+          img.alt = fname;
+          img.style.maxWidth = "100%";
+          img.style.maxHeight = "75vh";
+          img.style.objectFit = "contain";
+          fvBody.appendChild(img);
+        } else if (lower.endsWith(".pdf") || lower.endsWith(".txt")) {
+          var iframe = document.createElement("iframe");
+          iframe.src = viewUrl;
+          iframe.style.width = "100%";
+          iframe.style.height = "72vh";
+          iframe.style.border = "none";
+          fvBody.appendChild(iframe);
+        } else {
+          fvBody.innerHTML =
+            '<div style="padding: 2rem; text-align: center; color: var(--text-muted);">' +
+              '<p style="margin-bottom: 0.75rem;">Browser inline preview is supported for PDF, TXT, and image files. Use Download for <strong>' + fname + '</strong>.</p>' +
+              '<a href="' + dlUrl + '" class="btn btn-primary btn-sm">Download File</a>' +
+            '</div>';
+        }
+      }
+      if (modal) modal.style.display = "flex";
+    });
+  });
+
+  if (fvClose) fvClose.addEventListener("click", closeModal);
+  if (modal) {
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) closeModal();
+    });
+  }
+});
+</script>
+{% endblock %}

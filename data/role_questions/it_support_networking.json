@@ -1,0 +1,405 @@
+[
+  {
+    "text": "What is the difference between an IPv4 address, a subnet mask, and a default gateway?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "ipv4",
+      "subnetting",
+      "networking"
+    ]
+  },
+  {
+    "text": "Explain what DHCP does on a local office or campus network.",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "clarity",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "dhcp",
+      "ip-address",
+      "networking"
+    ]
+  },
+  {
+    "text": "What is DNS, and how does it help users reach websites by name?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "dns",
+      "networking",
+      "fundamentals"
+    ]
+  },
+  {
+    "text": "Explain the difference between a network switch and a router.",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "switch",
+      "router",
+      "hardware"
+    ]
+  },
+  {
+    "text": "What are the ping and traceroute commands used for when troubleshooting connectivity?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "ping",
+      "traceroute",
+      "troubleshooting"
+    ]
+  },
+  {
+    "text": "Explain the difference between RAM and SSD storage in terms of speed and persistence.",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "clarity",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "hardware",
+      "ram",
+      "ssd"
+    ]
+  },
+  {
+    "text": "What is the difference between TCP and UDP protocols? Give one example of each.",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "tcp",
+      "udp",
+      "protocols"
+    ]
+  },
+  {
+    "text": "What common port numbers are used by HTTP, HTTPS, SSH, and RDP?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "ports",
+      "protocols",
+      "networking"
+    ]
+  },
+  {
+    "text": "Explain what Safe Mode in Windows or single-user mode in Linux is used for.",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "relevance",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "os",
+      "windows",
+      "linux"
+    ]
+  },
+  {
+    "text": "What is a MAC address, and how does it differ from an IP address?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "mac-address",
+      "layer-2",
+      "networking"
+    ]
+  },
+  {
+    "text": "How do you check CPU, memory, and disk usage on Windows or Linux when a machine is slow?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "performance",
+      "diagnostics",
+      "os"
+    ]
+  },
+  {
+    "text": "Why is documenting support tickets and root causes important for an IT support team?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "clarity",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "ticketing",
+      "documentation",
+      "itsm"
+    ]
+  },
+  {
+    "text": "Walk through your step-by-step approach when a user reports they have no internet access.",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "troubleshooting",
+      "networking",
+      "helpdesk"
+    ]
+  },
+  {
+    "text": "Explain the 7 layers of the OSI model and how it helps isolate network problems.",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "osi-model",
+      "networking",
+      "layers"
+    ]
+  },
+  {
+    "text": "What is a VLAN, and why do organizations separate voice, guest, and staff networks?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "vlan",
+      "segmentation",
+      "switching"
+    ]
+  },
+  {
+    "text": "How does NAT work to let multiple private devices share one public IP address?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "clarity",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "nat",
+      "routing",
+      "ipv4"
+    ]
+  },
+  {
+    "text": "Explain what Active Directory or LDAP does for user accounts and group policies.",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "active-directory",
+      "iam",
+      "enterprise"
+    ]
+  },
+  {
+    "text": "How do you use nslookup or dig to diagnose a DNS resolution failure?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "dns",
+      "nslookup",
+      "diagnostics"
+    ]
+  },
+  {
+    "text": "What steps do you take if a user accidentally clicks a suspicious email attachment?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "security",
+      "incident-response",
+      "support"
+    ]
+  },
+  {
+    "text": "Explain the difference between RAID 0, RAID 1, and RAID 5 for server storage.",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "raid",
+      "storage",
+      "redundancy"
+    ]
+  },
+  {
+    "text": "How do you prioritize multiple urgent IT tickets when several departments are affected at once?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "relevance",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "sla",
+      "prioritization",
+      "itsm"
+    ]
+  },
+  {
+    "text": "What is the ARP protocol, and how does a switch learn which device is on which port?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "arp",
+      "switching",
+      "networking"
+    ]
+  },
+  {
+    "text": "How would you troubleshoot a network printer that shows offline for multiple users?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "printers",
+      "spooler",
+      "troubleshooting"
+    ]
+  },
+  {
+    "text": "Explain how remote desktop tools and SSH help resolve issues for remote employees securely.",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "clarity",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "remote-support",
+      "rdp",
+      "ssh"
+    ]
+  },
+  {
+    "text": "How would you diagnose and resolve a sudden p99 latency spike in a production it support networking system?",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Correlate metrics, distributed traces, and slow logs\nCheck resource saturation (CPU, memory, I/O, locks)\nIsolate recent deploys or traffic pattern shifts\nApply targeted mitigation and add regression alerts",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "it_support_networking",
+      "architecture"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "Explain a critical security or data-integrity failure mode in it support networking systems and how to prevent it.",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "completeness",
+    "ideal_points": "Identify the concrete threat vector or race condition\nExplain blast radius and detection signals\nImplement defense-in-depth validation and least privilege\nVerify recovery with automated tests",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "it_support_networking",
+      "architecture"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "How do you design it support networking workflows for high availability, graceful degradation, and zero-downtime rollouts?",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "clarity",
+    "ideal_points": "Eliminate single points of failure with health checks\nUse circuit breakers, timeouts, and safe fallbacks\nDeploy backward-compatible schema and canary rollouts\nMonitor error budgets and automate rollback",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "it_support_networking",
+      "architecture"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "What key architectural trade-offs do you evaluate when scaling a it support networking solution by 10x?",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "relevance",
+    "ideal_points": "Clarify read/write ratio and consistency requirements\nIdentify the primary bottleneck before optimizing\nCompare horizontal scaling, caching, and async queues\nQuantify operational complexity vs latency gains",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "it_support_networking",
+      "architecture"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "Write a function that validates whether a string is a properly formatted IPv4 address with four octets between 0 and 255.",
+    "type": "coding",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Split on dots and verify 4 parts\nEnsure digits only with no leading zeros on multi-digit octets\nCheck integer range 0 to 255\nReturn boolean result",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "networking",
+      "ipv4"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "Write a function that parses traceroute hop latencies and identifies the hop with the highest average round-trip time.",
+    "type": "coding",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": "Parse numeric ms values per hop\nIgnore timed-out asterisks safely\nCompute average latency per hop\nReturn hop number and highest average",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "networking",
+      "diagnostics"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "Write a function that assigns incoming support tickets to the available technician with the fewest open tickets.",
+    "type": "coding",
+    "difficulty": "easy",
+    "dimension_tag": "clarity",
+    "ideal_points": "Filter technicians marked available\nPick minimum by open ticket count\nHandle tie-breaking deterministically\nReturn None if no technician is available",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "support",
+      "scheduling"
+    ],
+    "source": "bank"
+  }
+]

@@ -1,0 +1,75 @@
+{
+  "generated_at": "2026-11-26 16:37:06",
+  "ollama_reachable": true,
+  "face_matching": {
+    "source": "stored_student_profiles",
+    "stored_templates_found": 2,
+    "threshold": 0.363,
+    "genuine_attempts": 20,
+    "impostor_attempts": 20,
+    "total_attempts": 40,
+    "mean_genuine_similarity": 0.947,
+    "mean_impostor_similarity": 0.0223,
+    "frr_pct": 0.0,
+    "far_pct": 5.0,
+    "accuracy_pct": 97.5,
+    "fernet_roundtrip_ms": 1.14
+  },
+  "scoring_consistency": {
+    "trials": 3,
+    "sample_count": 4,
+    "scorer_used": "gemini-2.5-flash",
+    "per_dimension": {
+      "relevance": {
+        "mean": 4.25,
+        "stdev": 2.487
+      },
+      "clarity": {
+        "mean": 8,
+        "stdev": 0.0
+      },
+      "completeness": {
+        "mean": 3.25,
+        "stdev": 1.479
+      },
+      "technical_accuracy": {
+        "mean": 5,
+        "stdev": 3.0
+      },
+      "communication": {
+        "mean": 8,
+        "stdev": 0.0
+      }
+    },
+    "trial_overall_means": [
+      5.6,
+      5.75,
+      5.75
+    ],
+    "overall_stdev_across_trials": 0.0707
+  },
+  "turn_latency": {
+    "ollama_off": {
+      "followup_enabled": false,
+      "turns_measured": 3,
+      "latencies_ms": [
+        14.93,
+        8.22,
+        7.84
+      ],
+      "mean_ms": 10.33,
+      "followups_created": 0
+    },
+    "ollama_on_warm": {
+      "followup_enabled": true,
+      "turns_measured": 3,
+      "latencies_ms": [
+        526.18,
+        189.37,
+        153.35
+      ],
+      "mean_ms": 289.63,
+      "followups_created": 0
+    }
+  }
+}

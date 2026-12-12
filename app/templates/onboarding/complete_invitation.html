@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Complete Student Registration{% endblock %}
+
+{% block content %}
+<div class="auth-shell">
+  <div class="card">
+    <h1 class="card-title">Complete your student profile</h1>
+    <p class="card-subtitle">Invitation for {{ invitation.email }}{% if invitation.batch %} · {{ invitation.batch.name }}{% endif %}</p>
+
+    <form method="POST" action="{{ url_for('onboarding.complete_invitation', token=request.view_args.token) }}" id="invitation-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <div class="form-group">
+        <label for="name">Full name</label>
+        <input id="name" name="name" class="form-control" maxlength="100" required autocomplete="name">
+      </div>
+      <div class="form-group">
+        <label for="registration_number">Student / registration number</label>
+        <input id="registration_number" name="registration_number" class="form-control" maxlength="64" required>
+      </div>
+      <div class="form-group">
+        <label for="course_name">Course / program</label>
+        <input id="course_name" name="course_name" class="form-control" maxlength="120" required>
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone number (optional)</label>
+        <input id="phone" name="phone" class="form-control" maxlength="32" autocomplete="tel">
+      </div>
+      <div class="form-group">
+        <label for="password">Create password (at least 8 characters)</label>
+        <input id="password" type="password" name="password" class="form-control" minlength="8" required autocomplete="new-password">
+      </div>
+      <div class="form-group">
+        <label for="confirm_password">Confirm password</label>
+        <input id="confirm_password" type="password" name="confirm_password" class="form-control" minlength="8" required autocomplete="new-password">
+      </div>
+
+      {% if face_match_enabled %}
+      <section class="info-card" style="margin-bottom: 1rem;">
+        <label style="display: flex; align-items: flex-start; gap: 0.6rem; font-weight: normal;">
+          <input type="checkbox" name="face_consent" value="on" style="width: auto; min-height: auto; margin-top: 0.25rem;">
+          <span>
+            <strong>Optional face matching.</strong> I consent to a one-time camera image being sent to this server for matching. The image is processed in memory and discarded; an encrypted face template is stored for future interview checks. I can leave this unchecked and use email verification instead.
+          </span>
+        </label>
+        <div style="margin-top: 0.75rem;">
+          <video id="face-video" autoplay playsinline muted style="display: none; width: min(100%, 360px); border-radius: 8px;"></video>
+          <canvas id="face-canvas" hidden></canvas>
+          <input type="hidden" name="face_image_data" id="face-image-data">
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem;">
+            <button type="button" class="btn btn-outline btn-sm" id="start-camera">Open camera</button>
+            <button type="button" class="btn btn-outline btn-sm" id="capture-face" disabled>Capture face</button>
+          </div>
+          <p id="capture-status" class="form-hint" aria-live="polite">A clear, front-facing image is needed only if you opt in to face matching.</p>
+        </div>
+      </section>
+      {% else %}
+      <div class="info-card" style="margin-bottom: 1rem;">
+        Face matching is not configured. You can use email verification before interviews.
+      </div>
+      {% endif %}
+
+      <div class="form-group">
+        <label style="display: flex; align-items: flex-start; gap: 0.6rem; font-weight: normal;">
+          <input type="checkbox" name="agree_privacy" required style="width: auto; min-height: auto; margin-top: 0.25rem;">
+          <span>I have read and agree to the <a href="{{ url_for('privacy.privacy') }}" target="_blank">Privacy Notice</a>.</span>
+        </label>
+      </div>
+      <div class="form-group">
+        <label style="display: flex; align-items: flex-start; gap: 0.6rem; font-weight: normal;">
+          <input type="checkbox" name="research_opt_in" style="width: auto; min-height: auto; margin-top: 0.25rem;">
+          <span>(Optional) Allow my anonymized interview answers to be reviewed by faculty for this project.</span>
+        </label>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Create my account</button>
+    </form>
+  </div>
+</div>
+<script src="{{ url_for('static', filename='js/onboarding_camera.js') }}" defer></script>
+{% endblock %}

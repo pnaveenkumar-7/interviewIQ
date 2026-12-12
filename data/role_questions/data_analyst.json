@@ -1,0 +1,402 @@
+[
+  {
+    "text": "What is the difference between structured and unstructured data? Give examples of each.",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "data-types",
+      "basics"
+    ]
+  },
+  {
+    "text": "What are the main steps of a typical data analysis project, from the business question to the final insight?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "analysis-process"
+    ]
+  },
+  {
+    "text": "What is the difference between mean, median and mode, and when is the median a better measure?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "relevance",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "statistics"
+    ]
+  },
+  {
+    "text": "How do you handle missing values in a dataset?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "relevance",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "data-cleaning",
+      "missing-data"
+    ]
+  },
+  {
+    "text": "What is an outlier, and how would you decide whether to remove one?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "relevance",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "outliers",
+      "data-cleaning"
+    ]
+  },
+  {
+    "text": "What is the difference between an INNER JOIN and a LEFT JOIN in SQL?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "sql",
+      "joins"
+    ]
+  },
+  {
+    "text": "What is the difference between WHERE and HAVING in SQL?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "sql"
+    ]
+  },
+  {
+    "text": "What does GROUP BY do in SQL, and can you give a business example?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "clarity",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "sql",
+      "aggregation"
+    ]
+  },
+  {
+    "text": "What are a primary key and a foreign key in a database?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "databases",
+      "keys"
+    ]
+  },
+  {
+    "text": "How do you choose the right chart to show a trend over time compared with a comparison between categories?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "communication",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "visualization"
+    ]
+  },
+  {
+    "text": "What is a pivot table, and when would you use one in Excel?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "relevance",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "excel",
+      "pivot-tables"
+    ]
+  },
+  {
+    "text": "What is data cleaning, and why does it take so much of an analyst's time?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "data-cleaning"
+    ]
+  },
+  {
+    "text": "Explain the difference between correlation and causation using an example.",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "clarity",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "statistics",
+      "correlation"
+    ]
+  },
+  {
+    "text": "What is a KPI, and how would you choose KPIs for an online retail business?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "relevance",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "kpi",
+      "business"
+    ]
+  },
+  {
+    "text": "How would you explain a drop in monthly sales to a manager who is not technical?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "communication",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "communication",
+      "analysis"
+    ]
+  },
+  {
+    "text": "What is a normal distribution, and why is it important in data analysis?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "statistics",
+      "distributions"
+    ]
+  },
+  {
+    "text": "What is an A/B test, and how would you decide whether its result is meaningful?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "ab-testing",
+      "hypothesis-testing"
+    ]
+  },
+  {
+    "text": "What is the difference between a population and a sample, and why does sampling bias matter?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "sampling",
+      "bias"
+    ]
+  },
+  {
+    "text": "How would you use pandas in Python to filter, group and summarise a dataset?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "pandas",
+      "python"
+    ]
+  },
+  {
+    "text": "What is the difference between a dashboard and a report, and who uses each?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "communication",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "dashboards",
+      "bi"
+    ]
+  },
+  {
+    "text": "What is database normalization, and why is it used?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "databases",
+      "normalization"
+    ]
+  },
+  {
+    "text": "How would you check the quality of a new dataset before starting your analysis?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "data-quality"
+    ]
+  },
+  {
+    "text": "What is the difference between ETL and ELT, and why do organisations use them?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "etl",
+      "data-pipelines"
+    ]
+  },
+  {
+    "text": "What is a window function in SQL, and when would you use one?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "relevance",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "sql",
+      "window-functions"
+    ]
+  },
+  {
+    "text": "Write a SQL query to find the total sales amount for each product category, using a table called sales that has the columns category and amount.",
+    "type": "coding",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Uses SUM on amount; GROUP BY category; selects the category column; optionally orders the result.",
+    "source": "bank",
+    "skill_tags": [
+      "sql",
+      "group-by",
+      "aggregation"
+    ]
+  },
+  {
+    "text": "Write a SQL query to list the five employees with the highest salary, using a table called employees with the columns name and salary.",
+    "type": "coding",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Selects name and salary; ORDER BY salary descending; limits to five rows with LIMIT or TOP.",
+    "source": "bank",
+    "skill_tags": [
+      "sql",
+      "order-by",
+      "limit"
+    ]
+  },
+  {
+    "text": "Using Python and pandas, write code that loads a CSV file and shows how many missing values each column has.",
+    "type": "coding",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Imports pandas; reads the CSV with read_csv; uses isnull or isna with sum; prints or returns the result per column.",
+    "source": "bank",
+    "skill_tags": [
+      "pandas",
+      "python",
+      "data-cleaning"
+    ]
+  },
+  {
+    "text": "Write a SQL query that shows only the customers who placed more than three orders, using a table called orders with a column called customer_id.",
+    "type": "coding",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": "GROUP BY customer_id; COUNT of orders; HAVING count greater than three, not WHERE; selects customer_id and the count.",
+    "source": "bank",
+    "skill_tags": [
+      "sql",
+      "having",
+      "group-by"
+    ]
+  },
+  {
+    "text": "Using pandas, write code that groups a sales table by month and shows the average order value for each month. Assume the table has a date column and an amount column.",
+    "type": "coding",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": "Converts the date column to datetime; extracts the month or period; groups by month; takes the mean of amount; considers the year so months do not mix.",
+    "source": "bank",
+    "skill_tags": [
+      "pandas",
+      "python",
+      "group-by",
+      "dates"
+    ]
+  },
+  {
+    "text": "How would you diagnose and resolve a sudden p99 latency spike in a production data analyst system?",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Correlate metrics, distributed traces, and slow logs\nCheck resource saturation (CPU, memory, I/O, locks)\nIsolate recent deploys or traffic pattern shifts\nApply targeted mitigation and add regression alerts",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "data_analyst",
+      "architecture"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "Explain a critical security or data-integrity failure mode in data analyst systems and how to prevent it.",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "completeness",
+    "ideal_points": "Identify the concrete threat vector or race condition\nExplain blast radius and detection signals\nImplement defense-in-depth validation and least privilege\nVerify recovery with automated tests",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "data_analyst",
+      "architecture"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "How do you design data analyst workflows for high availability, graceful degradation, and zero-downtime rollouts?",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "clarity",
+    "ideal_points": "Eliminate single points of failure with health checks\nUse circuit breakers, timeouts, and safe fallbacks\nDeploy backward-compatible schema and canary rollouts\nMonitor error budgets and automate rollback",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "data_analyst",
+      "architecture"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "What key architectural trade-offs do you evaluate when scaling a data analyst solution by 10x?",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "relevance",
+    "ideal_points": "Clarify read/write ratio and consistency requirements\nIdentify the primary bottleneck before optimizing\nCompare horizontal scaling, caching, and async queues\nQuantify operational complexity vs latency gains",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "data_analyst",
+      "architecture"
+    ],
+    "source": "bank"
+  }
+]

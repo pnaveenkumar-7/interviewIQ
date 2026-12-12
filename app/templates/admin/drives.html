@@ -1,0 +1,310 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Placement Drives - Admin{% endblock %}
+
+{% block content %}
+<div class="stack-lg">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Campus Placement Drives</h1>
+      <p class="page-subtitle">Create company drives, set PRI eligibility cutoffs, and shortlist applicants.</p>
+    </div>
+  </div>
+
+  <!-- Create Placement Drive Form -->
+  <div class="card">
+    <h2 class="card-title">Create New Placement Drive</h2>
+    <form method="POST" action="{{ url_for('admin.placement_drive_create') }}" class="stack-md">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <div class="grid-3">
+        <div class="form-group">
+          <label for="company_name">Company Name *</label>
+          <input type="text" id="company_name" name="company_name" class="form-control" required placeholder="e.g. Zoho, TCS, Infosys">
+        </div>
+        <div class="form-group">
+          <label for="job_role">Job Role *</label>
+          <input type="text" id="job_role" name="job_role" class="form-control" required placeholder="e.g. Software Developer">
+        </div>
+        <div class="form-group">
+          <label for="package_ctc">Package / CTC</label>
+          <input type="text" id="package_ctc" name="package_ctc" class="form-control" placeholder="e.g. 6.5 LPA">
+        </div>
+      </div>
+
+      <div class="grid-4" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+        <div class="form-group">
+          <label for="location">Location</label>
+          <input type="text" id="location" name="location" class="form-control" placeholder="e.g. Chennai / Hybrid">
+        </div>
+        <div class="form-group">
+          <label for="min_pri_score">Min PRI Cutoff (0 - 10)</label>
+          <input type="number" id="min_pri_score" name="min_pri_score" class="form-control" min="0" max="10" step="0.1" value="6.0">
+        </div>
+        <div class="form-group">
+          <label for="allowed_batch_id">Eligible Batch</label>
+          <select id="allowed_batch_id" name="allowed_batch_id" class="form-control">
+            <option value="">All Batches</option>
+            {% for b in batches %}
+              <option value="{{ b.id }}">{{ b.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="target_role_slug">Recommended Mock Role</label>
+          <select id="target_role_slug" name="target_role_slug" class="form-control">
+            <option value="">General / Any</option>
+            {% for r in roles %}
+              <option value="{{ r.slug }}">{{ r.display_name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="form-group">
+          <label for="total_rounds">Total Rounds</label>
+          <input type="number" id="total_rounds" name="total_rounds" class="form-control" min="1" max="10" value="3">
+        </div>
+        <div class="form-group" style="grid-column: span 2;">
+          <label>Round Names (auto-generated from Total Rounds)</label>
+          <div id="round-names-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.5rem;"></div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="form-group">
+          <label for="application_deadline">Application Deadline</label>
+          <input type="datetime-local" id="application_deadline" name="application_deadline" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="drive_date">Drive Date</label>
+          <input type="datetime-local" id="drive_date" name="drive_date" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="status">Initial Status</label>
+          <select id="status" name="status" class="form-control">
+            <option value="open" selected>Open (Accepting Applications)</option>
+            <option value="upcoming">Upcoming (Announced)</option>
+            <option value="closed">Closed</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Eligibility &amp; Drive Notes</label>
+        <textarea id="description" name="description" class="form-control" rows="2" placeholder="Job description, bond/internship details, skills expected..."></textarea>
+      </div>
+
+      <!-- Google Forms-style Custom Question Builder -->
+      <div class="form-group" style="padding: 1rem; border-radius: var(--radius-md); background: var(--surface-subtle); border: 1px solid var(--border-color);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem; flex-wrap: wrap; gap: 0.5rem;">
+          <div>
+            <label style="margin: 0; font-size: 0.95rem;">Custom Application Questions (Form Builder)</label>
+            <span class="form-hint" style="margin: 0;">Add custom fields with data type, options, and required toggle.</span>
+          </div>
+          <button type="button" id="btn-add-custom-question" class="btn btn-outline btn-sm">+ Add Question</button>
+        </div>
+        <input type="hidden" id="custom_questions_payload" name="custom_questions_payload" value="[]">
+        <div id="custom-questions-list" class="stack-sm"></div>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end;">
+        <button type="submit" class="btn btn-primary">+ Publish Placement Drive</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Active & Past Drives List -->
+  <div class="card">
+    <h2 class="card-title">All Placement Drives ({{ drives|length }})</h2>
+
+    {% if drives %}
+      <div class="grid-2" style="margin-top: 0.75rem;">
+        {% for d in drives %}
+          <div class="drive-card-3d">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.5rem;">
+              <div>
+                <h3 style="font-size: 1.05rem; font-weight: 800; margin: 0;">{{ d.company_name }}</h3>
+                <div style="font-size: 0.88rem; color: var(--primary); font-weight: 600;">{{ d.job_role }}</div>
+              </div>
+              <span class="badge {% if d.status == 'open' %}badge-success{% elif d.status == 'upcoming' %}badge-info{% elif d.status == 'completed' %}badge-neutral{% else %}badge-warning{% endif %}">
+                {{ d.status|capitalize }}
+              </span>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.65rem; font-size: 0.8rem;">
+              {% if d.package_ctc %}<span class="role-tag">💰 {{ d.package_ctc }}</span>{% endif %}
+              {% if d.location %}<span class="role-tag">📍 {{ d.location }}</span>{% endif %}
+              <span class="role-tag">🎯 Min PRI: {{ "%.1f"|format(d.min_pri_score or 0) }}</span>
+              <span class="role-tag">🔄 {{ d.total_rounds or 1 }} Round{% if (d.total_rounds or 1) != 1 %}s{% endif %}</span>
+              <span class="role-tag">👥 {{ d.applications|length }} Applicant{% if d.applications|length != 1 %}s{% endif %}</span>
+              <span class="role-tag">🎓 {{ d.allowed_batch.name if d.allowed_batch else 'All Batches' }}</span>
+            </div>
+            {% if d.rounds_detail %}
+              <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.45rem;"><strong>Rounds:</strong> {{ d.rounds_detail }}</div>
+            {% endif %}
+
+            {% if d.description %}
+              <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 0.75rem;">{{ d.description }}</p>
+            {% endif %}
+
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; border-top: 1px solid var(--border-color); padding-top: 0.65rem;">
+              <a href="{{ url_for('admin.placement_drive_detail', drive_id=d.id) }}" class="btn btn-primary btn-sm">
+                Manage Applicants &rarr;
+              </a>
+
+              <div style="display: flex; gap: 0.4rem; align-items: center;">
+                <form method="POST" action="{{ url_for('admin.placement_drive_update_status', drive_id=d.id) }}" style="display: flex; gap: 0.35rem; align-items: center; margin: 0;">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="next" value="{{ url_for('admin.placement_drives_list') }}">
+                  <select name="status" class="form-control" style="width: auto; padding: 0.25rem 0.5rem; font-size: 0.8rem;" onchange="this.form.submit()">
+                    {% for st in ['upcoming', 'open', 'closed', 'completed'] %}
+                      <option value="{{ st }}" {% if d.status == st %}selected{% endif %}>{{ st|capitalize }}</option>
+                    {% endfor %}
+                  </select>
+                </form>
+
+                <form method="POST" action="{{ url_for('admin.placement_drive_delete', drive_id=d.id) }}" style="margin: 0;" onsubmit="return confirm('Delete this placement drive and all its applications?');">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button type="submit" class="btn btn-outline btn-sm" style="color: var(--danger); border-color: var(--danger-border);">Delete</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <p style="margin-bottom: 0;">No placement drives created yet. Use the form above to publish your first campus drive.</p>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  // 1. Dynamic Round Name Boxes
+  var totalRoundsInput = document.getElementById("total_rounds");
+  var roundContainer = document.getElementById("round-names-container");
+  var defaultRoundNames = ["Aptitude / Online Test", "Technical Interview", "HR Interview"];
+
+  function renderRoundBoxes() {
+    if (!totalRoundsInput || !roundContainer) return;
+    var count = Math.max(1, Math.min(10, parseInt(totalRoundsInput.value || "1", 10) || 1));
+    var existing = [];
+    roundContainer.querySelectorAll("input[name='round_names[]']").forEach(function (inp) {
+      existing.push(inp.value);
+    });
+    roundContainer.innerHTML = "";
+    for (var i = 0; i < count; i++) {
+      var wrap = document.createElement("div");
+      var inp = document.createElement("input");
+      inp.type = "text";
+      inp.name = "round_names[]";
+      inp.className = "form-control";
+      inp.placeholder = "Round " + (i + 1) + (defaultRoundNames[i] ? " (e.g. " + defaultRoundNames[i] + ")" : " Name");
+      if (existing[i] !== undefined) {
+        inp.value = existing[i];
+      }
+      wrap.appendChild(inp);
+      roundContainer.appendChild(wrap);
+    }
+  }
+
+  if (totalRoundsInput && roundContainer) {
+    renderRoundBoxes();
+    totalRoundsInput.addEventListener("input", renderRoundBoxes);
+    totalRoundsInput.addEventListener("change", renderRoundBoxes);
+  }
+
+  // 2. Google Forms-Style Custom Question Builder
+  var addQBtn = document.getElementById("btn-add-custom-question");
+  var qList = document.getElementById("custom-questions-list");
+  var qPayload = document.getElementById("custom_questions_payload");
+  var driveForm = qPayload ? qPayload.closest("form") : null;
+
+  function addQuestionCard(initial) {
+    if (!qList) return;
+    var data = initial || { label: "", type: "short_text", required: true, options: "" };
+
+    var card = document.createElement("div");
+    card.className = "info-card";
+    card.style.padding = "0.75rem";
+    card.style.background = "var(--surface)";
+    card.style.border = "1px solid var(--border-color)";
+    card.style.borderRadius = "var(--radius-md)";
+
+    card.innerHTML =
+      '<div style="display: grid; grid-template-columns: 1.6fr 1fr auto auto; gap: 0.5rem; align-items: center;">' +
+        '<input type="text" class="form-control cq-label" placeholder="Question text (e.g. GitHub Link, Preferred Location)" value="">' +
+        '<select class="form-control cq-type">' +
+          '<option value="short_text">Short Text</option>' +
+          '<option value="textarea">Paragraph</option>' +
+          '<option value="number">Number</option>' +
+          '<option value="url">URL / Link</option>' +
+          '<option value="email">Email</option>' +
+          '<option value="date">Date</option>' +
+          '<option value="yes_no">Yes / No</option>' +
+          '<option value="radio">Radio Buttons (Single Choice)</option>' +
+          '<option value="select">Multiple Choice (Dropdown)</option>' +
+          '<option value="file">File Upload (Resume / PDF)</option>' +
+        '</select>' +
+        '<label style="display: flex; align-items: center; gap: 0.3rem; font-size: 0.82rem; font-weight: 600; margin: 0; white-space: nowrap; cursor: pointer;">' +
+          '<input type="checkbox" class="cq-required" checked> Required' +
+        '</label>' +
+        '<button type="button" class="btn btn-outline btn-sm cq-remove" title="Remove question" style="color: var(--danger); border-color: var(--danger-border);">&times;</button>' +
+      '</div>' +
+      '<div class="cq-options-wrap" style="display: none; margin-top: 0.5rem;">' +
+        '<input type="text" class="form-control cq-options" placeholder="Comma-separated options (e.g. Bengaluru, Chennai, Remote)">' +
+      '</div>';
+
+    var labelInp = card.querySelector(".cq-label");
+    var typeSel = card.querySelector(".cq-type");
+    var reqChk = card.querySelector(".cq-required");
+    var optsWrap = card.querySelector(".cq-options-wrap");
+    var optsInp = card.querySelector(".cq-options");
+    var remBtn = card.querySelector(".cq-remove");
+
+    labelInp.value = data.label || "";
+    typeSel.value = data.type || "short_text";
+    reqChk.checked = data.required !== false;
+    optsInp.value = data.options || "";
+    optsWrap.style.display = (typeSel.value === "select" || typeSel.value === "radio") ? "block" : "none";
+
+    typeSel.addEventListener("change", function () {
+      optsWrap.style.display = (typeSel.value === "select" || typeSel.value === "radio") ? "block" : "none";
+    });
+    remBtn.addEventListener("click", function () {
+      card.remove();
+    });
+
+    qList.appendChild(card);
+  }
+
+  if (addQBtn) {
+    addQBtn.addEventListener("click", function () {
+      addQuestionCard();
+    });
+  }
+
+  if (driveForm && qPayload && qList) {
+    driveForm.addEventListener("submit", function () {
+      var items = [];
+      qList.querySelectorAll(".info-card").forEach(function (card) {
+        var lbl = (card.querySelector(".cq-label").value || "").trim();
+        if (!lbl) return;
+        var t = card.querySelector(".cq-type").value || "short_text";
+        var req = card.querySelector(".cq-required").checked;
+        var optsRaw = (card.querySelector(".cq-options").value || "").trim();
+        var opts = (t === "select" || t === "radio")
+          ? optsRaw.split(",").map(function (s) { return s.trim(); }).filter(Boolean)
+          : [];
+        items.push({ label: lbl, type: t, required: req, options: opts });
+      });
+      qPayload.value = JSON.stringify(items);
+    });
+  }
+});
+</script>
+{% endblock %}

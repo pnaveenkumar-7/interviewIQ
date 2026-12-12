@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block title %}Placement Drives - AI Mock Interview{% endblock %}
+
+{% block content %}
+<div class="stack-lg">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Campus Placement Drives</h1>
+      <p class="page-subtitle">Check your eligibility against your Placement Readiness Index (PRI), apply to drives, and practice for target roles.</p>
+    </div>
+    <div class="stat-card stat-card--accent" style="padding: 0.7rem 1.1rem; min-width: 185px;">
+      <span class="stat-label">Your Current PRI</span>
+      <strong class="stat-value" style="font-size: 1.35rem; color: var(--accent);">{{ "%.1f"|format(student_pri) }} <span style="font-size: 0.85rem; color: var(--text-muted);">/ 10</span></strong>
+    </div>
+  </div>
+
+  {% if drives %}
+    <div class="grid-2">
+      {% for d in drives %}
+        {% set app_row = my_apps.get(d.id) %}
+        {% set is_eligible = student_pri >= (d.min_pri_score or 0) %}
+        <div class="drive-card-3d">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.5rem;">
+            <div>
+              <h2 style="font-size: 1.1rem; font-weight: 800; margin: 0;">{{ d.company_name }}</h2>
+              <div style="font-size: 0.9rem; color: var(--primary); font-weight: 600;">{{ d.job_role }}</div>
+            </div>
+            <span class="badge {% if d.status == 'open' %}badge-success{% elif d.status == 'upcoming' %}badge-info{% else %}badge-neutral{% endif %}">
+              {{ d.status|capitalize }}
+            </span>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.65rem; font-size: 0.8rem;">
+            {% if d.package_ctc %}<span class="role-tag">💰 {{ d.package_ctc }}</span>{% endif %}
+            {% if d.location %}<span class="role-tag">📍 {{ d.location }}</span>{% endif %}
+            <span class="role-tag">🎯 Min PRI: {{ "%.1f"|format(d.min_pri_score or 0) }}</span>
+            <span class="role-tag">🔄 {{ d.total_rounds or 1 }} Round{% if (d.total_rounds or 1) != 1 %}s{% endif %}</span>
+            {% if d.drive_date %}<span class="role-tag">📅 {{ d.drive_date.strftime('%b %d, %Y') }}</span>{% endif %}
+          </div>
+          {% if d.rounds_detail %}
+            <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.5rem;"><strong>Rounds:</strong> {{ d.rounds_detail }}</div>
+          {% endif %}
+
+          {% if d.description %}
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.85rem;">{{ d.description }}</p>
+          {% endif %}
+
+          {% set custom_qs = d.get_custom_questions() %}
+          <div style="border-top: 1px solid var(--border-color); padding-top: 0.75rem;">
+            {% if app_row %}
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+                <div>
+                  <span class="badge {% if app_row.status == 'selected' %}badge-success{% elif app_row.status in ('shortlisted', 'interview_round') %}badge-info{% elif app_row.status == 'rejected' %}badge-danger{% else %}badge-success{% endif %}">
+                    Application: {{ app_row.status|replace('_', ' ')|title }}
+                  </span>
+                  {% if app_row.current_round %}
+                    <span class="role-tag" style="margin-left: 0.35rem;">{{ app_row.current_round }}</span>
+                  {% endif %}
+                </div>
+                <a href="{{ url_for('interview.start_interview', role=d.target_role_slug) if d.target_role_slug else url_for('interview.start_interview') }}" class="btn btn-outline btn-sm">
+                  Practice Mock Interview
+                </a>
+              </div>
+            {% elif d.status != 'open' %}
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+                <span class="badge badge-neutral">Applications {{ d.status|capitalize }}</span>
+                <a href="{{ url_for('interview.start_interview', role=d.target_role_slug) if d.target_role_slug else url_for('interview.start_interview') }}" class="btn btn-outline btn-sm">
+                  Practice Mock Interview
+                </a>
+              </div>
+            {% elif is_eligible %}
+              <form method="POST" action="{{ url_for('dashboard.apply_placement_drive', drive_id=d.id) }}" enctype="multipart/form-data" class="stack-sm" style="margin: 0;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                {% for q_item in custom_qs %}
+                  {% set field_id = 'drive-' ~ d.id ~ '-q-' ~ loop.index0 %}
+                  {% set field_name = 'custom_q_' ~ loop.index0 %}
+                  <div class="form-group" style="margin-bottom: 0.45rem;">
+                    <label for="{{ field_id }}" style="font-size: 0.82rem;">
+                      {{ q_item.label }}{% if q_item.required %} <span style="color: var(--danger);">*</span>{% endif %}
+                    </label>
+                    {% if q_item.type == 'textarea' %}
+                      <textarea id="{{ field_id }}" name="{{ field_name }}" class="form-control" rows="2" {% if q_item.required %}required{% endif %} placeholder="Your answer..."></textarea>
+                    {% elif q_item.type == 'yes_no' %}
+                      <div style="display: flex; gap: 1rem; padding: 0.25rem 0;">
+                        <label style="display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 500; margin: 0; cursor: pointer;">
+                          <input type="radio" name="{{ field_name }}" value="Yes" {% if q_item.required %}required{% endif %}> Yes
+                        </label>
+                        <label style="display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 500; margin: 0; cursor: pointer;">
+                          <input type="radio" name="{{ field_name }}" value="No" {% if q_item.required %}required{% endif %}> No
+                        </label>
+                      </div>
+                    {% elif q_item.type == 'radio' %}
+                      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; padding: 0.25rem 0;">
+                        {% for opt in q_item.options %}
+                          <label style="display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 500; margin: 0; cursor: pointer;">
+                            <input type="radio" name="{{ field_name }}" value="{{ opt }}" {% if q_item.required %}required{% endif %}> {{ opt }}
+                          </label>
+                        {% endfor %}
+                      </div>
+                    {% elif q_item.type == 'file' %}
+                      <input type="file" id="{{ field_id }}" name="{{ field_name }}" class="form-control" accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg" {% if q_item.required %}required{% endif %}>
+                    {% elif q_item.type == 'select' %}
+                      <select id="{{ field_id }}" name="{{ field_name }}" class="form-control" {% if q_item.required %}required{% endif %}>
+                        <option value="">Select an option...</option>
+                        {% for opt in q_item.options %}
+                          <option value="{{ opt }}">{{ opt }}</option>
+                        {% endfor %}
+                      </select>
+                    {% elif q_item.type in ('number', 'url', 'email', 'date') %}
+                      <input type="{{ q_item.type }}" id="{{ field_id }}" name="{{ field_name }}" class="form-control" {% if q_item.required %}required{% endif %} placeholder="{% if q_item.type == 'url' %}https://...{% elif q_item.type == 'email' %}name@example.com{% else %}Enter value...{% endif %}">
+                    {% else %}
+                      <input type="text" id="{{ field_id }}" name="{{ field_name }}" class="form-control" {% if q_item.required %}required{% endif %} placeholder="Your answer...">
+                    {% endif %}
+                  </div>
+                {% endfor %}
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+                  <button type="submit" class="btn btn-primary btn-sm">Apply Now &rarr;</button>
+                  <a href="{{ url_for('interview.start_interview', role=d.target_role_slug) if d.target_role_slug else url_for('interview.start_interview') }}" class="btn btn-outline btn-sm">
+                    Practice Mock Interview
+                  </a>
+                </div>
+              </form>
+            {% else %}
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+                <span class="badge badge-warning">Need {{ "%.1f"|format((d.min_pri_score or 0) - student_pri) }} more PRI</span>
+                <a href="{{ url_for('interview.start_interview', role=d.target_role_slug) if d.target_role_slug else url_for('interview.start_interview') }}" class="btn btn-outline btn-sm">
+                  Practice Mock Interview
+                </a>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="card empty-state">
+      <p style="margin-bottom: 0;">No placement drives have been announced for your batch yet.</p>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

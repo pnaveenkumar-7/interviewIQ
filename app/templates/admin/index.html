@@ -1,0 +1,671 @@
+{% extends "base.html" %}
+
+{% block title %}Placement Officer Overview - AI Mock Interview Coach{% endblock %}
+
+{% block content %}
+<div class="stack-lg">
+
+  <!-- Header & Cohort Batch Filter -->
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Placement Officer / Admin Dashboard</h1>
+      <p class="page-subtitle">Cohort interview participation, rubric performance benchmarks, and mode comparison.</p>
+    </div>
+
+    <form method="GET" action="{{ url_for('admin.admin_index') }}" style="display: flex; align-items: center; gap: 0.5rem;">
+      <label for="batch_id" style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin: 0;">Batch Filter:</label>
+      <select id="batch_id" name="batch_id" class="form-control" onchange="this.form.submit()" style="min-width: 190px; width: auto;">
+        <option value="" {% if not selected_batch_id %}selected{% endif %}>All Batches (All Students)</option>
+        {% for b in batches %}
+          <option value="{{ b.id }}" {% if selected_batch_id == b.id %}selected{% endif %}>{{ b.name }}</option>
+        {% endfor %}
+      </select>
+      {% if selected_batch_id %}
+        <a href="{{ url_for('admin.admin_index') }}" class="btn btn-outline btn-sm">Clear</a>
+      {% endif %}
+    </form>
+  </div>
+
+  <!-- Summary Statistics Cards -->
+  <div class="grid-4" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+    <div class="stat-card">
+      <span class="stat-label">Total Students</span>
+      <strong class="stat-value">{{ summary.total_students }}</strong>
+    </div>
+
+    <div class="stat-card stat-card--info">
+      <span class="stat-label">Active Students (&ge; 1 Finished)</span>
+      <strong class="stat-value" style="color: var(--info);">{{ summary.active_students }}</strong>
+    </div>
+
+    <div class="stat-card">
+      <span class="stat-label">Total Finished Interviews</span>
+      <strong class="stat-value" style="color: var(--primary);">{{ summary.total_finished_interviews }}</strong>
+    </div>
+
+    <div class="stat-card stat-card--success">
+      <span class="stat-label">Cohort Average Score</span>
+      <strong class="stat-value" style="color: var(--success);">
+        {% if summary.overall_avg_score is not none %}{{ summary.overall_avg_score }} <span style="font-size: 1rem; color: var(--text-muted); font-weight: 500;">/ 10</span>{% else %}&mdash;{% endif %}
+      </strong>
+    </div>
+
+    <div class="stat-card stat-card--accent">
+      <span class="stat-label">Students with Resume</span>
+      <strong class="stat-value" style="color: var(--accent);">{{ summary.students_with_resume|default(0) }}</strong>
+    </div>
+  </div>
+
+  <!-- Row 1: Rubric Dimension Benchmarks (Inline SVG) & Common Weak Skills -->
+  <div class="grid-2">
+    <div class="card">
+      <h2 class="card-title">Rubric Dimension Benchmarks</h2>
+      <p class="card-subtitle">
+        Cohort averages across dimensions. <em>Note: Technical accuracy is measured exclusively from technical interviews.</em>
+      </p>
+
+      {% if summary.total_finished_interviews > 0 %}
+        <div style="width: 100%; overflow: hidden; margin-bottom: 0.75rem;">
+          <svg id="admin-dim-svg" viewBox="0 0 480 200" width="100%" height="200" role="img" aria-label="Bar chart showing cohort averages for each rubric dimension" style="display: block;"></svg>
+        </div>
+
+        <details style="font-size: 0.85rem;">
+          <summary style="cursor: pointer; font-weight: 600; color: var(--text-muted);">View Dimension Averages Table (Accessible View)</summary>
+          <div class="table-wrap" style="margin-top: 0.5rem;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Dimension</th>
+                  <th style="text-align: right;">Cohort Average</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for row in dim_table %}
+                <tr>
+                  <td>{{ row.dimension }}</td>
+                  <td style="text-align: right; font-weight: 700; color: var(--primary);">{{ "%.2f"|format(row.score) }} / 10</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      {% else %}
+        <div class="empty-state">
+          <p style="margin-bottom: 0;">No finished interview sessions recorded in this cohort yet.</p>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Common Weak Skills Distribution</h2>
+      <p class="card-subtitle">
+        Count of students for whom each dimension represents their lowest running average. <em>(Technical accuracy ignored for HR/Behavioral-only candidates).</em>
+      </p>
+
+      {% if summary.active_students > 0 %}
+        <div style="width: 100%; overflow: hidden; margin-bottom: 0.75rem;">
+          <svg id="admin-weak-svg" viewBox="0 0 480 185" width="100%" height="185" role="img" aria-label="Horizontal bar chart showing common weak skills across students" style="display: block;"></svg>
+        </div>
+      {% endif %}
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rubric Dimension</th>
+              <th style="text-align: right;">Students Affected</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in weak_skills_table %}
+            <tr>
+              <td style="font-weight: 600;">{{ item.dimension }}</td>
+              <td style="text-align: right;">
+                <span class="badge {% if item.count > 0 %}badge-danger{% else %}badge-neutral{% endif %}">
+                  {{ item.count }} student{% if item.count != 1 %}s{% endif %}
+                </span>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Placement Readiness Index (PRI) & Batch Competency Heatmap -->
+  {% if pri_metrics and pri_metrics.total_assessed > 0 %}
+  <div class="card" style="border-left: 4px solid var(--accent); margin-bottom: 1.5rem;">
+    <div class="page-header" style="margin-bottom: 0.75rem;">
+      <div>
+        <h2 class="card-title" style="margin-bottom: 0.2rem; display: flex; align-items: center; gap: 0.5rem;">
+          <span>🎯 Placement Readiness Index (PRI) &amp; Skill Heatmap</span>
+          <span class="role-tag badge-neutral" style="font-size: 0.75rem;">Campus Hiring Intelligence</span>
+        </h2>
+        <p class="page-subtitle">
+          Holistic candidate employability index: 45% Technical + 30% Communication + 15% Delivery + 10% Consistency.
+        </p>
+      </div>
+      <div style="text-align: right;">
+        <span class="stat-label">Cohort Average PRI</span>
+        <strong style="font-size: 1.4rem; color: var(--accent);">{{ pri_metrics.avg_pri }} / 10</strong>
+      </div>
+    </div>
+
+    <!-- Placement Tiers Distribution Cards + Donut Chart -->
+    <div style="display: grid; grid-template-columns: minmax(180px, 220px) 1fr; gap: 1rem; align-items: center; margin-bottom: 1.25rem;">
+      <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+        <svg id="admin-pri-donut-svg" viewBox="0 0 180 180" width="170" height="170" role="img" aria-label="Donut chart of Placement Readiness Index tiers"></svg>
+      </div>
+      <div class="grid-3" style="margin-bottom: 0;">
+      <div class="stat-card" style="border-top: 3px solid #16a34a; background: rgba(22, 163, 74, 0.05);">
+        <span class="stat-label" style="color: #16a34a; font-weight: 700;">🌟 Tier-1 Product Ready (&ge; 8.0)</span>
+        <strong class="stat-value" style="color: #16a34a;">{{ pri_metrics.tier1_count }} <span style="font-size: 0.95rem; font-weight: 500; color: var(--text-muted);">({{ pri_metrics.tier1_pct }}%)</span></strong>
+        <span class="form-hint" style="margin-top: 0.25rem;">Amazon, Swiggy, Zoho profile target</span>
+      </div>
+
+      <div class="stat-card" style="border-top: 3px solid #2563eb; background: rgba(37, 99, 235, 0.05);">
+        <span class="stat-label" style="color: #2563eb; font-weight: 700;">💼 Service Company Ready (6.0 - 7.9)</span>
+        <strong class="stat-value" style="color: #2563eb;">{{ pri_metrics.service_ready_count }} <span style="font-size: 0.95rem; font-weight: 500; color: var(--text-muted);">({{ pri_metrics.service_ready_pct }}%)</span></strong>
+        <span class="form-hint" style="margin-top: 0.25rem;">TCS, Infosys, Cognizant profile target</span>
+      </div>
+
+      <div class="stat-card" style="border-top: 3px solid #d97706; background: rgba(217, 119, 6, 0.05);">
+        <span class="stat-label" style="color: #d97706; font-weight: 700;">⚠️ Needs Remediation (&lt; 6.0)</span>
+        <strong class="stat-value" style="color: #d97706;">{{ pri_metrics.remediation_count }} <span style="font-size: 0.95rem; font-weight: 500; color: var(--text-muted);">({{ pri_metrics.remediation_pct }}%)</span></strong>
+        <span class="form-hint" style="margin-top: 0.25rem;">Requires targeted micro-drills</span>
+      </div>
+      </div>
+    </div>
+
+    <!-- Batch Competency Heatmap -->
+    <div style="margin-bottom: 1rem;">
+      <h3 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem;">Batch Skill Gap Heatmap</h3>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.65rem;">
+        {% for item in pri_metrics.heatmap %}
+          <div style="padding: 0.65rem 0.85rem; border-radius: 6px; background: {{ item.status_bg }}; border: 1px solid {{ item.status_color }}44;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+              <span style="font-weight: 700; font-size: 0.82rem; color: var(--text-main);">{{ item.dimension }}</span>
+              <span style="font-size: 0.72rem; font-weight: 700; color: {{ item.status_color }};">{{ item.status_label }}</span>
+            </div>
+            <div style="font-size: 1.1rem; font-weight: 800; color: {{ item.status_color }};">
+              {{ "%.1f"|format(item.avg_score) }} <span style="font-size: 0.75rem; font-weight: 500; color: var(--text-muted);">/ 10</span>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Student Placement Readiness Roster (Expandable) -->
+    <details style="font-size: 0.88rem; margin-top: 0.75rem;">
+      <summary style="cursor: pointer; font-weight: 600; color: var(--primary);">
+        📋 View Detailed Candidate Placement Readiness Roster ({{ pri_metrics.total_assessed }} Students)
+      </summary>
+      <div class="table-wrap" style="margin-top: 0.75rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>Student Name</th>
+              <th>Batch</th>
+              <th style="text-align: center;">Technical Avg</th>
+              <th style="text-align: center;">Communication</th>
+              <th style="text-align: center;">PRI Score</th>
+              <th style="text-align: center;">Placement Category</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for s in pri_metrics.students %}
+              <tr>
+                <td>
+                  <a href="{{ url_for('admin.student_detail', student_id=s.student_id) }}" style="font-weight: 600;">{{ s.name }}</a>
+                  <div class="form-hint" style="margin: 0;">{{ s.email }}</div>
+                </td>
+                <td>{{ s.batch_name }}</td>
+                <td style="text-align: center; font-weight: 600;">{{ "%.1f"|format(s.tech_avg) }}</td>
+                <td style="text-align: center; font-weight: 600;">{{ "%.1f"|format(s.comm_avg) }}</td>
+                <td style="text-align: center; font-weight: 800; color: var(--accent);">{{ "%.1f"|format(s.pri) }} / 10</td>
+                <td style="text-align: center;">
+                  <span class="badge {{ s.tier_class }}">{{ s.tier_label }}</span>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+  {% endif %}
+
+  <!-- Row 2: Participation & Performers -->
+  <div class="grid-2">
+    <div class="card">
+      <h2 class="card-title">Student Practice Participation</h2>
+      <p class="card-subtitle">Distribution of students by number of completed mock interviews.</p>
+
+      <div class="grid-4">
+        <div class="info-card" style="text-align: center;">
+          <span class="stat-label">0 Sessions</span>
+          <strong style="font-size: 1.5rem; color: var(--text-subtle);">{{ participation['0'] }}</strong>
+        </div>
+        <div class="info-card" style="text-align: center;">
+          <span class="stat-label">1 Session</span>
+          <strong style="font-size: 1.5rem; color: var(--primary);">{{ participation['1'] }}</strong>
+        </div>
+        <div class="info-card" style="text-align: center;">
+          <span class="stat-label">2 Sessions</span>
+          <strong style="font-size: 1.5rem; color: var(--success);">{{ participation['2'] }}</strong>
+        </div>
+        <div class="info-card" style="text-align: center;">
+          <span class="stat-label">3+ Sessions</span>
+          <strong style="font-size: 1.5rem; color: var(--accent);">{{ participation['3+'] }}</strong>
+        </div>
+      </div>
+
+      <div style="width: 100%; overflow: hidden; margin-top: 0.85rem;">
+        <svg id="admin-participation-svg" viewBox="0 0 460 155" width="100%" height="155" role="img" aria-label="Bar chart of student interview participation buckets" style="display: block;"></svg>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Student Performance Highlights</h2>
+      <p class="card-subtitle" style="margin-bottom: 0.75rem;">
+        Top 5 and bottom 5 students by average overall score (min. 1 scored session).
+        <strong style="color: var(--warning); display: block; margin-top: 0.25rem;">Note: Results with few sessions are unreliable.</strong>
+      </p>
+
+      {% if top_performers %}
+        <div class="grid-2">
+          <div>
+            <span class="stat-label" style="color: var(--success); display: block; margin-bottom: 0.35rem;">Top Performers</span>
+            <ul style="list-style: none; font-size: 0.85rem;">
+              {% for p in top_performers %}
+              <li style="display: flex; justify-content: space-between; align-items: center; padding: 0.35rem 0; border-bottom: 1px dashed var(--border-color);">
+                <div>
+                  <a href="{{ url_for('admin.student_detail', student_id=p.student_id) }}" style="font-weight: 600;">{{ p.name }}</a>
+                  <span class="form-hint" style="margin-top: 0;">{{ p.session_count }} session{% if p.session_count != 1 %}s{% endif %}</span>
+                </div>
+                <strong style="color: var(--success);">{{ "%.1f"|format(p.avg_score) }}/10</strong>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+
+          <div>
+            <span class="stat-label" style="color: var(--danger); display: block; margin-bottom: 0.35rem;">Needs Support</span>
+            <ul style="list-style: none; font-size: 0.85rem;">
+              {% for p in bottom_performers %}
+              <li style="display: flex; justify-content: space-between; align-items: center; padding: 0.35rem 0; border-bottom: 1px dashed var(--border-color);">
+                <div>
+                  <a href="{{ url_for('admin.student_detail', student_id=p.student_id) }}" style="font-weight: 600;">{{ p.name }}</a>
+                  <span class="form-hint" style="margin-top: 0;">{{ p.session_count }} session{% if p.session_count != 1 %}s{% endif %}</span>
+                </div>
+                <strong style="color: var(--danger);">{{ "%.1f"|format(p.avg_score) }}/10</strong>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <p style="margin-bottom: 0;">No scored student interviews recorded yet.</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Row 2.5: Cohort Score Trend & Interview Type Breakdown -->
+  <div class="grid-2">
+    <div class="card">
+      <h2 class="card-title">Cohort Score Trend</h2>
+      <p class="card-subtitle">Daily cohort average overall score across recent active days.</p>
+
+      {% if score_trend %}
+        <div style="width: 100%; overflow: hidden;">
+          <svg id="admin-trend-svg" viewBox="0 0 480 200" width="100%" height="200" role="img" aria-label="Line chart of cohort average score over time" style="display: block;"></svg>
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <p style="margin-bottom: 0;">No scored sessions available to plot a trend yet.</p>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Performance by Interview Type</h2>
+      <p class="card-subtitle">Average overall score and completed session count across Technical, HR, and Behavioral rounds.</p>
+
+      {% if summary.total_finished_interviews > 0 %}
+        <div style="width: 100%; overflow: hidden;">
+          <svg id="admin-type-svg" viewBox="0 0 480 200" width="100%" height="200" role="img" aria-label="Bar chart comparing average scores by interview type" style="display: block;"></svg>
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <p style="margin-bottom: 0;">No finished interviews recorded yet.</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Row 3: Adaptive vs. Fixed Comparison -->
+  <div class="card">
+    <div class="page-header" style="margin-bottom: 0.75rem;">
+      <div>
+        <h2 class="card-title" style="margin-bottom: 0.15rem;">Adaptive vs. Fixed Practice Mode Comparison</h2>
+        <p class="page-subtitle">Comparative evaluation of adaptive practice vs. baseline fixed practice.</p>
+      </div>
+      <span class="badge {% if allow_mode_choice %}badge-info{% else %}badge-success{% endif %}">
+        ALLOW_MODE_CHOICE: {{ "Enabled (Student selectable)" if allow_mode_choice else "Disabled (Fixed by account)" }}
+      </span>
+    </div>
+
+    <div class="table-wrap" style="margin-bottom: 0.75rem;">
+      <table>
+        <thead>
+          <tr>
+            <th>Practice Mode</th>
+            <th style="text-align: center;">Students Tested</th>
+            <th style="text-align: center;">Total Sessions</th>
+            <th style="text-align: center;">Cohort Avg Score</th>
+            <th style="text-align: right;">Avg Change (1st to Latest)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for mode_key in ['adaptive', 'fixed'] %}
+          {% set row = comparison[mode_key] %}
+          <tr>
+            <td style="font-weight: 700;">{{ row.mode }} Mode</td>
+            <td style="text-align: center;">{{ row.unique_students }}</td>
+            <td style="text-align: center;">{{ row.total_sessions }}</td>
+            <td style="text-align: center; font-weight: 700; color: var(--primary);">
+              {% if row.avg_score != '—' %}{{ row.avg_score }} / 10{% else %}&mdash;{% endif %}
+            </td>
+            <td style="text-align: right; font-weight: 700; color: {% if '+' in row.avg_change %}var(--success){% elif '-' in row.avg_change %}var(--danger){% else %}var(--text-muted){% endif %};">
+              {{ row.avg_change }}
+              {% if row.eligible_students > 0 %}
+                <span class="form-hint" style="margin-top: 0;">(n = {{ row.eligible_students }} students with &ge; 2 sessions)</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="alert alert-warning" style="margin-bottom: 0;">
+      <strong>Scientific Context:</strong> Small samples; results are indicative only.
+      The comparison is only fair when modes were assigned by account number (ALLOW_MODE_CHOICE=false).
+    </div>
+  </div>
+
+</div>
+
+<script id="admin-chart-data" type="application/json">
+{
+  "hasFinished": {{ (summary.total_finished_interviews > 0)|tojson }},
+  "barLabels": {{ bar_labels|tojson }},
+  "barValues": {{ bar_values|tojson }},
+  "weakSkills": {{ weak_skills_table|tojson }},
+  "participation": {{ participation|tojson }},
+  "priTiers": {
+    "tier1": {{ pri_metrics.tier1_count if pri_metrics else 0 }},
+    "service": {{ pri_metrics.service_ready_count if pri_metrics else 0 }},
+    "remediation": {{ pri_metrics.remediation_count if pri_metrics else 0 }},
+    "total": {{ pri_metrics.total_assessed if pri_metrics else 0 }}
+  },
+  "typeBreakdown": {{ type_breakdown|tojson }},
+  "scoreTrend": {{ score_trend|tojson }}
+}
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var dataEl = document.getElementById("admin-chart-data");
+  if (!dataEl) return;
+
+  var chartData = {};
+  try {
+    chartData = JSON.parse(dataEl.textContent);
+  } catch (err) {
+    return;
+  }
+
+  var ns = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, text) {
+    var node = document.createElementNS(ns, tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        node.setAttribute(k, String(attrs[k]));
+      });
+    }
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function drawVerticalBarChart(svgEl, labels, values, maxVal, options) {
+    if (!svgEl || !labels || !labels.length) return;
+    var opts = options || {};
+    var w = opts.width || 480, h = opts.height || 200;
+    var padL = 34, padR = 12, padT = 18, padB = 34;
+    var plotW = w - padL - padR;
+    var plotH = h - padT - padB;
+    var step = opts.gridStep || (maxVal <= 10 ? 2 : Math.max(1, Math.ceil(maxVal / 4)));
+
+    for (var g = 0; g <= maxVal; g += step) {
+      var gy = padT + plotH - (g / maxVal) * plotH;
+      svgEl.appendChild(el("line", {
+        x1: padL, x2: w - padR, y1: gy, y2: gy,
+        stroke: "var(--border-color)", "stroke-width": 1
+      }));
+      svgEl.appendChild(el("text", {
+        x: padL - 6, y: gy + 4, "text-anchor": "end",
+        "font-size": 10, fill: "var(--text-subtle)"
+      }, String(g)));
+    }
+
+    var n = labels.length || 1;
+    var slotW = plotW / n;
+    var barW = Math.min(54, slotW * 0.56);
+
+    labels.forEach(function (label, idx) {
+      var rawVal = Number(values[idx]) || 0;
+      var val = Math.max(0, Math.min(maxVal, rawVal));
+      var bh = maxVal > 0 ? (val / maxVal) * plotH : 0;
+      var bx = padL + idx * slotW + (slotW - barW) / 2;
+      var by = padT + plotH - bh;
+      var fill = opts.colors ? opts.colors[idx % opts.colors.length] : (idx === 3 ? "var(--accent)" : "var(--primary)");
+
+      var rect = el("rect", {
+        x: bx.toFixed(1), y: by.toFixed(1),
+        width: barW.toFixed(1), height: Math.max(2, bh).toFixed(1),
+        rx: 4, fill: fill
+      });
+      var tip = opts.tooltipFn ? opts.tooltipFn(label, rawVal, idx) : (label + ": " + rawVal);
+      rect.appendChild(el("title", null, tip));
+      svgEl.appendChild(rect);
+
+      var valLabel = opts.valueLabelFn ? opts.valueLabelFn(rawVal, idx) : (opts.isInt ? String(Math.round(rawVal)) : rawVal.toFixed(1));
+      svgEl.appendChild(el("text", {
+        x: (bx + barW / 2).toFixed(1), y: Math.max(12, by - 4).toFixed(1),
+        "text-anchor": "middle", "font-size": 10, "font-weight": 700, fill: "var(--text-main)"
+      }, valLabel));
+
+      var shortLabel = label.length > 14 ? label.slice(0, 13) + "…" : label;
+      svgEl.appendChild(el("text", {
+        x: (bx + barW / 2).toFixed(1), y: h - 10,
+        "text-anchor": "middle", "font-size": 9.5, fill: "var(--text-muted)"
+      }, shortLabel));
+    });
+  }
+
+  // 1. Rubric Dimension Benchmarks
+  var dimSvg = document.getElementById("admin-dim-svg");
+  if (dimSvg && chartData.hasFinished) {
+    drawVerticalBarChart(dimSvg, chartData.barLabels || [], chartData.barValues || [], 10, {
+      tooltipFn: function (l, v) { return l + ": " + v.toFixed(2) + " / 10"; }
+    });
+  }
+
+  // 2. Common Weak Skills (Horizontal Bar Chart)
+  var weakSvg = document.getElementById("admin-weak-svg");
+  if (weakSvg && Array.isArray(chartData.weakSkills) && chartData.weakSkills.length) {
+    var wItems = chartData.weakSkills;
+    var maxCount = Math.max(1, Math.max.apply(null, wItems.map(function (i) { return Number(i.count) || 0; })));
+    var wL = 138, wR = 38, wT = 10, rowH = 33;
+    var wPlot = 480 - wL - wR;
+
+    wItems.forEach(function (item, idx) {
+      var cnt = Number(item.count) || 0;
+      var y = wT + idx * rowH;
+      weakSvg.appendChild(el("text", {
+        x: wL - 8, y: y + 17, "text-anchor": "end",
+        "font-size": 11, "font-weight": 600, fill: "var(--text-main)"
+      }, item.dimension));
+
+      weakSvg.appendChild(el("rect", {
+        x: wL, y: y + 5, width: wPlot, height: 16, rx: 4,
+        fill: "var(--border-color)", opacity: 0.45
+      }));
+
+      var bw = maxCount > 0 ? (cnt / maxCount) * wPlot : 0;
+      var bar = el("rect", {
+        x: wL, y: y + 5, width: Math.max(cnt > 0 ? 6 : 0, bw).toFixed(1), height: 16, rx: 4,
+        fill: cnt > 0 ? "#ef4444" : "var(--text-subtle)"
+      });
+      bar.appendChild(el("title", null, item.dimension + ": " + cnt + " student(s)"));
+      weakSvg.appendChild(bar);
+
+      weakSvg.appendChild(el("text", {
+        x: wL + wPlot + 8, y: y + 17, "text-anchor": "start",
+        "font-size": 11, "font-weight": 700, fill: cnt > 0 ? "#ef4444" : "var(--text-muted)"
+      }, String(cnt)));
+    });
+  }
+
+  // 3. PRI Tiers Donut Chart
+  var priSvg = document.getElementById("admin-pri-donut-svg");
+  if (priSvg && chartData.priTiers && chartData.priTiers.total > 0) {
+    var tiers = [
+      { label: "Tier-1 Ready", count: chartData.priTiers.tier1, color: "#16a34a" },
+      { label: "Service Ready", count: chartData.priTiers.service, color: "#2563eb" },
+      { label: "Needs Remediation", count: chartData.priTiers.remediation, color: "#d97706" }
+    ];
+    var totalT = chartData.priTiers.total;
+    var cx = 90, cy = 90, r = 64, circ = 2 * Math.PI * r;
+    var offset = 0;
+
+    priSvg.appendChild(el("circle", {
+      cx: cx, cy: cy, r: r, fill: "none",
+      stroke: "var(--border-color)", "stroke-width": 20
+    }));
+
+    tiers.forEach(function (t) {
+      if (!t.count) return;
+      var segLen = (t.count / totalT) * circ;
+      var arc = el("circle", {
+        cx: cx, cy: cy, r: r, fill: "none",
+        stroke: t.color, "stroke-width": 20,
+        "stroke-dasharray": segLen.toFixed(2) + " " + circ.toFixed(2),
+        "stroke-dashoffset": (-offset).toFixed(2),
+        transform: "rotate(-90 " + cx + " " + cy + ")"
+      });
+      arc.appendChild(el("title", null, t.label + ": " + t.count + " (" + Math.round((t.count / totalT) * 100) + "%)"));
+      priSvg.appendChild(arc);
+      offset += segLen;
+    });
+
+    priSvg.appendChild(el("text", {
+      x: cx, y: cy - 2, "text-anchor": "middle",
+      "font-size": 22, "font-weight": 800, fill: "var(--text-main)"
+    }, String(totalT)));
+    priSvg.appendChild(el("text", {
+      x: cx, y: cy + 16, "text-anchor": "middle",
+      "font-size": 10, "font-weight": 600, fill: "var(--text-muted)"
+    }, "Assessed"));
+  }
+
+  // 4. Student Practice Participation Bar Chart
+  var partSvg = document.getElementById("admin-participation-svg");
+  if (partSvg && chartData.participation) {
+    var pKeys = ["0", "1", "2", "3+"];
+    var pLabels = ["0 Sessions", "1 Session", "2 Sessions", "3+ Sessions"];
+    var pVals = pKeys.map(function (k) { return Number(chartData.participation[k]) || 0; });
+    var pMax = Math.max(4, Math.max.apply(null, pVals));
+    drawVerticalBarChart(partSvg, pLabels, pVals, pMax, {
+      width: 460, height: 155, isInt: true,
+      colors: ["#94a3b8", "var(--primary)", "#16a34a", "var(--accent)"],
+      tooltipFn: function (l, v) { return l + ": " + v + " student(s)"; }
+    });
+  }
+
+  // 5. Cohort Score Trend Line Chart
+  var trendSvg = document.getElementById("admin-trend-svg");
+  if (trendSvg && Array.isArray(chartData.scoreTrend) && chartData.scoreTrend.length) {
+    var pts = chartData.scoreTrend;
+    var tw = 480, th = 200, tL = 34, tR = 18, tT = 18, tB = 34;
+    var tPlotW = tw - tL - tR, tPlotH = th - tT - tB;
+
+    for (var g = 0; g <= 10; g += 2) {
+      var gy = tT + tPlotH - (g / 10) * tPlotH;
+      trendSvg.appendChild(el("line", {
+        x1: tL, x2: tw - tR, y1: gy, y2: gy,
+        stroke: "var(--border-color)", "stroke-width": 1
+      }));
+      trendSvg.appendChild(el("text", {
+        x: tL - 6, y: gy + 4, "text-anchor": "end",
+        "font-size": 10, fill: "var(--text-subtle)"
+      }, String(g)));
+    }
+
+    var coords = pts.map(function (p, i) {
+      var x = pts.length === 1 ? tL + tPlotW / 2 : tL + (i / (pts.length - 1)) * tPlotW;
+      var val = Math.max(0, Math.min(10, Number(p.avg_score) || 0));
+      var y = tT + tPlotH - (val / 10) * tPlotH;
+      return { x: x, y: y, date: p.date, score: val, count: p.count };
+    });
+
+    if (coords.length > 1) {
+      var areaD = "M " + coords[0].x.toFixed(1) + " " + (tT + tPlotH) + " ";
+      coords.forEach(function (c) { areaD += "L " + c.x.toFixed(1) + " " + c.y.toFixed(1) + " "; });
+      areaD += "L " + coords[coords.length - 1].x.toFixed(1) + " " + (tT + tPlotH) + " Z";
+      trendSvg.appendChild(el("path", { d: areaD, fill: "var(--primary)", opacity: 0.12 }));
+
+      var lineD = coords.map(function (c, idx) {
+        return (idx === 0 ? "M " : "L ") + c.x.toFixed(1) + " " + c.y.toFixed(1);
+      }).join(" ");
+      trendSvg.appendChild(el("path", {
+        d: lineD, fill: "none", stroke: "var(--primary)", "stroke-width": 2.5, "stroke-linecap": "round"
+      }));
+    }
+
+    var labelStep = Math.max(1, Math.ceil(coords.length / 6));
+    coords.forEach(function (c, idx) {
+      var dot = el("circle", {
+        cx: c.x.toFixed(1), cy: c.y.toFixed(1), r: 4.5,
+        fill: "var(--primary)", stroke: "var(--surface)", "stroke-width": 1.5
+      });
+      dot.appendChild(el("title", null, c.date + ": " + c.score.toFixed(2) + " / 10 (" + c.count + " session" + (c.count === 1 ? "" : "s") + ")"));
+      trendSvg.appendChild(dot);
+
+      if (idx % labelStep === 0 || idx === coords.length - 1) {
+        trendSvg.appendChild(el("text", {
+          x: c.x.toFixed(1), y: th - 10, "text-anchor": "middle",
+          "font-size": 9.5, fill: "var(--text-muted)"
+        }, c.date));
+      }
+    });
+  }
+
+  // 6. Performance by Interview Type
+  var typeSvg = document.getElementById("admin-type-svg");
+  if (typeSvg && chartData.hasFinished && Array.isArray(chartData.typeBreakdown)) {
+    var tLabels = chartData.typeBreakdown.map(function (t) { return t.type + " (" + t.count + ")"; });
+    var tVals = chartData.typeBreakdown.map(function (t) { return Number(t.avg_score) || 0; });
+    drawVerticalBarChart(typeSvg, tLabels, tVals, 10, {
+      colors: ["var(--primary)", "#16a34a", "var(--accent)"],
+      tooltipFn: function (l, v) { return l + " — Avg: " + v.toFixed(2) + " / 10"; }
+    });
+  }
+});
+</script>
+{% endblock %}

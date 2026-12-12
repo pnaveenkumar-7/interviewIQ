@@ -1,0 +1,402 @@
+[
+  {
+    "text": "What is the difference between artificial intelligence, machine learning and deep learning?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "ai",
+      "ml",
+      "deep-learning"
+    ]
+  },
+  {
+    "text": "Explain supervised and unsupervised learning, with one example of each.",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "supervised",
+      "unsupervised"
+    ]
+  },
+  {
+    "text": "What is overfitting, and how can you recognise it?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "overfitting"
+    ]
+  },
+  {
+    "text": "What is the difference between classification and regression problems?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "classification",
+      "regression"
+    ]
+  },
+  {
+    "text": "Why do we split data into training, validation and test sets?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "data-splitting",
+      "evaluation"
+    ]
+  },
+  {
+    "text": "What is a feature, and what does feature engineering mean?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "features",
+      "feature-engineering"
+    ]
+  },
+  {
+    "text": "What is accuracy, and why can it be misleading on an imbalanced dataset?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "metrics",
+      "imbalance"
+    ]
+  },
+  {
+    "text": "How does the k-nearest neighbours algorithm make a prediction?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "knn"
+    ]
+  },
+  {
+    "text": "What is a decision tree, and why is it easy to explain to other people?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "communication",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "decision-tree"
+    ]
+  },
+  {
+    "text": "Explain what a neural network is in simple words.",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "clarity",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "neural-networks"
+    ]
+  },
+  {
+    "text": "What roles do libraries like NumPy, pandas and scikit-learn play in a machine learning project?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "numpy",
+      "pandas",
+      "scikit-learn"
+    ]
+  },
+  {
+    "text": "Why is data preprocessing important before training a model?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "preprocessing"
+    ]
+  },
+  {
+    "text": "Explain precision, recall and the F1 score, and say when recall matters more than precision.",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "relevance",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "metrics",
+      "precision-recall"
+    ]
+  },
+  {
+    "text": "What is cross-validation, and why is it better than a single train-test split?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "cross-validation"
+    ]
+  },
+  {
+    "text": "Explain the bias-variance trade-off.",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "bias-variance"
+    ]
+  },
+  {
+    "text": "How does gradient descent work, and what does the learning rate control?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "gradient-descent",
+      "optimization"
+    ]
+  },
+  {
+    "text": "What is regularization, and how do L1 and L2 regularization differ?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "regularization"
+    ]
+  },
+  {
+    "text": "How does a random forest improve on a single decision tree?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "ensemble",
+      "random-forest"
+    ]
+  },
+  {
+    "text": "What is the difference between a CNN and an RNN, and what problems suit each?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "relevance",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "cnn",
+      "rnn",
+      "deep-learning"
+    ]
+  },
+  {
+    "text": "How would you handle a dataset that has very few examples of one class?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "relevance",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "imbalance",
+      "sampling"
+    ]
+  },
+  {
+    "text": "What happens during one epoch of training, and how do batch size and epochs differ?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "training",
+      "epochs"
+    ]
+  },
+  {
+    "text": "How would you deploy a trained model so that an application can use it?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "deployment",
+      "mlops"
+    ]
+  },
+  {
+    "text": "What are the risks of bias in an AI system, and how can you reduce them?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "ethics",
+      "fairness"
+    ]
+  },
+  {
+    "text": "What is a large language model, and what are its main limitations?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "clarity",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "llm",
+      "nlp"
+    ]
+  },
+  {
+    "text": "Write Python code that splits a dataset into training and testing sets, using eighty percent of the data for training. You may use scikit-learn.",
+    "type": "coding",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Imports train_test_split; sets test size to 0.2; sets a random state for repeatability; unpacks four outputs; optionally mentions stratify.",
+    "source": "bank",
+    "skill_tags": [
+      "python",
+      "scikit-learn",
+      "data-splitting"
+    ]
+  },
+  {
+    "text": "Write a Python function that calculates accuracy from a list of true labels and a list of predicted labels, without using any library.",
+    "type": "coding",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Checks the lists have equal length; counts matching positions; divides by the total; handles empty input.",
+    "source": "bank",
+    "skill_tags": [
+      "python",
+      "metrics",
+      "accuracy"
+    ]
+  },
+  {
+    "text": "Write Python code using scikit-learn that trains a logistic regression model on training data and prints its accuracy on test data.",
+    "type": "coding",
+    "difficulty": "easy",
+    "dimension_tag": "completeness",
+    "ideal_points": "Creates the model; calls fit on training data; calls predict or score on test data; prints accuracy; fits only on training data.",
+    "source": "bank",
+    "skill_tags": [
+      "python",
+      "scikit-learn",
+      "classification"
+    ]
+  },
+  {
+    "text": "Write a Python function that scales a list of numbers to the range zero to one using min-max scaling. Handle the case where all the numbers are the same.",
+    "type": "coding",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": "Finds the minimum and maximum; applies value minus min divided by max minus min; avoids division by zero when all values are equal; returns a new list.",
+    "source": "bank",
+    "skill_tags": [
+      "python",
+      "preprocessing",
+      "scaling"
+    ]
+  },
+  {
+    "text": "Write a Python function that calculates the mean squared error between predicted and actual values. Add a comment saying what a very high value tells you about the model.",
+    "type": "coding",
+    "difficulty": "medium",
+    "dimension_tag": "clarity",
+    "ideal_points": "Squares each difference; averages them; checks equal lengths; comment explains that a high value means predictions are far from actual values and the model fits poorly.",
+    "source": "bank",
+    "skill_tags": [
+      "python",
+      "metrics",
+      "regression"
+    ]
+  },
+  {
+    "text": "How would you diagnose and resolve a sudden p99 latency spike in a production ai ml engineer system?",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Correlate metrics, distributed traces, and slow logs\nCheck resource saturation (CPU, memory, I/O, locks)\nIsolate recent deploys or traffic pattern shifts\nApply targeted mitigation and add regression alerts",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "ai_ml_engineer",
+      "architecture"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "Explain a critical security or data-integrity failure mode in ai ml engineer systems and how to prevent it.",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "completeness",
+    "ideal_points": "Identify the concrete threat vector or race condition\nExplain blast radius and detection signals\nImplement defense-in-depth validation and least privilege\nVerify recovery with automated tests",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "ai_ml_engineer",
+      "architecture"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "How do you design ai ml engineer workflows for high availability, graceful degradation, and zero-downtime rollouts?",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "clarity",
+    "ideal_points": "Eliminate single points of failure with health checks\nUse circuit breakers, timeouts, and safe fallbacks\nDeploy backward-compatible schema and canary rollouts\nMonitor error budgets and automate rollback",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "ai_ml_engineer",
+      "architecture"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "What key architectural trade-offs do you evaluate when scaling a ai ml engineer solution by 10x?",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "relevance",
+    "ideal_points": "Clarify read/write ratio and consistency requirements\nIdentify the primary bottleneck before optimizing\nCompare horizontal scaling, caching, and async queues\nQuantify operational complexity vs latency gains",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "ai_ml_engineer",
+      "architecture"
+    ],
+    "source": "bank"
+  }
+]

@@ -1,0 +1,585 @@
+{% extends "base.html" %}
+
+{% block title %}Interview Report - Session #{{ session.id }}{% endblock %}
+
+{% block content %}
+<div class="stack-lg">
+
+  <!-- Hero Score Summary -->
+  <div class="card">
+    <div class="page-header" style="margin-bottom: 0;">
+      <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
+        {% if session.overall_score is not none and not all_unanswered %}
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 0.35rem;">
+            <div class="score-ring" style="--score-pct: {{ (session.overall_score * 10)|round(0)|int }};" aria-label="Overall score {{ session.overall_score }} out of 10">
+              <div class="score-ring-inner">
+                <span id="overall-score-display" style="font-size: 1.5rem; color: var(--primary);">{{ session.overall_score }}</span>
+                <span style="font-size: 0.72rem; color: var(--text-muted); font-weight: 600;">/ 10</span>
+              </div>
+            </div>
+            <span class="stat-label">Overall Score</span>
+          </div>
+        {% endif %}
+        <div>
+          <h1 class="page-title">Interview Performance Report</h1>
+          <p class="page-subtitle">
+            {% if role_display_name %}{{ role_display_name }}{% else %}{{ session.interview_type|capitalize }}{% endif %} Mock Interview &bull;
+            {% if answers_data|length < total_questions %}
+              {{ answers_data|length }} of {{ total_questions }} Questions Answered
+            {% else %}
+              {{ answers_data|length }} Questions
+            {% endif %} &bull;
+            Persona: <strong style="color: var(--primary);">{{ session.persona|replace('_', ' ')|title if session and session.persona else 'Supportive Mentor' }}</strong>
+          </p>
+        </div>
+      </div>
+
+      <div class="no-print" style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+        <button type="button" onclick="window.print()" class="btn btn-outline btn-sm">Print / Save PDF</button>
+        <a href="{{ url_for('interview.start_interview') }}" class="btn btn-primary btn-sm">New Interview</a>
+      </div>
+    </div>
+
+    <!-- Proctoring & Session Integrity Badge -->
+    <div class="no-print" style="display: flex; gap: 0.6rem; align-items: center; margin-top: 0.75rem; flex-wrap: wrap;">
+      {% if session.tab_switch_count and session.tab_switch_count > 0 %}
+        <div class="alert alert-warning" style="margin: 0; padding: 0.4rem 0.75rem; font-size: 0.82rem; display: flex; align-items: center; gap: 0.4rem;">
+          <span>⚠️</span>
+          <span><strong>Proctoring Notice:</strong> {{ session.tab_switch_count }} tab switch(es) recorded during this session.</span>
+        </div>
+      {% else %}
+        <div class="alert alert-success" style="margin: 0; padding: 0.4rem 0.75rem; font-size: 0.82rem; display: flex; align-items: center; gap: 0.4rem;">
+          <span>🛡️</span>
+          <span><strong>Exam Integrity:</strong> Tab focus was verified &mdash; 0 window switches detected.</span>
+        </div>
+      {% endif %}
+      <span class="role-tag badge-neutral" style="font-size: 0.75rem;">Persona: {{ session.persona|replace('_', ' ')|title if session and session.persona else 'Supportive Mentor' }}</span>
+    </div>
+
+    {% if all_unanswered %}
+      <div class="alert alert-info" style="margin-top: 1rem; margin-bottom: 0;">
+        <strong>No spoken answers were captured.</strong><br>
+        All questions in this session timed out without speech (for example, due to a muted or disconnected microphone), so no AI score or improvement plan was generated. Please check your microphone settings or use the typed fallback in your next practice session.
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Unconfigured API Key Warning -->
+  {% if not is_configured and unscored_count > 0 %}
+    <div class="alert alert-info">
+      <strong>AI evaluation is not configured.</strong><br>
+      To enable automated Gemini AI evaluation and rubric scoring, set your <code>GEMINI_API_KEY</code> in the <code>.env</code> file.
+    </div>
+  {% endif %}
+
+  <!-- Active AI Evaluation Progress Container -->
+  {% if is_configured and unscored_count > 0 %}
+    <div id="eval-progress-container" class="card">
+      <div class="page-header" style="margin-bottom: 0.75rem;">
+        <h2 id="eval-status-text" class="card-title" style="margin-bottom: 0;">Evaluating your interview...</h2>
+        <span id="eval-count-badge" class="badge">{{ unscored_count }} answers</span>
+      </div>
+
+      <div class="progress-track" style="margin-bottom: 0.75rem;">
+        <div id="eval-progress-bar" class="progress-fill" style="width: 50%;"></div>
+      </div>
+
+      <p id="eval-subtext" class="page-subtitle">
+        Analyzing answer quality against rubric criteria (Relevance, Clarity, Completeness, Accuracy, Communication)...
+      </p>
+
+      <div id="eval-error-box" class="alert alert-danger" style="display: none; margin-top: 1rem; margin-bottom: 0;">
+        <p id="eval-error-message" style="font-weight: 600; margin-bottom: 0.6rem;"></p>
+        <button type="button" id="btn-retry-eval" class="btn btn-primary btn-sm">Retry Evaluation</button>
+      </div>
+    </div>
+  {% endif %}
+
+  <!-- Adaptive Rationale -->
+  {% if session.mode == "adaptive" and session.selection_logs %}
+    <div class="card" style="border-left: 4px solid var(--primary);">
+      <h2 class="card-title">Why these questions?</h2>
+      {% if focus_summary %}
+        <p style="font-size: 0.9rem; font-weight: 600; color: var(--primary); margin-bottom: 0.6rem;">{{ focus_summary }}</p>
+      {% endif %}
+      {% if difficulty_path %}
+        <p style="font-size: 0.86rem; margin-bottom: 0.5rem;">
+          <strong>Difficulty Path:</strong> {{ difficulty_path | join(' &rarr; ') | safe }}
+          <span class="form-hint" style="display: block;">Technical, HR, and behavioral slots adapt up (&ge; 7.5) or down (&lt; 5.0) after each answer; compulsory warm-ups, coding, and resume questions keep their own level.</span>
+        </p>
+      {% endif %}
+      <ul style="padding-left: 1.25rem; font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
+        {% for log in session.selection_logs %}
+          <li><strong>Question {{ log.position }}:</strong> {{ log.reason }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <!-- Compared With Your Last Interview Card -->
+  {% if comparison_data %}
+    <div id="session-comparison-card" class="card" style="border-left: 4px solid var(--accent);">
+      <div class="page-header" style="margin-bottom: 0.6rem;">
+        <h2 class="card-title" style="margin-bottom: 0;">Compared with your last interview</h2>
+        {% if comparison_data.has_comparison and comparison_data.source_label %}
+          <span class="role-tag badge-info" style="text-transform: none;">{{ comparison_data.source_label }}</span>
+        {% endif %}
+      </div>
+
+      {% if comparison_data.has_comparison %}
+        <p style="font-size: 0.95rem; line-height: 1.6; margin-bottom: 0.65rem;">{{ comparison_data.summary_text }}</p>
+        <p class="form-hint" style="font-style: italic;">
+          Scores come from different questions each time, so small changes may be noise.
+          <a href="#delivery-nonverbal-card">Camera and microphone-level metrics</a> (eye contact, head steadiness, face visibility, volume, smile) are feedback only and never affect scores. Speech pace and filler words from the transcript contribute to the Communication score.
+        </p>
+      {% else %}
+        <p class="page-subtitle">{{ comparison_data.message }}</p>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  <!-- Progress Since Last Interview -->
+  {% if session.overall_score is not none and progress_data %}
+    <div class="card">
+      <h2 class="card-title">Progress Since Your Last Interview</h2>
+      {% if not progress_data.has_previous %}
+        <p class="page-subtitle">{{ progress_data.message }}</p>
+      {% else %}
+        {% if progress_data.highlight_lines %}
+          <div class="alert alert-info" style="margin-bottom: 1rem;">
+            {% for line in progress_data.highlight_lines %}
+              <div style="font-weight: 600;">{{ line }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <div class="table-wrap" style="margin-bottom: 0.5rem;">
+          <table>
+            <thead>
+              <tr>
+                <th>Rubric Dimension</th>
+                <th style="text-align: center;">Previous Avg</th>
+                <th style="text-align: center;">Current Avg</th>
+                <th style="text-align: center;">Change</th>
+                <th style="text-align: center;">Trend</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in progress_data.rows %}
+                <tr>
+                  <td style="font-weight: 600;">{{ row.dimension_label }}</td>
+                  <td style="text-align: center; color: var(--text-muted);">{{ row.prev_avg }}</td>
+                  <td style="text-align: center; font-weight: 700; color: var(--primary);">{{ row.curr_avg }}</td>
+                  <td style="text-align: center; font-weight: 700; color: {% if row.trend == 'improved' %}var(--success){% elif row.trend == 'declined' %}var(--danger){% else %}var(--text-muted){% endif %};">
+                    {{ row.delta_str }}
+                  </td>
+                  <td style="text-align: center; color: {% if row.trend == 'improved' %}var(--success){% elif row.trend == 'declined' %}var(--danger){% else %}var(--text-muted){% endif %};">
+                    {{ row.arrow }}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <p class="form-hint" style="font-style: italic;">Scores come from different questions each time, so small changes may be noise.</p>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  <!-- Improvement Plan -->
+  {% if session.overall_score is not none and session.plan_items %}
+    <div class="card">
+      <div class="page-header" style="margin-bottom: 1rem;">
+        <div>
+          <h2 class="card-title" style="margin-bottom: 0.15rem;">Your Improvement Plan</h2>
+          <p class="page-subtitle">Targeted practical drills based on your performance areas in this session.</p>
+        </div>
+        <span class="badge badge-neutral">3 Targeted Drills</span>
+      </div>
+
+      <div class="grid-3">
+        {% for item in session.plan_items %}
+          <div class="info-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem;">
+              <span class="role-tag">{{ item.dimension|replace('_', ' ') }}</span>
+              <span class="stat-meta">~{{ item.estimated_minutes }} mins</span>
+            </div>
+            <h4>
+              {{ item.position }}. {{ item.title }}
+              {% if item.is_stretch %}<span class="badge badge-warning">Stretch Drill</span>{% endif %}
+            </h4>
+            <p>{{ item.instructions }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+  <!-- Delivery & Non-verbal Card -->
+  {% if answers_data and not all_unanswered and delivery_summary %}
+    <div id="delivery-nonverbal-card" class="card">
+      <div class="page-header" style="margin-bottom: 0.5rem;">
+        <h2 class="card-title" style="margin-bottom: 0;">Delivery &amp; Camera Estimates</h2>
+        <span class="badge badge-neutral">Camera &amp; Mic Level: Feedback Only</span>
+      </div>
+
+      <p class="card-subtitle">
+        Camera and microphone-level metrics (eye contact, head steadiness, face visibility, volume, smile) are feedback only and never affect scores. Speech pace and filler words from the transcript contribute to the Communication score (Communication = {{ (config.get('COMM_CONTENT_WEIGHT', 0.7) * 100)|int }}% answer content + {{ (config.get('COMM_DELIVERY_WEIGHT', 0.3) * 100)|int }}% speech delivery).
+      </p>
+
+      {% if delivery_summary.has_any_metrics %}
+        <div class="grid-4" style="margin-bottom: 1rem;">
+          {% if delivery_summary.has_audio_metrics %}
+            <div class="info-card" style="text-align: center;">
+              <span class="stat-label">Speaking Ratio</span>
+              <strong style="font-size: 1.25rem; color: var(--info);">{{ delivery_summary.speaking_time_pct if delivery_summary.speaking_time_pct is not none else '—' }}%</strong>
+            </div>
+            <div class="info-card" style="text-align: center;">
+              <span class="stat-label">Avg Longest Pause</span>
+              <strong style="font-size: 1.25rem; color: var(--info);">{{ delivery_summary.longest_pause_sec if delivery_summary.longest_pause_sec is not none else '—' }}s</strong>
+            </div>
+            <div class="info-card" style="text-align: center;">
+              <span class="stat-label">Avg Volume</span>
+              <strong style="font-size: 1.25rem; color: var(--info);">{{ delivery_summary.avg_volume if delivery_summary.avg_volume is not none else '—' }}</strong>
+            </div>
+            <div class="info-card" style="text-align: center;">
+              <span class="stat-label">Volume Variation</span>
+              <strong style="font-size: 1.25rem; color: var(--info);">{{ delivery_summary.volume_variation if delivery_summary.volume_variation is not none else '—' }}</strong>
+            </div>
+          {% endif %}
+
+          {% if delivery_summary.has_camera_metrics %}
+            <div class="info-card" style="text-align: center;">
+              <span class="stat-label">Est. Face Visible</span>
+              <strong style="font-size: 1.25rem; color: var(--primary);">{{ delivery_summary.face_visible_pct if delivery_summary.face_visible_pct is not none else '—' }}%</strong>
+            </div>
+            <div class="info-card" style="text-align: center;">
+              <span class="stat-label">Est. Eye Contact</span>
+              <strong style="font-size: 1.25rem; color: var(--primary);">{{ delivery_summary.eye_contact_pct if delivery_summary.eye_contact_pct is not none else '—' }}%</strong>
+            </div>
+            <div class="info-card" style="text-align: center;">
+              <span class="stat-label">Est. Head Steadiness</span>
+              <strong style="font-size: 1.25rem; color: var(--primary);">{{ delivery_summary.head_steadiness if delivery_summary.head_steadiness is not none else '—' }}/100</strong>
+            </div>
+            <div class="info-card" style="text-align: center;">
+              <span class="stat-label">Est. Smile</span>
+              <strong style="font-size: 1.25rem; color: var(--primary);">{{ delivery_summary.smile_pct if delivery_summary.smile_pct is not none else '—' }}%</strong>
+            </div>
+          {% endif %}
+        </div>
+
+        {% if not delivery_summary.has_camera_metrics %}
+          <div class="alert alert-info" style="margin-bottom: 0.75rem;">
+            Camera data is not available for this session (the optional webcam was denied, unavailable, or turned off).
+          </div>
+        {% endif %}
+
+        {% if delivery_summary.tips %}
+          <div class="info-card" style="border-left: 4px solid var(--primary);">
+            <strong style="display: block; margin-bottom: 0.35rem;">Delivery Suggestions:</strong>
+            <ul style="padding-left: 1.2rem; color: var(--text-muted); font-size: 0.85rem; line-height: 1.55;">
+              {% for tip in delivery_summary.tips %}
+                <li>{{ tip }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+      {% else %}
+        <div class="alert alert-info" style="margin: 0;">
+          No audio or camera delivery estimates were recorded for this session (for example, typed answers were used or permissions were declined).
+        </div>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  <!-- Per-Question Accordion Cards -->
+  <div class="stack-md">
+    <h2 class="card-title">Answer Reviews &amp; Evaluated Feedback</h2>
+
+    {% if not answers_data %}
+      <div class="alert alert-info">No answers were recorded before this interview session ended.</div>
+    {% endif %}
+
+    {% for item in answers_data %}
+      {% set ans = item.answer %}
+      {% set score = item.score %}
+      {% set explanations = item.explanations %}
+
+      <details open class="card answer-card" id="answer-card-{{ ans.id }}" data-answer-id="{{ ans.id }}" data-scored="{% if score %}true{% else %}false{% endif %}">
+        <summary style="cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap;">
+          <div style="flex: 1; min-width: 240px;">
+            <div style="display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.35rem;">
+              <span class="badge badge-neutral">Question {{ loop.index }} of {{ total_questions }} &bull; {{ ans.question.difficulty|capitalize }}</span>
+              {% if item.is_from_resume %}
+                <span class="role-tag badge-info">From your resume</span>
+              {% endif %}
+              {% if item.is_coding %}
+                <span class="badge badge-warning">Coding</span>
+              {% endif %}
+            </div>
+            <h3 style="font-size: 1.05rem; font-weight: 700;">{{ ans.question.text }}</h3>
+          </div>
+          <span class="role-tag">{{ ans.input_method|capitalize }}</span>
+        </summary>
+
+        <div class="stack-sm" style="margin-top: 1rem;">
+          <div>
+            <span class="stat-label" style="display: block; margin-bottom: 0.3rem;">
+              {% if item.is_coding %}Your Submitted Code{% else %}Your Transcript{% endif %}
+            </span>
+            {% if item.is_coding %}
+              <pre class="code-block-pre"><code>{{ ans.transcript }}</code></pre>
+              <div class="form-hint" style="margin-top: 0.45rem;">
+                <strong>Delivery &amp; camera metrics:</strong> not applicable (typed code)
+              </div>
+            {% else %}
+              <div class="info-card" style="white-space: pre-wrap;">{{ ans.transcript }}</div>
+              {% if item.is_incomplete or item.possible_stt_errors %}
+                <div class="form-hint" style="margin-top: 0.35rem; color: var(--warning-text, #92400e);">
+                  {% if item.is_incomplete %}<span class="badge badge-neutral">Transcript may be incomplete</span>{% endif %}
+                  {% if item.possible_stt_errors %}<span class="badge badge-neutral">Possible transcription errors</span>{% endif %}
+                </div>
+              {% endif %}
+            {% endif %}
+
+            {% if ans.input_method == "voice" and not item.is_coding %}
+              <div class="alert alert-info" style="margin-top: 0.65rem; margin-bottom: 0; font-size: 0.85rem;">
+                <strong>Speech Delivery:</strong>
+                {% if item.speech_info and item.speech_info.is_unanswered %}
+                  <em>No speech detected (question timed out without an answer).</em>
+                {% elif item.speech_info and item.speech_info.has_metrics %}
+                  Approximate pace: <strong>{{ item.speech_info.wpm }} words/min</strong> &bull;
+                  Filler words: <strong>{{ item.speech_info.fillers }}</strong> ({{ item.speech_info.breakdown }}) &bull;
+                  Long pauses: <strong>{{ item.speech_info.pauses }}</strong>
+                {% else %}
+                  <em>Not enough speech to measure delivery.</em>
+                {% endif %}
+              </div>
+            {% endif %}
+
+            {% if item.metrics and not item.is_coding %}
+              <div class="form-hint" style="margin-top: 0.5rem;">
+                <strong>Estimates (Not Scored):</strong>
+                {% if item.metrics.audio_used %}
+                  Speaking {{ (item.metrics.speaking_time_ratio * 100)|round(0)|int if item.metrics.speaking_time_ratio is not none else '—' }}% &bull;
+                  Longest pause {{ item.metrics.longest_pause_sec if item.metrics.longest_pause_sec is not none else '—' }}s &bull;
+                  Avg vol {{ item.metrics.avg_volume if item.metrics.avg_volume is not none else '—' }}
+                {% endif %}
+                {% if item.metrics.camera_used %}
+                  {% if item.metrics.audio_used %} &bull; {% endif %}
+                  Face {{ item.metrics.face_visible_pct if item.metrics.face_visible_pct is not none else '—' }}% &bull;
+                  Eye contact {{ item.metrics.eye_contact_pct if item.metrics.eye_contact_pct is not none else '—' }}% &bull;
+                  Steadiness {{ item.metrics.head_steadiness if item.metrics.head_steadiness is not none else '—' }}/100 &bull;
+                  Smile {{ item.metrics.smile_pct if item.metrics.smile_pct is not none else '—' }}%
+                {% else %}
+                  {% if item.metrics.audio_used %} &bull; {% endif %}
+                  <em>Camera: not recorded</em>
+                {% endif %}
+              </div>
+            {% endif %}
+          </div>
+
+          {% if item.follow_ups %}
+            <div class="alert alert-warning" style="margin: 0;">
+              <strong style="display: block; margin-bottom: 0.45rem; font-size: 0.8rem; text-transform: uppercase;">Follow-Up Exchange</strong>
+              {% for fu_item in item.follow_ups %}
+                {% set fu = fu_item.followup %}
+                <div style="{% if not loop.last %}margin-bottom: 0.75rem; padding-bottom: 0.75rem; border-bottom: 1px dashed var(--warning-border);{% endif %}">
+                  <p style="font-weight: 600; margin-bottom: 0.35rem;"><strong>Follow-up Question:</strong> {{ fu.question_text }}</p>
+                  <div class="info-card" style="white-space: pre-wrap;">{{ fu.answer_transcript }}</div>
+                  {% if fu.input_method == "voice" %}
+                    <div class="form-hint" style="margin-top: 0.45rem;">
+                      <strong>Follow-up Speech Delivery:</strong>
+                      {% if fu_item.speech_info and fu_item.speech_info.is_unanswered %}
+                        <em>No speech detected (follow-up skipped due to silence).</em>
+                      {% elif fu_item.speech_info and fu_item.speech_info.has_metrics %}
+                        Approximate pace: <strong>{{ fu_item.speech_info.wpm }} words/min</strong> &bull;
+                        Filler words: <strong>{{ fu_item.speech_info.fillers }}</strong> ({{ fu_item.speech_info.breakdown }}) &bull;
+                        Long pauses: <strong>{{ fu_item.speech_info.pauses }}</strong>
+                      {% else %}
+                        <em>Not enough speech to measure delivery.</em>
+                      {% endif %}
+                    </div>
+                  {% endif %}
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          <div id="score-section-{{ ans.id }}">
+            {% set is_non_technical = not item.show_technical_accuracy %}
+            {% if score %}
+              <div style="border-top: 1px solid var(--border-color); padding-top: 1rem;">
+                <h4 style="font-size: 0.85rem; text-transform: uppercase; color: var(--primary); margin-bottom: 0.75rem;">
+                  {% if is_non_technical %}4-Dimension AI Rubric Scores{% else %}5-Dimension AI Rubric Scores{% endif %}
+                </h4>
+
+                <div class="grid-4" style="grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); margin-bottom: 1rem;">
+                  <div class="info-card" style="text-align: center;">
+                    <span class="stat-label">Relevance</span>
+                    <strong style="font-size: 1.25rem; color: var(--primary);">{{ score.relevance }}</strong><span class="stat-meta">/10</span>
+                  </div>
+                  <div class="info-card" style="text-align: center;">
+                    <span class="stat-label">Clarity</span>
+                    <strong style="font-size: 1.25rem; color: var(--primary);">{{ score.clarity }}</strong><span class="stat-meta">/10</span>
+                  </div>
+                  <div class="info-card" style="text-align: center;">
+                    <span class="stat-label">Completeness</span>
+                    <strong style="font-size: 1.25rem; color: var(--primary);">{{ score.completeness }}</strong><span class="stat-meta">/10</span>
+                  </div>
+                  {% if not is_non_technical %}
+                    <div class="info-card" style="text-align: center;">
+                      <span class="stat-label">Accuracy</span>
+                      <strong style="font-size: 1.25rem; color: var(--primary);">{{ score.technical_accuracy }}</strong><span class="stat-meta">/10</span>
+                    </div>
+                  {% endif %}
+                  <div class="info-card" style="text-align: center;">
+                    <span class="stat-label">Communication</span>
+                    <strong style="font-size: 1.25rem; color: var(--primary);">{{ score.communication }}</strong><span class="stat-meta">/10</span>
+                  </div>
+                </div>
+
+                {% if explanations %}
+                  <div class="info-card" style="font-size: 0.85rem; margin-bottom: 0.75rem;">
+                    <p style="margin-bottom: 0.3rem;">
+                      <strong>Relevance:</strong> {{ explanations.relevance }}
+                      {% if explanations.evidence_relevance %}<br><em class="form-hint">Evidence: &ldquo;{{ explanations.evidence_relevance }}&rdquo;</em>{% endif %}
+                    </p>
+                    <p style="margin-bottom: 0.3rem;">
+                      <strong>Clarity:</strong> {{ explanations.clarity }}
+                      {% if explanations.evidence_clarity %}<br><em class="form-hint">Evidence: &ldquo;{{ explanations.evidence_clarity }}&rdquo;</em>{% endif %}
+                    </p>
+                    <p style="margin-bottom: 0.3rem;">
+                      <strong>Completeness:</strong> {{ explanations.completeness }}
+                      {% if explanations.evidence_completeness %}<br><em class="form-hint">Evidence: &ldquo;{{ explanations.evidence_completeness }}&rdquo;</em>{% endif %}
+                    </p>
+                    {% if not is_non_technical %}
+                      <p style="margin-bottom: 0.3rem;">
+                        <strong>Technical Accuracy:</strong> {{ explanations.technical_accuracy }}
+                        {% if explanations.evidence_technical_accuracy %}<br><em class="form-hint">Evidence: &ldquo;{{ explanations.evidence_technical_accuracy }}&rdquo;</em>{% endif %}
+                      </p>
+                    {% endif %}
+                    <p style="margin-bottom: 0;">
+                      <strong>Communication:</strong> {{ explanations.communication }}
+                      {% if explanations.delivery_score is defined %}
+                        <span class="form-hint">(Content: {{ explanations.gemini_communication }}/10, Transcript Speech: {{ explanations.delivery_score }}/10)</span>
+                      {% endif %}
+                      {% if explanations.evidence_communication %}<br><em class="form-hint">Evidence: &ldquo;{{ explanations.evidence_communication }}&rdquo;</em>{% endif %}
+                    </p>
+                  </div>
+                {% endif %}
+
+                {% if score.improvement_tip %}
+                  <div class="alert alert-success" style="margin: 0;">
+                    <strong style="display: block; margin-bottom: 0.2rem;">Coach Improvement Tip:</strong>
+                    <span>{{ score.improvement_tip }}</span>
+                  </div>
+                {% endif %}
+
+                {% if item.model_answer %}
+                  <div class="model-answer-card" style="margin-top: 0.75rem; padding: 0.85rem; background: var(--surface-subtle); border: 1px solid var(--border-color); border-radius: 8px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem; flex-wrap: wrap; gap: 0.4rem;">
+                      <span style="font-weight: 700; font-size: 0.88rem; color: var(--primary); display: flex; align-items: center; gap: 0.35rem;">
+                        <span>🌟</span>
+                        <span>{{ item.model_answer.title or 'Model Answer' }} ({{ item.model_answer.framework_name }})</span>
+                      </span>
+                      <span class="role-tag badge-neutral" style="font-size: 0.72rem;">
+                        {% if item.model_answer.is_draft %}Draft (pending review){% else %}Placement Standard{% endif %}
+                      </span>
+                    </div>
+                    <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.65rem; line-height: 1.45;">
+                      {{ item.model_answer.summary }}
+                    </p>
+                    {% if item.model_answer.steps %}
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                      {% for step in item.model_answer.steps %}
+                        <div style="padding: 0.55rem 0.7rem; background: var(--surface); border-radius: 6px; border-left: 3px solid var(--primary);">
+                          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.2rem;">
+                            <strong style="font-size: 0.82rem; color: var(--text-main);">{{ step.step_name }}</strong>
+                            <span style="font-size: 0.72rem; color: var(--text-muted); font-family: var(--font-mono);">{{ step.key_tag }}</span>
+                          </div>
+                          <p style="margin: 0; font-size: 0.82rem; color: var(--text-muted); line-height: 1.45;">{{ step.content }}</p>
+                        </div>
+                      {% endfor %}
+                    </div>
+                    {% endif %}
+                  </div>
+                {% endif %}
+
+                <div style="display: flex; justify-content: flex-end; margin-top: 0.75rem;">
+                  <a href="{{ url_for('interview.start_interview') }}" class="btn btn-outline btn-sm">
+                    🔄 Re-practice This Dimension &rarr;
+                  </a>
+                </div>
+              </div>
+            {% elif all_unanswered %}
+              <div class="pending-eval-placeholder form-hint"><em>Skipped &mdash; no speech detected.</em></div>
+            {% else %}
+              <div class="pending-eval-placeholder form-hint"><em>Evaluation pending...</em></div>
+            {% endif %}
+          </div>
+        </div>
+      </details>
+    {% endfor %}
+  </div>
+</div>
+
+{% if is_configured and unscored_count > 0 %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const csrfToken = "{{ csrf_token() }}";
+  const evalUrl = "{{ url_for('interview.evaluate_session_endpoint', session_id=session.id) }}";
+
+  const progressBar = document.getElementById("eval-progress-bar");
+  const statusText = document.getElementById("eval-status-text");
+  const errorBox = document.getElementById("eval-error-box");
+  const errorMessage = document.getElementById("eval-error-message");
+  const btnRetry = document.getElementById("btn-retry-eval");
+
+  function evaluateSession() {
+    errorBox.style.display = "none";
+    statusText.textContent = "Evaluating your interview...";
+    if (progressBar) progressBar.style.width = "65%";
+
+    const formData = new URLSearchParams();
+    formData.append("csrf_token", csrfToken);
+
+    fetch(evalUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: formData.toString()
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.status === "ok") {
+        if (progressBar) progressBar.style.width = "100%";
+        statusText.textContent = "Evaluation complete! Loading final report...";
+        setTimeout(function () { window.location.reload(); }, 600);
+      } else if (data.status === "rate_limit") {
+        showEvalError("Rate limit reached, please try again in a minute.");
+      } else if (data.status === "not_configured") {
+        showEvalError("AI evaluation is not configured.");
+      } else {
+        showEvalError(data.error || "Evaluation failed. Please try again.");
+      }
+    })
+    .catch(() => {
+      showEvalError("Network communication error while evaluating. Please retry.");
+    });
+  }
+
+  function showEvalError(msg) {
+    if (progressBar) progressBar.style.width = "0%";
+    errorMessage.textContent = msg;
+    errorBox.style.display = "block";
+    btnRetry.onclick = function () {
+      errorBox.style.display = "none";
+      evaluateSession();
+    };
+  }
+
+  evaluateSession();
+});
+</script>
+{% endif %}
+{% endblock %}

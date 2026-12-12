@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Adaptive AI Mock Interview Coach{% endblock %}</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") {
+          document.documentElement.setAttribute("data-theme", t);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='20261125a') }}">
+</head>
+{% set use_sidebar = current_user and request.endpoint != 'interview.session_view' %}
+<body class="{% if use_sidebar %}has-sidebar{% endif %}">
+
+  {% if use_sidebar %}
+  <!-- Mobile Top Header (visible on < 960px) -->
+  <header class="mobile-topbar">
+    <a href="{{ url_for('index') }}" class="navbar-brand">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="12" cy="12" r="1" fill="currentColor"/>
+      </svg>
+      <span>AI Interview Coach</span>
+    </a>
+    <div style="display: flex; align-items: center; gap: 0.5rem;">
+      <button type="button" id="theme-toggle-btn" class="theme-toggle" aria-label="Toggle light or dark theme" title="Toggle theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+      </button>
+      <button type="button" id="nav-menu-toggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="app-sidebar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Left Sidebar Navigation -->
+    <aside id="app-sidebar" class="app-sidebar" aria-label="Primary navigation">
+      <div class="sidebar-top">
+        <a href="{{ url_for('index') }}" class="sidebar-brand">
+          <span class="sidebar-brand-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="12" cy="12" r="1" fill="currentColor"/>
+            </svg>
+          </span>
+          <span>AI Interview Coach</span>
+        </a>
+
+        <div class="sidebar-user-card">
+          <div class="sidebar-avatar">{{ (current_user.name or 'U')[0]|upper }}</div>
+          <div class="sidebar-user-meta">
+            <strong class="sidebar-user-name">{{ current_user.name }}</strong>
+            <span class="role-tag">{{ current_user.role }}</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          {% if current_user.role == 'student' %}
+            <a href="{{ url_for('dashboard.dashboard_index') }}" class="sidebar-link {% if request.endpoint == 'dashboard.dashboard_index' %}is-active{% endif %}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+              <span>Dashboard</span>
+            </a>
+            {% if config.get('PROGRESS_CHARTS_ENABLED', True) %}
+            <a href="{{ url_for('dashboard.progress_charts') }}" class="sidebar-link {% if request.endpoint == 'dashboard.progress_charts' %}is-active{% endif %}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <span>Progress Charts</span>
+            </a>
+            {% endif %}
+            <a href="{{ url_for('dashboard.resume_analyzer') }}" class="sidebar-link {% if request.endpoint == 'dashboard.resume_analyzer' %}is-active{% endif %}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span>Resume Analyzer</span>
+            </a>
+            <a href="{{ url_for('dashboard.placement_drives') }}" class="sidebar-link {% if request.endpoint in ('dashboard.placement_drives', 'dashboard.apply_placement_drive') %}is-active{% endif %}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              <span>Placement Drives</span>
+            </a>
+            <a href="{{ url_for('interview.start_interview') }}" class="sidebar-link {% if request.endpoint == 'interview.start_interview' %}is-active{% endif %}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span>Start Interview</span>
+            </a>
+          {% elif current_user.role == 'admin' %}
+            <a href="{{ url_for('admin.admin_index') }}" class="sidebar-link {% if request.endpoint == 'admin.admin_index' %}is-active{% endif %}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+              <span>Overview</span>
+            </a>
+            <a href="{{ url_for('admin.placement_drives_list') }}" class="sidebar-link {% if request.endpoint and 'placement_drive' in request.endpoint %}is-active{% endif %}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              <span>Placement Drives</span>
+            </a>
+            <a href="{{ url_for('admin.batches_list') }}" class="sidebar-link {% if request.endpoint == 'admin.batches_list' %}is-active{% endif %}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              <span>Batches</span>
+            </a>
+            {% if config.get('PROGRESS_CHARTS_ENABLED', True) %}
+            <a href="{{ url_for('admin.batch_progress_view') }}" class="sidebar-link {% if request.endpoint == 'admin.batch_progress_view' %}is-active{% endif %}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <span>Batch Progress</span>
+            </a>
+            {% endif %}
+            <a href="{{ url_for('admin.students_list') }}" class="sidebar-link {% if request.endpoint in ('admin.students_list', 'admin.student_detail') %}is-active{% endif %}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>Students</span>
+            </a>
+            <a href="{{ url_for('admin.export_landing') }}" class="sidebar-link {% if request.endpoint == 'admin.export_landing' %}is-active{% endif %}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Exports</span>
+            </a>
+            {% if config.get('ADMIN_QUESTION_MANAGEMENT_ENABLED', True) %}
+            <a href="{{ url_for('admin.questions_list') }}" class="sidebar-link {% if request.endpoint and 'admin.question' in request.endpoint %}is-active{% endif %}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span>Questions</span>
+            </a>
+            {% endif %}
+          {% endif %}
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" id="sidebar-theme-toggle-btn" class="btn btn-outline btn-sm sidebar-footer-btn" aria-label="Toggle light or dark theme" title="Toggle theme">
+          <span>🌓 Theme</span>
+        </button>
+        <form action="{{ url_for('auth.logout') }}" method="POST" style="flex: 1; margin: 0;">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="btn btn-outline btn-sm" style="width: 100%;">Logout</button>
+        </form>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <!-- Main Container -->
+      <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="flash-messages" role="status" aria-live="polite">
+              {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">
+                  {{ message }}
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+      </main>
+
+      <footer>
+        <div class="container" style="margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+          <div><span>AI Mock Interview Coach &middot; BCA Placement Prep</span></div>
+          <div><a href="{{ url_for('privacy.privacy') }}">Privacy Notice</a></div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  {% else %}
+  <!-- Top Navigation Bar (Guest & Live Interview Session) -->
+  <nav class="navbar" aria-label="Primary navigation">
+    <a href="{{ url_for('index') }}" class="navbar-brand">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="12" cy="12" r="1" fill="currentColor"/>
+      </svg>
+      <span>AI Interview Coach</span>
+    </a>
+
+    <div style="display: flex; align-items: center; gap: 0.5rem;">
+      <button type="button" id="theme-toggle-btn" class="theme-toggle" aria-label="Toggle light or dark theme" title="Toggle theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+      </button>
+    </div>
+
+    <ul id="primary-nav-list" class="navbar-nav">
+      {% if current_user %}
+        <li class="user-badge">
+          <span>Hello, <strong>{{ current_user.name }}</strong></span>
+          <span class="role-tag">{{ current_user.role }}</span>
+        </li>
+        <li>
+          <form action="{{ url_for('auth.logout') }}" method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn btn-outline btn-sm">Logout</button>
+          </form>
+        </li>
+      {% else %}
+        <li><a href="{{ url_for('auth.login') }}" class="nav-link {% if request.endpoint == 'auth.login' %}is-active{% endif %}">Log In</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-messages" role="status" aria-live="polite">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {{ self.content() }}
+  </main>
+
+  <footer>
+    <div class="container" style="margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+      <div><span>AI Mock Interview Coach &middot; BCA Placement Prep</span></div>
+      <div><a href="{{ url_for('privacy.privacy') }}">Privacy Notice</a></div>
+    </div>
+  </footer>
+  {% endif %}
+
+  <script>
+    (function () {
+      var navBtn = document.getElementById("nav-menu-toggle");
+      var sidebar = document.getElementById("app-sidebar");
+      var backdrop = document.getElementById("sidebar-backdrop");
+      function closeSidebar() {
+        if (sidebar) sidebar.classList.remove("is-open");
+        if (backdrop) backdrop.classList.remove("is-open");
+        if (navBtn) navBtn.setAttribute("aria-expanded", "false");
+      }
+      if (navBtn && sidebar) {
+        navBtn.addEventListener("click", function () {
+          var open = sidebar.classList.toggle("is-open");
+          if (backdrop) backdrop.classList.toggle("is-open", open);
+          navBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+      }
+      if (backdrop) {
+        backdrop.addEventListener("click", closeSidebar);
+      }
+
+      function toggleTheme() {
+        var root = document.documentElement;
+        var current = root.getAttribute("data-theme");
+        if (!current) {
+          current = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        var next = current === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("theme", next); } catch (e) {}
+      }
+      var themeBtn = document.getElementById("theme-toggle-btn");
+      var sidebarThemeBtn = document.getElementById("sidebar-theme-toggle-btn");
+      if (themeBtn) themeBtn.addEventListener("click", toggleTheme);
+      if (sidebarThemeBtn) sidebarThemeBtn.addEventListener("click", toggleTheme);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Log In - AI Mock Interview Coach{% endblock %}
+
+{% block content %}
+<div class="auth-shell">
+  <div class="card">
+    <h1 class="card-title">Welcome Back</h1>
+    <p class="card-subtitle">Log in to practice your mock interviews</p>
+
+    <form action="{{ url_for('auth.login') }}" method="POST">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" class="form-control" value="{{ email or '' }}" required autofocus placeholder="student@example.com">
+      </div>
+
+      <div class="form-group">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <label for="password" style="margin-bottom:0;">Password</label>
+          <a href="{{ url_for('auth.forgot_password') }}" style="font-size:0.82rem;">Forgot password?</a>
+        </div>
+        <div class="input-password-wrap" style="margin-top:0.35rem;">
+          <input type="password" id="password" name="password" class="form-control" required placeholder="••••••••">
+          <button type="button" class="password-toggle-btn" data-toggle-pw="password" aria-label="Show or hide password">Show</button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Log In</button>
+    </form>
+
+    <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border-color); font-size: 0.88rem; color: var(--text-muted); text-align: center;">
+      Student accounts are created by an administrator. Contact your administrator if you need an invitation.
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-toggle-pw]");
+    if (!btn) return;
+    var input = document.getElementById(btn.getAttribute("data-toggle-pw"));
+    if (!input) return;
+    var show = input.type === "password";
+    input.type = show ? "text" : "password";
+    btn.textContent = show ? "Hide" : "Show";
+  });
+</script>
+{% endblock %}

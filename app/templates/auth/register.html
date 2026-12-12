@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Student Registration - AI Mock Interview Coach{% endblock %}
+
+{% block content %}
+<div class="auth-shell">
+  <div class="card">
+    <h1 class="card-title">Student Registration</h1>
+    <p class="card-subtitle">Create your account to start AI mock interviews</p>
+
+    <form action="{{ url_for('auth.register') }}" method="POST">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" class="form-control" value="{{ name or '' }}" required autofocus placeholder="John Doe">
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" class="form-control" value="{{ email or '' }}" required placeholder="john@example.com">
+      </div>
+
+      <div class="form-group">
+        <label for="batch_id">Batch (Optional)</label>
+        <select id="batch_id" name="batch_id" class="form-control">
+          <option value="">-- Select Batch (Optional) --</option>
+          {% for b in batches %}
+            <option value="{{ b.id }}" {% if selected_batch_id|string == b.id|string %}selected{% endif %}>{{ b.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password (at least 8 characters)</label>
+        <div class="input-password-wrap">
+          <input type="password" id="password" name="password" class="form-control" minlength="8" required placeholder="••••••••">
+          <button type="button" class="password-toggle-btn" data-toggle-pw="password" aria-label="Show or hide password">Show</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="confirm_password">Confirm Password</label>
+        <div class="input-password-wrap">
+          <input type="password" id="confirm_password" name="confirm_password" class="form-control" minlength="8" required placeholder="••••••••">
+          <button type="button" class="password-toggle-btn" data-toggle-pw="confirm_password" aria-label="Show or hide confirm password">Show</button>
+        </div>
+      </div>
+
+      <!-- Required Privacy Consent Checkbox -->
+      <div class="form-group">
+        <label style="display: flex; align-items: flex-start; gap: 0.6rem; font-weight: normal; cursor: pointer;">
+          <input type="checkbox" name="agree_privacy" id="agree_privacy" required style="width: auto; min-height: auto; margin-top: 0.25rem;">
+          <span style="font-size: 0.88rem; color: var(--text-color);">
+            I have read the <a href="{{ url_for('privacy.privacy') }}" target="_blank">privacy notice</a> and agree to the terms.
+          </span>
+        </label>
+      </div>
+
+      <!-- Separate Optional Research Study Opt-In Checkbox (Default Unchecked) -->
+      <div class="info-card" style="margin-bottom: 1.25rem;">
+        <label style="display: flex; align-items: flex-start; gap: 0.6rem; font-weight: normal; cursor: pointer; margin: 0;">
+          <input type="checkbox" name="research_opt_in" id="research_opt_in" {% if research_opt_in %}checked{% endif %} style="width: auto; min-height: auto; margin-top: 0.25rem;">
+          <span style="font-size: 0.84rem; color: var(--text-color); line-height: 1.45;">
+            <strong>(Optional)</strong> Allow my anonymized interview answers to be reviewed by faculty for evaluating this project.
+            <span class="form-hint">
+              Faculty only see anonymized text transcripts (anonymous codes like S001, no name or contact details). Audio, video, and camera data are never shared, and opting out has no effect on your use of the app.
+            </span>
+          </span>
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Create Student Account</button>
+    </form>
+
+    <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; font-size: 0.88rem; color: var(--text-muted);">
+      <span>Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a></span>
+      <span><a href="{{ url_for('privacy.privacy') }}">Privacy Notice</a></span>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-toggle-pw]");
+    if (!btn) return;
+    var input = document.getElementById(btn.getAttribute("data-toggle-pw"));
+    if (!input) return;
+    var show = input.type === "password";
+    input.type = show ? "text" : "password";
+    btn.textContent = show ? "Hide" : "Show";
+  });
+</script>
+{% endblock %}

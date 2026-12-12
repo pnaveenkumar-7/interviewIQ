@@ -1,0 +1,405 @@
+[
+  {
+    "text": "Explain the CIA triad in cybersecurity: Confidentiality, Integrity, and Availability.",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "clarity",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "cia-triad",
+      "fundamentals",
+      "security"
+    ]
+  },
+  {
+    "text": "What is the difference between authentication and authorization? Give a practical example.",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "auth",
+      "access-control",
+      "security"
+    ]
+  },
+  {
+    "text": "Explain how symmetric encryption differs from asymmetric encryption.",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "encryption",
+      "cryptography",
+      "tls"
+    ]
+  },
+  {
+    "text": "What is hashing, and why are passwords hashed with a salt instead of encrypted?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "hashing",
+      "passwords",
+      "cryptography"
+    ]
+  },
+  {
+    "text": "What is HTTPS, and how does TLS protect data moving across a network?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "https",
+      "tls",
+      "networking"
+    ]
+  },
+  {
+    "text": "Explain what phishing is and how organizations train users and systems to block it.",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "relevance",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "phishing",
+      "social-engineering",
+      "awareness"
+    ]
+  },
+  {
+    "text": "What is a firewall, and how does it filter incoming and outgoing network traffic?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "firewall",
+      "networking",
+      "defense"
+    ]
+  },
+  {
+    "text": "Explain the difference between a vulnerability, a threat, and a risk.",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "clarity",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "risk",
+      "vulnerability",
+      "fundamentals"
+    ]
+  },
+  {
+    "text": "What is multi-factor authentication, and why does it stop most credential-stuffing attacks?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "mfa",
+      "authentication",
+      "security"
+    ]
+  },
+  {
+    "text": "What is the difference between a VPN and a proxy server?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "clarity",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "vpn",
+      "proxy",
+      "networking"
+    ]
+  },
+  {
+    "text": "Explain what malware, ransomware, and trojans are and how they spread.",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "malware",
+      "ransomware",
+      "threats"
+    ]
+  },
+  {
+    "text": "What is the principle of least privilege, and why does it limit breach impact?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "relevance",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "least-privilege",
+      "iam",
+      "security"
+    ]
+  },
+  {
+    "text": "What is SQL Injection, and how do parameterized queries prevent it?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "sqli",
+      "owasp",
+      "appsec"
+    ]
+  },
+  {
+    "text": "Explain Cross-Site Scripting (XSS) and how output encoding and CSP mitigate it.",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "xss",
+      "owasp",
+      "web-security"
+    ]
+  },
+  {
+    "text": "What is Cross-Site Request Forgery (CSRF), and how do CSRF tokens stop it?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "csrf",
+      "tokens",
+      "web-security"
+    ]
+  },
+  {
+    "text": "Explain the difference between an IDS and an IPS in network security monitoring.",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "clarity",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "ids",
+      "ips",
+      "monitoring"
+    ]
+  },
+  {
+    "text": "What is a SIEM tool, and how does log correlation help detect security incidents?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "siem",
+      "soc",
+      "logging"
+    ]
+  },
+  {
+    "text": "How does a DDoS attack work, and what techniques are used to mitigate it?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "ddos",
+      "availability",
+      "mitigation"
+    ]
+  },
+  {
+    "text": "Explain the stages of an incident response lifecycle from detection to recovery.",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "incident-response",
+      "soc",
+      "process"
+    ]
+  },
+  {
+    "text": "What is Nmap used for, and what does a TCP port scan reveal during an assessment?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "nmap",
+      "scanning",
+      "reconnaissance"
+    ]
+  },
+  {
+    "text": "Explain what Broken Access Control (IDOR) is in the OWASP Top 10 and how to fix it.",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "idor",
+      "owasp",
+      "authorization"
+    ]
+  },
+  {
+    "text": "How do you investigate a suspicious login alert from an unfamiliar IP address?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "soc",
+      "triage",
+      "investigation"
+    ]
+  },
+  {
+    "text": "What is Zero Trust architecture, and how does it differ from perimeter-based security?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "clarity",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "zero-trust",
+      "architecture",
+      "security"
+    ]
+  },
+  {
+    "text": "How do regular backups and network segmentation help recover from a ransomware attack?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "relevance",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "ransomware",
+      "backups",
+      "recovery"
+    ]
+  },
+  {
+    "text": "How would you diagnose and resolve a sudden p99 latency spike in a production cybersecurity analyst system?",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Correlate metrics, distributed traces, and slow logs\nCheck resource saturation (CPU, memory, I/O, locks)\nIsolate recent deploys or traffic pattern shifts\nApply targeted mitigation and add regression alerts",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "cybersecurity_analyst",
+      "architecture"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "Explain a critical security or data-integrity failure mode in cybersecurity analyst systems and how to prevent it.",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "completeness",
+    "ideal_points": "Identify the concrete threat vector or race condition\nExplain blast radius and detection signals\nImplement defense-in-depth validation and least privilege\nVerify recovery with automated tests",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "cybersecurity_analyst",
+      "architecture"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "How do you design cybersecurity analyst workflows for high availability, graceful degradation, and zero-downtime rollouts?",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "clarity",
+    "ideal_points": "Eliminate single points of failure with health checks\nUse circuit breakers, timeouts, and safe fallbacks\nDeploy backward-compatible schema and canary rollouts\nMonitor error budgets and automate rollback",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "cybersecurity_analyst",
+      "architecture"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "What key architectural trade-offs do you evaluate when scaling a cybersecurity analyst solution by 10x?",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "relevance",
+    "ideal_points": "Clarify read/write ratio and consistency requirements\nIdentify the primary bottleneck before optimizing\nCompare horizontal scaling, caching, and async queues\nQuantify operational complexity vs latency gains",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "cybersecurity_analyst",
+      "architecture"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "Write a function that masks sensitive email addresses and phone numbers inside a log line before storing it.",
+    "type": "coding",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Detect email and phone patterns with regex\nReplace local part or middle digits with masks\nPreserve enough structure for debugging\nAvoid altering unrelated text",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "pii",
+      "security"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "Write a sliding-window brute-force detector that flags an IP address if it records five or more failed logins within five minutes.",
+    "type": "coding",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": "Store failed-attempt timestamps per IP\nPrune timestamps older than 300 seconds\nTrigger alert when count reaches threshold\nAvoid unbounded memory growth",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "auth",
+      "detection"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "Write a function that verifies whether a requested file path stays strictly inside a configured base directory to prevent path traversal.",
+    "type": "coding",
+    "difficulty": "medium",
+    "dimension_tag": "clarity",
+    "ideal_points": "Resolve canonical realpath/abspath of base and target\nEnsure normalized target starts with base plus separator\nReject null bytes and parent-directory escapes\nReturn boolean validation result",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "appsec",
+      "path-traversal"
+    ],
+    "source": "bank"
+  }
+]

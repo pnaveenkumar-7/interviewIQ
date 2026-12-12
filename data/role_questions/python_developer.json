@@ -1,0 +1,436 @@
+[
+  {
+    "text": "What is the difference between a list and a tuple in Python, and when would you use each?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Lists are mutable, use []\nTuples are immutable, use ()\nUse lists for data that changes\nUse tuples for constants or fixed data",
+    "source": "bank",
+    "skill_tags": [
+      "lists",
+      "tuples",
+      "data-structures"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "Explain what a dictionary is in Python and describe a situation where it is the best choice.",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Dictionary is a collection of key-value pairs.\nUseful for storing and retrieving data quickly.\nBest choice for data that needs to be accessed by a unique identifier.\nExample: User profiles with unique IDs.",
+    "source": "bank",
+    "skill_tags": [
+      "dictionaries",
+      "data-structures"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What are mutable and immutable data types in Python? Give examples of each.",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Immutable: int, str, bool, NoneType\nMutable: list, dict, set\nImmutable types cannot be changed after creation\nMutable types can be modified after creation\nImmutable types are safer for sharing between functions",
+    "source": "bank",
+    "skill_tags": [
+      "mutability",
+      "data-types"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What is the difference between a function and a method in Python?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Function operates standalone, method belongs to an object.\nFunction can be called independently, method invoked through object.\nFunction defined outside class, method defined inside class.\nMethod automatically receives first argument as 'self'.",
+    "source": "bank",
+    "skill_tags": [
+      "functions",
+      "oop"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What is a virtual environment, and why do developers use one?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Virtual environment isolates project dependencies.\nPrevents version conflicts between projects.\nEnsures consistent development environment.\nFacilitates reproducible project setups.\nKeeps project dependencies isolated.",
+    "source": "bank",
+    "skill_tags": [
+      "virtualenv",
+      "pip"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What is a list comprehension, and how is it different from a normal for loop?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "List comprehension creates lists faster than loops.\nList comprehension is more concise and readable.\nLoops are better for complex operations not suitable for lists.\nList comprehension uses less memory for large datasets.",
+    "source": "bank",
+    "skill_tags": [
+      "list-comprehension",
+      "loops"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "How does exception handling work in Python using try, except and finally?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "completeness",
+    "ideal_points": "Try block for potential exceptions\nExcept block to handle exceptions\nFinally block for cleanup\nRaises for propagating exceptions",
+    "source": "bank",
+    "skill_tags": [
+      "exceptions",
+      "error-handling"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What is the difference between the is operator and the double equals operator in Python?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "is checks for reference equality\n== checks for value equality\nis not checks for inequality of references\n!= checks for inequality of values",
+    "source": "bank",
+    "skill_tags": [
+      "operators",
+      "identity"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What are args and kwargs in Python functions, and why would you use them?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Define and use *args for variable number of positional arguments.\nUse **kwargs for variable number of keyword arguments.\nEasily handle functions with varying number of parameters.\nEnhance function flexibility and reusability.",
+    "source": "bank",
+    "skill_tags": [
+      "functions",
+      "arguments"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "How do you read and write a file in Python, and why is the with statement recommended?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "completeness",
+    "ideal_points": "Use 'with' for file handling\nRead with 'with open(file, 'r') as file'\nWrite with 'with open(file, 'w') as file'\nPrevents resource leaks\nImproves code readability",
+    "source": "bank",
+    "skill_tags": [
+      "file-handling",
+      "context-managers"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What is PEP 8, and why does following a style guide matter in a team?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "relevance",
+    "ideal_points": "PEP 8 is Python’s style guide\nConsistent code style improves readability\nUniform style prevents bugs\nMaintains consistency across the team",
+    "source": "bank",
+    "skill_tags": [
+      "pep8",
+      "code-quality"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "How do modules and packages help you organise a large Python project?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "completeness",
+    "ideal_points": "Organize code into modules\nModules can import other modules\nUse packages for hierarchical organization\nReduce namespace pollution",
+    "source": "bank",
+    "skill_tags": [
+      "modules",
+      "packages"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "How does Python manage memory, including reference counting and garbage collection?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Uses reference counting for simple objects.\nGarbage collection runs periodically to free unreferenced objects.\nHandles circular references efficiently.\nCan be tuned for performance with explicit memory management.\nGarbage collection is automatic but can be optimized.",
+    "source": "bank",
+    "skill_tags": [
+      "memory-management",
+      "garbage-collection"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What is a decorator in Python, and can you describe a practical use for one?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "relevance",
+    "ideal_points": "Defines new behavior for existing functions/methods\nWraps function to add functionality\nExample: Logging function execution time\nExample: Enabling/disabling function\nExample: Adding authentication to API calls",
+    "source": "bank",
+    "skill_tags": [
+      "decorators",
+      "functions"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What is a generator in Python, and why can it save memory compared with returning a full list?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Generator uses lazy evaluation\nGenerators yield one item at a time\nMemory efficient for large datasets\nDoesn't load entire list into memory",
+    "source": "bank",
+    "skill_tags": [
+      "generators",
+      "iterators"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "Explain shallow copy versus deep copy, and describe how the difference can cause a bug.",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Shallow copy creates new object, not deep copy.\nDeep copy creates independent copy of objects.\nBug: Changes in shallow copy affect original.\nAvoid shallow copy for mutable objects.",
+    "source": "bank",
+    "skill_tags": [
+      "copy",
+      "mutability"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What is the Global Interpreter Lock, and how does it affect multithreading in Python?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Global Interpreter Lock prevents true parallelism.\nSimplifies Python's design by avoiding race conditions.\nLimited to one thread executing Python bytecodes at a time.\nOptimize I/O-bound tasks with GIL's release.\nUse multiprocessing for CPU-bound tasks.",
+    "source": "bank",
+    "skill_tags": [
+      "gil",
+      "concurrency"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "How do classes, inheritance and method overriding work in Python? Describe a simple example.",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Define base class with method.\nInherit from base class.\nOverride method in derived class.\nShow method call hierarchy.",
+    "source": "bank",
+    "skill_tags": [
+      "oop",
+      "inheritance"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What is the difference between multithreading and multiprocessing in Python, and when would you choose each?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "relevance",
+    "ideal_points": "Multithreading: Share memory, easier, less resources.\nMultiprocessing: Separate memory, more resources, better for IO-bound tasks.\nMultithreading: Choose for CPU-bound tasks.\nMultiprocessing: Prefer for IO-bound tasks or large datasets.",
+    "source": "bank",
+    "skill_tags": [
+      "threading",
+      "multiprocessing"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "How would you debug a Python program that crashes only on certain inputs?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "relevance",
+    "ideal_points": "Identify input range causing crash\nUse logging to trace execution\nTest with boundary and edge cases\nImplement input validation\nDebug with a debugger",
+    "source": "bank",
+    "skill_tags": [
+      "debugging",
+      "testing"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "Why are unit tests useful, and how would you test a function using pytest or unittest?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": "Increase code reliability\nIdentify bugs early\nEasier maintenance\nAutomated regression testing\nCode coverage measurement",
+    "source": "bank",
+    "skill_tags": [
+      "unit-testing",
+      "pytest"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "How do you manage dependencies in a Python project using requirements.txt or a similar tool?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": "Use requirements.txt for dependencies\nInstall with pip requirements file\nKeep dependencies up-to-date\nUse virtual environments for isolation",
+    "source": "bank",
+    "skill_tags": [
+      "pip",
+      "dependencies"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "Walk me through how a Flask or Django application handles a web request from the browser to the response.",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": "Routing request to appropriate view function\nExecuting view function for processing\nRendering template or generating response\nSending response back to client\nClosing connection",
+    "source": "bank",
+    "skill_tags": [
+      "flask",
+      "django",
+      "web"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "How would you speed up a Python script that runs slowly on a large dataset?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "relevance",
+    "ideal_points": "Use list comprehensions instead of for-loops\nUtilize generator expressions for lazy evaluation\nOptimize database queries\nImplement caching for frequent lookups\nParallelize data processing with multiprocessing",
+    "source": "bank",
+    "skill_tags": [
+      "performance",
+      "profiling"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "Write a Python function that takes a list of numbers and returns the sum of only the even numbers. Decide what it should return for an empty list.",
+    "type": "coding",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Loops or filters the list; checks evenness with the remainder operator; returns zero for an empty list; clear function name and parameter.",
+    "source": "bank",
+    "skill_tags": [
+      "python",
+      "functions",
+      "loops"
+    ]
+  },
+  {
+    "text": "Write a Python function that checks whether a given string is a palindrome, ignoring the difference between uppercase and lowercase letters.",
+    "type": "coding",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Converts to one case; compares the string with its reverse; returns True or False; optionally ignores spaces; handles empty string.",
+    "source": "bank",
+    "skill_tags": [
+      "python",
+      "strings"
+    ]
+  },
+  {
+    "text": "Write a Python function that counts how many times each word appears in a sentence and returns the result as a dictionary.",
+    "type": "coding",
+    "difficulty": "easy",
+    "dimension_tag": "completeness",
+    "ideal_points": "Splits the sentence into words; uses a dictionary or Counter; handles case and punctuation if possible; returns the dictionary.",
+    "source": "bank",
+    "skill_tags": [
+      "python",
+      "dictionary",
+      "strings"
+    ]
+  },
+  {
+    "text": "Write a Python function that takes a list of integers and returns a new list with the duplicates removed, keeping the original order of the items.",
+    "type": "coding",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": "Tracks seen items with a set; appends only unseen items to a new list; keeps order; does not modify the input list; mentions time complexity if possible.",
+    "source": "bank",
+    "skill_tags": [
+      "python",
+      "list",
+      "set"
+    ]
+  },
+  {
+    "text": "Write a Python function that reads a text file and returns the number of lines that contain a given word. It should also handle the case where the file does not exist.",
+    "type": "coding",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": "Opens the file with a with statement; loops over lines; counts matches; handles FileNotFoundError with try and except; returns a count.",
+    "source": "bank",
+    "skill_tags": [
+      "python",
+      "file-handling",
+      "exceptions"
+    ]
+  },
+  {
+    "text": "How does Python's Global Interpreter Lock (GIL) affect CPU-bound vs I/O-bound multi-threading, and how do you architect around it?",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "GIL allows one thread to execute Python bytecode at a time\nI/O-bound threads release the GIL during blocking calls\nCPU-bound workloads use multiprocessing or C extensions\nasyncio handles high-concurrency I/O on a single thread",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "gil",
+      "concurrency",
+      "multiprocessing"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "Explain descriptor protocol and metaclasses in Python, and give a real production scenario where each is justified.",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "completeness",
+    "ideal_points": "Descriptors implement __get__, __set__, or __delete__\nUsed behind @property, classmethod, and ORM fields\nMetaclasses customize class creation via type.__new__\nPrefer class decorators or __init_subclass__ when simpler",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "descriptors",
+      "metaclasses",
+      "oop"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "How does Python's garbage collector handle reference cycles, and how can __del__ or global caches cause memory leaks?",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Reference counting frees objects immediately at zero refs\nCyclic GC detects unreachable reference cycles across generations\nUnclosed generators, global dicts, or C extensions retain memory\nUse weakref and tracemalloc to diagnose leaks",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "gc",
+      "memory",
+      "weakref"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "How would you design a thread-safe, bounded LRU cache with TTL expiration in Python without external libraries?",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "clarity",
+    "ideal_points": "Combine OrderedDict or doubly linked list with a dict for O(1)\nStore expiration timestamps alongside cached values\nGuard mutations with threading.RLock\nEvict expired or least-recently-used entries on capacity",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "lru",
+      "caching",
+      "concurrency"
+    ],
+    "source": "bank"
+  }
+]

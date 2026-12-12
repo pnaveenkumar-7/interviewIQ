@@ -1,0 +1,435 @@
+[
+  {
+    "text": "What is the difference between the JDK, the JRE and the JVM?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "JDK includes development tools and the JRE\nJRE includes the runtime environment only\nJVM executes Java bytecode\nJDK includes JVM, JRE and more tools",
+    "source": "bank",
+    "skill_tags": [
+      "jvm",
+      "jdk",
+      "jre"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "Explain the four pillars of object-oriented programming and how Java supports them.",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "completeness",
+    "ideal_points": "Abstraction\nEncapsulation\nInheritance\nPolymorphism",
+    "source": "bank",
+    "skill_tags": [
+      "oop"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What is the difference between an abstract class and an interface in Java?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Abstract class defines state and behavior.\nInterface defines behavior only.\nAbstract class can have implementation.\nInterface cannot have implementation.\nAbstract class can have constructor.",
+    "source": "bank",
+    "skill_tags": [
+      "abstract-class",
+      "interface"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What is the difference between the double equals operator and the equals method in Java?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Double equals for value equality\nEquals method for object identity\nDouble equals considers types\nEquals checks object references",
+    "source": "bank",
+    "skill_tags": [
+      "equals",
+      "strings"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "Why are Strings immutable in Java, and what are the benefits?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Prevents data corruption\nSupports thread safety\nOptimizes memory allocation\nEnhances code predictability",
+    "source": "bank",
+    "skill_tags": [
+      "string",
+      "immutability"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What is the difference between an ArrayList and a LinkedList, and when would you use each?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "relevance",
+    "ideal_points": "ArrayList is faster for adds/removes\nLinkedList is faster for random accesses\nUse ArrayList for frequent reads\nUse LinkedList for frequent adds/removes",
+    "source": "bank",
+    "skill_tags": [
+      "collections",
+      "arraylist",
+      "linkedlist"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "How does a HashMap store and retrieve data?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Uses hashcode to store data\nRetrieves data using key\nCollision resolution handled internally\nKeys must be unique",
+    "source": "bank",
+    "skill_tags": [
+      "hashmap",
+      "collections"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What is the difference between checked and unchecked exceptions in Java?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Checked exceptions are runtime inheritable.\nUnchecked exceptions are runtime uninheritable.\nChecked exceptions require declaring in method signature.\nUnchecked exceptions are checked at compile time.",
+    "source": "bank",
+    "skill_tags": [
+      "exceptions"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What does the static keyword mean in Java, and where do you use it?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "relevance",
+    "ideal_points": "Define constants\nAble to be accessed without object\nUsed for static fields and methods",
+    "source": "bank",
+    "skill_tags": [
+      "static",
+      "keywords"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "Explain method overloading and method overriding with simple examples.",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "clarity",
+    "ideal_points": "Method overloading allows same method name with different parameters.\nMethod overriding is polymorphism where child class method hides parent class method.\nExample: int add(int a, int b) vs int add(int a, int b, int c);\nExample: class Animal { void sound() {} }; class Dog extends Animal { void sound() {} }",
+    "source": "bank",
+    "skill_tags": [
+      "polymorphism",
+      "overloading",
+      "overriding"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What are access modifiers in Java, and how do they support encapsulation?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Public - Public Access\nPrivate - Encapsulation Core\nProtected - Controlled Exposure\nDefault - Limited Accessibility",
+    "source": "bank",
+    "skill_tags": [
+      "access-modifiers",
+      "encapsulation"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What is the difference between final, finally and finalize in Java?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Final: Declares variable/method as constant.\nFinally: Used in try-catch-finally block.\nFinalize: Method for object cleanup.",
+    "source": "bank",
+    "skill_tags": [
+      "final",
+      "keywords"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "How does garbage collection work in Java, and can you force it to run?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Garbage Collection runs automatically.\nUse System.gc() for suggestion.\nManual intervention is not recommended.\nUse profilers for better control.",
+    "source": "bank",
+    "skill_tags": [
+      "garbage-collection",
+      "memory"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What is the difference between stack memory and heap memory in Java?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Stack memory for local variables\nHeap memory for objects\nStack memory automatic\nHeap memory managed by GC\nHeap memory non-reentrant",
+    "source": "bank",
+    "skill_tags": [
+      "memory",
+      "stack",
+      "heap"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What is multithreading in Java, and how do you create a thread?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": "Define multithreading\nExplain thread lifecycle\nCreate a thread using Runnable\nUse Thread class\nImplement Runnable interface",
+    "source": "bank",
+    "skill_tags": [
+      "threads",
+      "concurrency"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What is synchronization in Java, and how can you avoid a deadlock?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Define synchronization methods\nUse volatile for shared variables\nImplement fair locks\nAvoid circular waits\nUse synchronized blocks wisely",
+    "source": "bank",
+    "skill_tags": [
+      "synchronization",
+      "deadlock"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What are lambda expressions and the Stream API introduced in Java 8, and why are they useful?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Lambda expressions simplify function implementation.\nStream API enables parallel processing.\nReduce boilerplate code.\nEnhance functional programming concepts.\nImprove performance with parallel streams.",
+    "source": "bank",
+    "skill_tags": [
+      "lambda",
+      "streams"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What is the difference between HashMap, Hashtable and ConcurrentHashMap?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "HashMap is not synchronized\nHashtable is synchronized\nConcurrentHashMap provides thread safety\nHashtable is synchronized and not thread-safe",
+    "source": "bank",
+    "skill_tags": [
+      "collections",
+      "concurrency"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What is Spring Boot, and why do developers use it?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "relevance",
+    "ideal_points": "Spring Boot simplifies application setup\nAuto-configuration reduces boilerplate code\nStandalone applications without XML\nPromotes reactive programming with WebFlux",
+    "source": "bank",
+    "skill_tags": [
+      "spring-boot"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What is dependency injection, and how does the Spring framework use it?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "clarity",
+    "ideal_points": "Dependency Injection is a design pattern.\nIt involves injecting dependencies into a class at runtime.\nSpring uses annotations to wire dependencies.\nIt promotes loose coupling and easy testing.",
+    "source": "bank",
+    "skill_tags": [
+      "dependency-injection",
+      "spring"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "How do you connect a Java application to a database using JDBC or JPA?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": "Use JDBC for direct database interaction.\nUtilize JPA for ORM and easier mapping.\nImplement connection pooling for efficiency.\nHandle transactions for data integrity.\nUse prepared statements to prevent SQL injection.",
+    "source": "bank",
+    "skill_tags": [
+      "jdbc",
+      "jpa",
+      "databases"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What are generics in Java, and what problem do they solve?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Generics allow type safety\nEncapsulate type parameters\nReduce code duplication\nSupport bounded types",
+    "source": "bank",
+    "skill_tags": [
+      "generics"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "How do you write unit tests in Java with JUnit, and what makes a test good?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": "Write testable code\nUse JUnit for testing\nCover edge cases\nAssert expected outcomes",
+    "source": "bank",
+    "skill_tags": [
+      "junit",
+      "testing"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What are the SOLID design principles, and why do they matter in a large project?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "relevance",
+    "ideal_points": "Simplify complex systems\nMake modules independent\nAdopt single responsibility\nEnsure open-closed principle\nMaintain integrity through cohesion",
+    "source": "bank",
+    "skill_tags": [
+      "solid",
+      "design-principles"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "Write a Java method that takes an integer array and returns the largest number in it. Decide how to handle an empty array.",
+    "type": "coding",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Initialises the maximum from the first element; loops through the array; updates the maximum; handles empty or null input sensibly.",
+    "source": "bank",
+    "skill_tags": [
+      "java",
+      "arrays",
+      "loops"
+    ]
+  },
+  {
+    "text": "Write a Java method that reverses a given String without using the built-in reverse method.",
+    "type": "coding",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Loops from the last character to the first; builds the result with StringBuilder or a char array; returns a String; handles empty input.",
+    "source": "bank",
+    "skill_tags": [
+      "java",
+      "strings"
+    ]
+  },
+  {
+    "text": "Write a Java method that checks whether a given integer is a prime number.",
+    "type": "coding",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Returns false for numbers below two; loops up to the square root; checks divisibility with the remainder operator; returns a boolean.",
+    "source": "bank",
+    "skill_tags": [
+      "java",
+      "logic",
+      "loops"
+    ]
+  },
+  {
+    "text": "Write a Java method that takes a String and returns how many vowels it contains, ignoring uppercase and lowercase differences.",
+    "type": "coding",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": "Converts to one case; loops over characters; checks against the five vowels; increments a counter; returns an int.",
+    "source": "bank",
+    "skill_tags": [
+      "java",
+      "strings",
+      "loops"
+    ]
+  },
+  {
+    "text": "Write a Java class called BankAccount with a private balance, a deposit method, and a withdraw method that refuses to take out more money than the balance and reports an error.",
+    "type": "coding",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": "Private field; constructor; deposit validates a positive amount; withdraw checks the balance; reports an error through an exception or a return value; getter for balance.",
+    "source": "bank",
+    "skill_tags": [
+      "java",
+      "oop",
+      "encapsulation"
+    ]
+  },
+  {
+    "text": "Compare G1GC and ZGC in modern JVMs, and explain how you diagnose a stop-the-world GC pause in production.",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "G1GC splits heap into regions and targets pause-time goals\nZGC performs concurrent relocation with sub-millisecond pauses\nEnable GC logs and inspect heap dumps for allocation spikes\nTune heap sizing or fix object retention before switching collectors",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "jvm",
+      "gc",
+      "performance"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "Explain the Java Memory Model's happens-before guarantee and why volatile alone is insufficient for compound operations.",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "happens-before orders visibility of writes across threads\nvolatile guarantees visibility and prevents instruction reordering\nCompound read-modify-write like count++ is not atomic\nUse AtomicInteger or synchronized for atomic updates",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "jmm",
+      "concurrency",
+      "volatile"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "How does ConcurrentHashMap achieve high write concurrency in Java 8+ compared to synchronized HashMap?",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "completeness",
+    "ideal_points": "Uses CAS on empty bins and per-bucket synchronized locks\nConverts long collision chains to balanced red-black trees\nReads are lock-free using volatile node references\nsize() uses LongAdder-style counter cells to avoid contention",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "concurrenthashmap",
+      "concurrency",
+      "data-structures"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "How do you prevent N+1 query problems and optimistic locking failures in a high-throughput Spring Data JPA service?",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "clarity",
+    "ideal_points": "Use JOIN FETCH or @EntityGraph for required associations\nPaginate queries carefully without in-memory collection fetch\nUse @Version for optimistic locking and retry transient conflicts\nVerify generated SQL with query logging in staging",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "jpa",
+      "spring",
+      "sql"
+    ],
+    "source": "bank"
+  }
+]

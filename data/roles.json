@@ -1,0 +1,57 @@
+[
+  {
+    "slug": "python_developer",
+    "display_name": "Python Developer",
+    "short_description": "Backend APIs, Python fundamentals, data structures, and Flask/Django development."
+  },
+  {
+    "slug": "java_developer",
+    "display_name": "Java Developer",
+    "short_description": "Object-oriented design, JVM, collections, Spring Boot, and backend services."
+  },
+  {
+    "slug": "full_stack_web_developer",
+    "display_name": "Full-Stack Web Developer",
+    "short_description": "Frontend HTML/CSS/JS, REST APIs, databases, and end-to-end web architecture."
+  },
+  {
+    "slug": "android_developer",
+    "display_name": "Android Developer",
+    "short_description": "Mobile app lifecycle, Kotlin/Java, UI layouts, local storage, and API integration."
+  },
+  {
+    "slug": "data_analyst",
+    "display_name": "Data Analyst",
+    "short_description": "SQL querying, data cleaning, exploratory analysis, Excel/BI, and reporting."
+  },
+  {
+    "slug": "ai_ml_engineer",
+    "display_name": "AI / ML Engineer",
+    "short_description": "Supervised/unsupervised learning, model evaluation, feature engineering, and Python ML."
+  },
+  {
+    "slug": "software_tester_qa",
+    "display_name": "Software Tester / QA",
+    "short_description": "Test planning, manual and automated testing, bug reporting, and regression checks."
+  },
+  {
+    "slug": "cloud_devops_associate",
+    "display_name": "Cloud / DevOps Associate",
+    "short_description": "Linux basics, containers, CI/CD pipelines, cloud services, and monitoring."
+  },
+  {
+    "slug": "cybersecurity_analyst",
+    "display_name": "Cybersecurity Analyst",
+    "short_description": "Network security, OWASP vulnerabilities, authentication, and incident triage."
+  },
+  {
+    "slug": "database_administrator",
+    "display_name": "Database Administrator",
+    "short_description": "Relational schema design, indexing, query optimization, backups, and transactions."
+  },
+  {
+    "slug": "it_support_networking",
+    "display_name": "IT Support & Networking",
+    "short_description": "TCP/IP, DNS/DHCP, OS troubleshooting, hardware/network diagnostics, and ticketing."
+  }
+]

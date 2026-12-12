@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}Privacy Notice - AI Mock Interview Coach{% endblock %}
+
+{% block content %}
+<div style="max-width: 860px; margin: 1.5rem auto; padding: 0 0.5rem;">
+  <div class="card" style="padding: 2rem;">
+    <div style="border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 1.5rem;">
+      <h1 class="card-title" style="font-size: 1.85rem; margin-bottom: 0.35rem;">Privacy Notice</h1>
+      <p class="card-subtitle" style="margin: 0; font-size: 0.95rem;">
+        How we handle your practice data, speech privacy, and interview recordings.
+      </p>
+      <div style="margin-top: 0.5rem; font-size: 0.8rem; color: var(--text-muted);">
+        <span>Policy Version: <strong>{{ policy_version }}</strong></span> &middot;
+        <span>Last Updated: November 2026</span>
+      </div>
+    </div>
+
+    <!-- 1. What We Collect -->
+    <section style="margin-bottom: 1.75rem;">
+      <h2 style="font-size: 1.2rem; color: var(--text-color); margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.5rem;">
+        <span>📋</span> 1. What Data We Collect
+      </h2>
+      <p style="font-size: 0.95rem; color: #475569; line-height: 1.6; margin-bottom: 0.5rem;">
+        When you register and practice on this platform, we collect only the information necessary to provide automated interview feedback and track your progress:
+      </p>
+      <ul style="padding-left: 1.5rem; color: #475569; font-size: 0.92rem; line-height: 1.7;">
+        <li><strong>Account details:</strong> Your full name, email address, and assigned academic batch (e.g., BCA 2023-2026).</li>
+        <li><strong>Student profile and reference:</strong> Your course, registration number, optional phone number, and a reference document provided by your administrator. The reference document is stored privately with your student profile and is available only to you and authorized administrators.</li>
+        <li><strong>Optional face matching:</strong> If you separately opt in during registration, one still camera image is sent to this server for a face match. The image is processed in memory and discarded; an encrypted face template is stored for later interview checks. Face matching can be inaccurate and is not proof of identity. You can decline and use an emailed verification code instead, or remove an enrolled template from the identity-check page. Your saved template is also removed when your account is deleted.</li>
+        <li><strong>Interview answers:</strong> Your spoken or typed responses to practice questions (and any follow-up questions), saved strictly as <em>plain text transcripts</em>.</li>
+        <li><strong>Speech and non-verbal delivery metrics:</strong> Speaking pace (words per minute), filler word counts, long pauses, speaking-time ratio, volume levels, optional numeric webcam estimates (face visibility, eye contact, head steadiness, smile percentage), and timestamps of when answers were started and submitted. Only numeric summaries are stored.</li>
+        <li><strong>Evaluation scores and feedback:</strong> Automated ratings across five rubric dimensions (Relevance, Clarity, Completeness, Technical Accuracy, and Communication), generated tips, and personalized improvement exercise plans. Camera and microphone-level metrics (eye contact, head steadiness, face visibility, volume, smile) are feedback only and never affect scores. Speech pace and filler words from the transcript contribute to the Communication score.</li>
+        <li><strong>Resume upload &amp; local analysis:</strong> If you upload or paste a resume, the original uploaded file is deleted immediately after text extraction. Emails, phone numbers, and street-address patterns are stripped before storing the cleaned text, and only the local Ollama model analyzes it and generates personalized interview questions. You may delete your stored resume, analysis, and generated questions at any time with the <strong>Delete my resume</strong> button.</li>
+      </ul>
+    </section>
+
+    <!-- 2. Speech, Audio & Optional Camera Privacy -->
+    <section style="margin-bottom: 1.75rem; background: #f8fafc; border: 1px solid var(--border-color); border-radius: 8px; padding: 1.25rem;">
+      <h2 style="font-size: 1.2rem; color: var(--text-color); margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.5rem;">
+        <span>🎙️</span> 2. Audio, Microphone &amp; Optional Camera Privacy
+      </h2>
+      <p style="font-size: 0.95rem; color: #334155; line-height: 1.6; margin-bottom: 0.5rem;">
+        <strong>This application never records, uploads, or stores your audio.</strong>
+        <strong>No video is ever recorded, stored, or uploaded either.</strong>
+      </p>
+      <p style="font-size: 0.9rem; color: #475569; line-height: 1.6; margin-bottom: 0.5rem;">
+        For interview delivery estimates, your microphone and optional camera are processed live inside your browser to compute numeric summaries (such as volume level and estimated eye contact). For students who opt in to identity matching, the browser sends a still image only when enrolling or verifying; the application server processes that image in memory, does not save it, and stores only an encrypted face template. Camera-based identity matching is optional; email verification is available instead. If you have no webcam or deny camera permission, you can still verify by email.
+      </p>
+      <p style="font-size: 0.9rem; color: #475569; line-height: 1.6; margin-bottom: 0.5rem;">
+        Camera use is completely optional; students can use email verification instead of face matching.
+      </p>
+      <p style="font-size: 0.9rem; color: #475569; line-height: 1.6; margin: 0;">
+        If you choose to use voice input, your browser converts speech to text using its built-in Web Speech API cloud service (in Chrome this service is operated by Google, and in Edge by Microsoft). Your voice data may be processed by your browser provider in accordance with their respective policies. If you prefer not to use voice recognition, you can type your answers directly into the text box at any time without any penalty.
+      </p>
+    </section>
+
+    <!-- 3. AI Evaluation & Google Gemini API -->
+    <section style="margin-bottom: 1.75rem;">
+      <h2 style="font-size: 1.2rem; color: var(--text-color); margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.5rem;">
+        <span>🤖</span> 3. Automated Scoring via Google Gemini API
+      </h2>
+      <p style="font-size: 0.95rem; color: #475569; line-height: 1.6; margin: 0;">
+        {# Check Google's current Gemini API terms and update this sentence #}
+        Your answer text is sent to Google's Gemini API so that it can be scored. Google handles it under the terms that apply to the Gemini API plan this project uses; please read Google's current Gemini API terms for details. In role-based interviews, resume-derived question text is also sent alongside your answer for scoring, while your raw resume text and resume analysis are processed strictly by the local Ollama model and are never sent to Gemini.
+      </p>
+    </section>
+
+    <!-- 4. Who Can Access Your Data -->
+    <section style="margin-bottom: 1.75rem;">
+      <h2 style="font-size: 1.2rem; color: var(--text-color); margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.5rem;">
+        <span>👥</span> 4. Who Can Access Your Information
+      </h2>
+      <ul style="padding-left: 1.5rem; color: #475569; font-size: 0.92rem; line-height: 1.7;">
+        <li><strong>You:</strong> You have private access to your own interview history, rubric breakdown charts, speech pacing analytics, and personalized improvement action items.</li>
+        <li><strong>College Placement Officers & Faculty:</strong> Authorized placement administrators can view student names, emails, batches, profile details, and the reference document they uploaded, as well as answers and scores, to monitor class-wide placement readiness, identify weak areas, and organize coaching sessions. Face templates are not displayed.</li>
+        <li><strong>Other Students:</strong> Other students have no access to your responses, scores, or activity.</li>
+      </ul>
+    </section>
+
+    <!-- 5. Anonymous Faculty Research Study -->
+    <section style="margin-bottom: 1.75rem;">
+      <h2 style="font-size: 1.2rem; color: var(--text-color); margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.5rem;">
+        <span>📊</span> 5. Anonymous Faculty Validation Study
+      </h2>
+      <p style="font-size: 0.95rem; color: #475569; line-height: 1.6; margin-bottom: 0.5rem;">
+        To evaluate the fairness and reliability of our automated AI scoring and follow-up questions, faculty evaluators may review a sample of interview answers — <strong>strictly for students who separately opt in</strong>. Participation in this evaluation study is completely optional:
+      </p>
+      <ul style="padding-left: 1.5rem; color: #475569; font-size: 0.92rem; line-height: 1.7;">
+        <li><strong>Separate opt-in &amp; zero penalty:</strong> Choosing not to opt in (or withdrawing later) has zero effect on your registration, mock interviews, scores, or feedback.</li>
+        <li><strong>What faculty see:</strong> Only anonymized text transcripts, question text, interview type, and stable anonymous identifiers (e.g., <code>S001</code>, <code>S002</code>). Student names, email addresses, register numbers, database IDs, AI scores, audio, video, and camera metrics are <strong>never</strong> shared in blind faculty sheets.</li>
+        <li><strong>Automated PII redaction &amp; limits:</strong> Before export, obvious email addresses, phone numbers, and register-number-like patterns in transcripts are replaced with placeholders such as <code>[REDACTED_EMAIL]</code>, <code>[REDACTED_PHONE]</code>, and <code>[REDACTED_ID]</code>. Automated filtering cannot catch personal names written or spoken inside answers, so please avoid mentioning names.</li>
+        <li><strong>Easy withdrawal:</strong> You may opt in or withdraw at any time from your student dashboard. Withdrawal immediately removes your answers from all future research exports (though CSV files already exported before withdrawal cannot be recalled).</li>
+        <li>Anonymous codes in results datasets are tied directly to account IDs and remain stable even if other students delete their accounts.</li>
+      </ul>
+    </section>
+
+    <!-- 6. Data Retention -->
+    <section style="margin-bottom: 1.75rem;">
+      <h2 style="font-size: 1.2rem; color: var(--text-color); margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.5rem;">
+        <span>⏱️</span> 6. Data Retention Period
+      </h2>
+      <p style="font-size: 0.95rem; color: #475569; line-height: 1.6;">
+        {# Retain data only as long as necessary for academic training and placement evaluation #}
+        Your account profile, interview transcripts, and evaluation results are retained for <strong>{{ retention_period }}</strong> to support placement training throughout your academic course.
+      </p>
+    </section>
+
+    <!-- 7. Voluntary Participation & Self-Service Deletion -->
+    <section style="margin-bottom: 1.75rem;">
+      <h2 style="font-size: 1.2rem; color: var(--text-color); margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.5rem;">
+        <span>🗑️</span> 7. Voluntary Participation & Account Deletion
+      </h2>
+      <p style="font-size: 0.95rem; color: #475569; line-height: 1.6; margin-bottom: 0.5rem;">
+        Participation in AI mock interviews is completely voluntary. You have full control over your data:
+      </p>
+      <ul style="padding-left: 1.5rem; color: #475569; font-size: 0.92rem; line-height: 1.7;">
+        <li>You can permanently delete your account and all associated sessions, transcripts, scores, and consent logs at any time directly from the student dashboard.</li>
+        <li>For privacy inquiries, rights requests, or manual data removal assistance, you may contact our project privacy officer at <a href="mailto:{{ contact_email }}" style="color: var(--primary); text-decoration: underline;">{{ contact_email }}</a>.</li>
+      </ul>
+    </section>
+
+    <!-- 8. Sensitive Information Warning -->
+    <section style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 1.25rem;">
+      <h2 style="font-size: 1.1rem; color: #92400e; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+        <span>⚠️</span> 8. Important Reminder Regarding Personal Information
+      </h2>
+      <p style="font-size: 0.9rem; color: #78350f; line-height: 1.6; margin: 0;">
+        Mock interviews are designed solely for evaluating technical knowledge, communication, and interview readiness. <strong>Please do not include confidential personal information</strong> (such as bank details, government IDs, phone numbers, home addresses, or passwords) in your spoken or typed practice responses.
+      </p>
+    </section>
+
+  </div>
+</div>
+{% endblock %}

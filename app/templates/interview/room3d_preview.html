@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+
+{% block title %}3D Interview Room Preview - Checkpoint{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 960px; margin: 1.5rem auto;">
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem;">
+    <div>
+      <h2 class="card-title" style="margin-bottom: 0.25rem;">3D Interview Room Preview (Steps 1 &amp; 3 Checkpoint)</h2>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">
+        Inspect room scale, lighting, open doorway camera arrival curve, mobile/desktop framing, and all 9 animation clips.
+      </p>
+    </div>
+    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+      <button type="button" id="btn-play-intro" class="btn btn-primary" style="font-size: 0.82rem; padding: 0.4rem 0.85rem;">Play Doorway Intro</button>
+      <button type="button" id="btn-settle-view" class="btn btn-outline" style="font-size: 0.82rem; padding: 0.4rem 0.85rem;">Jump Inside</button>
+      <button type="button" id="btn-toggle-viewport" class="btn btn-outline" style="font-size: 0.82rem; padding: 0.4rem 0.85rem;">Mobile Viewport (375px)</button>
+    </div>
+  </div>
+
+  <div
+    id="preview-stage"
+    style="position: relative; width: 100%; height: 420px; margin: 0 auto 1rem auto; background: #dbeafe; border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden;"
+  >
+    <canvas id="preview-canvas" style="width: 100%; height: 100%; display: block;"></canvas>
+    <div id="preview-status" style="position: absolute; left: 0.75rem; bottom: 0.75rem; background: rgba(15, 23, 42, 0.82); color: #f8fafc; font-size: 0.78rem; padding: 0.35rem 0.65rem; border-radius: 4px;">
+      Loading optional 3D interview room...
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
+    <button type="button" id="preset-speaking" class="btn btn-outline" style="font-size: 0.8rem; padding: 0.35rem 0.75rem;">Preset: Speaking (Natural)</button>
+    <button type="button" id="preset-listening" class="btn btn-outline" style="font-size: 0.8rem; padding: 0.35rem 0.75rem;">Preset: Listening (Calm)</button>
+    <button type="button" id="preset-pause-all" class="btn btn-outline" style="font-size: 0.8rem; padding: 0.35rem 0.75rem;">Pause All</button>
+  </div>
+
+  <div id="clip-toggles" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.5rem;"></div>
+</div>
+
+<script type="importmap">
+  {
+    "imports": {
+      "three": "{{ url_for('static', filename='vendor/three/three.module.min.js') }}"
+    }
+  }
+</script>
+<script src="{{ url_for('static', filename='js/interview_room3d_logic.js') }}"></script>
+<script type="module">
+  import * as THREE from "three";
+  import { GLTFLoader } from "{{ url_for('static', filename='vendor/three/addons/loaders/GLTFLoader.js') }}";
+  import { OrbitControls } from "{{ url_for('static', filename='vendor/three/addons/controls/OrbitControls.js') }}";
+
+  const Logic = window.InterviewRoom3DLogic;
+  const stage = document.getElementById("preview-stage");
+  const canvas = document.getElementById("preview-canvas");
+  const statusEl = document.getElementById("preview-status");
+  const togglesEl = document.getElementById("clip-toggles");
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, {{ threed_max_pixel_ratio }}));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xdbeafe);
+
+  const camera = new THREE.PerspectiveCamera(46, 16 / 9, 0.08, 80);
+  const controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = true;
+
+  scene.add(new THREE.HemisphereLight(0xf8fafc, 0xcbd5e1, 1.15));
+  const key = new THREE.DirectionalLight(0xfff7ed, 1.35);
+  key.position.set(1.8, 3.6, 2.2);
+  scene.add(key);
+  const ceilA = new THREE.PointLight(0xe0f2fe, 0.9, 12);
+  ceilA.position.set(0, 2.85, 1.5);
+  scene.add(ceilA);
+  const ceilB = new THREE.PointLight(0xe0f2fe, 1.0, 12);
+  ceilB.position.set(0, 2.85, -2.0);
+  scene.add(ceilB);
+
+  const camPts = Logic.ROOM3D_CONFIG.CAMERA_WAYPOINTS.map((p) => new THREE.Vector3(...p));
+  const camCurve = new THREE.CatmullRomCurve3(camPts, false, "catmullrom", 0.35);
+  const lookPts = Logic.ROOM3D_CONFIG.LOOKAT_WAYPOINTS.map((p) => new THREE.Vector3(...p));
+  const lookCurve = new THREE.CatmullRomCurve3(lookPts, false, "catmullrom", 0.35);
+
+  let mixer = null;
+  const actions = {};
+  let introStart = null;
+  const introMs = {{ threed_intro_duration_ms }};
+
+  function resize() {
+    const r = stage.getBoundingClientRect();
+    camera.fov = Logic.computeResponsiveFov(r.width, r.height);
+    camera.aspect = r.width / Math.max(1, r.height);
+    camera.updateProjectionMatrix();
+    renderer.setSize(r.width, r.height, false);
+  }
+  new ResizeObserver(resize).observe(stage);
+  resize();
+
+  function setPose(t) {
+    const e = Logic.easeInOutCubic(t);
+    camera.position.copy(camCurve.getPoint(e));
+    controls.target.copy(lookCurve.getPoint(e));
+    controls.update();
+  }
+  setPose(0);
+
+  new GLTFLoader().load("{{ url_for('static', filename='models/interview_room.glb') }}", (gltf) => {
+    scene.add(gltf.scene);
+    mixer = new THREE.AnimationMixer(gltf.scene);
+    const preset = Logic.computeSpeechClipWeights("AI_SPEAKING", false);
+
+    gltf.animations.forEach((clip) => {
+      const a = mixer.clipAction(clip);
+      const w = preset[clip.name] ?? 0.5;
+      a.setEffectiveWeight(w);
+      a.play();
+      actions[clip.name] = a;
+
+      const label = document.createElement("label");
+      label.style.cssText = "display:flex;align-items:center;gap:0.4rem;font-size:0.78rem;padding:0.4rem 0.6rem;border:1px solid var(--border-color);border-radius:6px;background:#f8fafc;";
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = w > 0;
+      cb.addEventListener("change", () => a.setEffectiveWeight(cb.checked ? (preset[clip.name] || 0.5) : 0));
+      label.appendChild(cb);
+      label.appendChild(document.createTextNode(`${clip.name} (${clip.duration.toFixed(1)}s)`));
+      togglesEl.appendChild(label);
+    });
+
+    statusEl.textContent = `Loaded (${gltf.animations.length} clips). Drag to orbit or Play Doorway Intro.`;
+    introStart = performance.now();
+  });
+
+  document.getElementById("btn-play-intro").addEventListener("click", () => {
+    introStart = performance.now();
+  });
+  document.getElementById("btn-settle-view").addEventListener("click", () => {
+    introStart = null;
+    setPose(1);
+  });
+
+  let mobileMode = false;
+  document.getElementById("btn-toggle-viewport").addEventListener("click", (e) => {
+    mobileMode = !mobileMode;
+    stage.style.width = mobileMode ? "375px" : "100%";
+    stage.style.height = mobileMode ? "460px" : "420px";
+    e.target.textContent = mobileMode ? "Desktop Viewport (100%)" : "Mobile Viewport (375px)";
+    resize();
+  });
+
+  function applyPreset(flowState) {
+    const weights = Logic.computeSpeechClipWeights(flowState, false);
+    Object.entries(actions).forEach(([name, a]) => {
+      a.setEffectiveWeight(weights[name] ?? 0);
+    });
+  }
+  document.getElementById("preset-speaking").addEventListener("click", () => applyPreset("AI_SPEAKING"));
+  document.getElementById("preset-listening").addEventListener("click", () => applyPreset("LISTENING"));
+  document.getElementById("preset-pause-all").addEventListener("click", () => {
+    Object.values(actions).forEach((a) => a.setEffectiveWeight(0));
+  });
+
+  const clock = new THREE.Clock();
+  function loop() {
+    requestAnimationFrame(loop);
+    const dt = Math.min(0.05, clock.getDelta());
+    if (introStart !== null) {
+      const t = Math.min(1, (performance.now() - introStart) / introMs);
+      setPose(t);
+      if (t >= 1) introStart = null;
+    }
+    if (mixer) mixer.update(dt);
+    controls.update();
+    renderer.render(scene, camera);
+  }
+  loop();
+</script>
+{% endblock %}

@@ -1,0 +1,19 @@
+﻿answer_id,interview_type,simulated_tier,relevance,clarity,completeness,technical_accuracy,communication,improvement_tip
+1,technical,Strong,10,9,8,9,9,"To achieve a complete score, make sure to mention that tuples have lower memory overhead and can be utilized as dictionary keys due to their immutability."
+2,technical,Average,8,8,6,8,8,"To improve completeness, make sure to explain the behavior when passing mutable objects to functions and include sets and tuples in your examples."
+3,technical,Weak,9,8,6,8,8,"To improve completeness, mention the 'copy' module and specifically reference copy.copy() and copy.deepcopy() functions."
+4,technical,Strong,10,9,10,10,10,"Bonus tip: Your answer is comprehensive and accurate; to elevate it even further in an interview, provide a brief real-world code example for each pillar."
+5,technical,Average,9,8,6,8,8,"To improve completeness, make sure to include the rules regarding return types, the @Override annotation, and practical code examples for both concepts."
+6,technical,Weak,8,8,6,8,7,"To improve completeness, make sure to discuss inheritance rules (single vs multiple) and the design intent ('is-a' vs 'can-do')."
+7,technical,Strong,9,9,8,8,9,"To reach a 10, explicitly mention the logical order of execution in SQL queries, noting how the WHERE clause evaluates before GROUP BY and HAVING evaluates after."
+8,technical,Average,8,8,6,7,8,"To improve completeness, mention the purpose of indexing and constraints in relational design."
+9,technical,Weak,8,8,6,7,8,"To improve completeness, explicitly define what each individual join returns instead of grouping them together (e.g., state that LEFT JOIN returns all rows from the left table and matched rows from the right)."
+10,technical,Strong,10,10,10,10,10,"Bonus tip: Your answer is comprehensive and technically precise; to make it even stronger in an interview setting, you could briefly mention specific sub-steps like ARP or load balancing if deep-diving into networking."
+11,HR,Strong,9,9,9,N/A,9,"Bonus tip: Your answer is exceptional, comprehensive, and well-structured; to push it to absolute perfection, briefly mention a specific metric or quantifiable outcome from your inventory management project."
+12,HR,Average,9,8,8,N/A,8,"To reach a 10, include a specific catalyst or incident from your school days that initially sparked your enthusiasm for technology."
+13,HR,Weak,7,6,4,N/A,5,"To improve completeness, you missed mentioning a specific interpersonal skill like quick learning and a concrete example from a project; add a STAR-method example illustrating both strengths."
+14,HR,Strong,10,10,10,N/A,10,Bonus tip: Your answer is exceptional and covers all ideal criteria with great depth; continue using this structured approach for behavioral questions.
+15,behavioral,Strong,10,10,10,N/A,10,"Bonus tip: Maintain this exceptional level of structured, STAR-based storytelling by always balancing your personal technical impact with team collaboration metrics."
+16,behavioral,Average,10,9,10,N/A,9,Bonus tip: Maintain this high level of concrete detail and structured storytelling for all behavioral questions.
+17,behavioral,Weak,8,7,6,N/A,7,"To improve completeness, explicitly detail the specific steps you took to adjust your plan and refactor the code rather than just summarizing the outcome."
+18,behavioral,Strong,10,10,10,N/A,10,"Bonus tip: Maintain this level of structured storytelling, ensuring you always link the technical outcome back to the core lesson learned."

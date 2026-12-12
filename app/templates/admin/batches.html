@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Student Batches - Placement Officer{% endblock %}
+
+{% block content %}
+<div style="max-width: 960px; margin: 1rem auto; padding: 0 0.5rem;">
+
+  <!-- Page Header -->
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+    <div>
+      <h1 class="card-title" style="font-size: 1.75rem; margin-bottom: 0.25rem;">Manage Student Batches</h1>
+      <p class="card-subtitle" style="margin: 0;">Create, rename, and organize student cohorts for cohort analytics and reporting.</p>
+    </div>
+    <a href="{{ url_for('admin.students_list') }}" class="btn btn-outline" style="font-size: 0.85rem;">
+      👥 View Student Directory
+    </a>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+    
+    <!-- Left Column: Create New Batch Form -->
+    <div class="card" style="padding: 1.5rem; background: #ffffff;">
+      <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.5rem;">
+        ➕ Create New Batch
+      </h3>
+      <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+        Add a new student cohort (e.g. "BCA 2026 A", "Placement Batch 2026").
+      </p>
+
+      <form method="POST" action="{{ url_for('admin.batch_create') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        
+        <div class="form-group" style="margin-bottom: 1.25rem;">
+          <label for="name" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem;">
+            Batch Name
+          </label>
+          <input type="text" id="name" name="name" class="form-control" placeholder="e.g., BCA Batch 2026 - Morning" required maxlength="100">
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" style="padding: 0.65rem; font-size: 0.9rem; font-weight: 600;">
+          Create Batch
+        </button>
+      </form>
+    </div>
+
+    <!-- Right Column: Cohort Summary Box -->
+    <div class="card" style="padding: 1.5rem; background: #f8fafc; border: 1px dashed var(--border-color);">
+      <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.5rem;">
+        🎓 Cohort Organization
+      </h3>
+      <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1rem;">
+        Assigning students to batches enables Placement Officers to isolate analytics, identify batch-specific skill gaps, and export sampled scoring sheets for faculty review.
+      </p>
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <div style="background: #ffffff; padding: 0.75rem 1.25rem; border-radius: 6px; border: 1px solid var(--border-color); flex: 1; min-width: 120px;">
+          <span style="font-size: 0.75rem; color: var(--text-muted); display: block;">Active Batches</span>
+          <strong style="font-size: 1.4rem; color: var(--primary);">{{ batches|length }}</strong>
+        </div>
+        <div style="background: #ffffff; padding: 0.75rem 1.25rem; border-radius: 6px; border: 1px solid var(--border-color); flex: 1; min-width: 120px;">
+          <span style="font-size: 0.75rem; color: var(--text-muted); display: block;">Unassigned Students</span>
+          <strong style="font-size: 1.4rem; color: {% if unassigned_count > 0 %}#b91c1c{% else %}#15803d{% endif %};">
+            {{ unassigned_count }}
+          </strong>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Existing Batches Table -->
+  <div class="card" style="padding: 1.5rem; background: #ffffff;">
+    <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 1rem;">
+      📋 Active Batches
+    </h3>
+
+    {% if batches %}
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+          <thead>
+            <tr style="border-bottom: 2px solid var(--border-color); text-align: left; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">
+              <th style="padding: 0.65rem 0.75rem;">Batch Name</th>
+              <th style="padding: 0.65rem 0.75rem; text-align: center;">Enrolled Students</th>
+              <th style="padding: 0.65rem 0.75rem;">Created Date</th>
+              <th style="padding: 0.65rem 0.75rem; text-align: right;">Rename Batch</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for b in batches %}
+            <tr style="border-bottom: 1px solid var(--border-color);">
+              <td style="padding: 0.75rem; font-weight: 700; color: var(--text-main);">
+                {{ b.name }}
+              </td>
+              <td style="padding: 0.75rem; text-align: center;">
+                <a href="{{ url_for('admin.students_list', batch_id=b.id) }}" class="role-tag" style="text-decoration: none; font-weight: 700; background: #eff6ff; color: #1e40af;">
+                  {{ b.student_count }} student{% if b.student_count != 1 %}s{% endif %}
+                </a>
+              </td>
+              <td style="padding: 0.75rem; color: var(--text-muted); font-size: 0.85rem;">
+                {{ b.created_at }}
+              </td>
+              <td style="padding: 0.75rem; text-align: right;">
+                <form method="POST" action="{{ url_for('admin.batch_rename', batch_id=b.id) }}" style="display: inline-flex; gap: 0.35rem; align-items: center; justify-content: flex-end; margin: 0;">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <input type="text" name="name" value="{{ b.name }}" class="form-control" style="width: 180px; padding: 0.35rem 0.5rem; font-size: 0.8rem;" required maxlength="100">
+                  <button type="submit" class="btn btn-outline" style="padding: 0.35rem 0.65rem; font-size: 0.8rem;">Rename</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div style="padding: 2rem; background: #f8fafc; border: 1px dashed var(--border-color); border-radius: 6px; text-align: center; color: var(--text-muted);">
+        No batches created yet. Use the form above to create your first cohort.
+      </div>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}
+

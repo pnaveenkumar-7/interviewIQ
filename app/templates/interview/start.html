@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+
+{% block title %}Start Interview - AI Mock Interview Coach{% endblock %}
+
+{% block content %}
+<div class="stack-lg">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Setup Mock Interview</h1>
+      <p class="page-subtitle">Choose a target job role or generic practice round, then configure your session.</p>
+    </div>
+  </div>
+
+  <div class="grid-2" style="grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start;">
+    <div class="card">
+      <form id="start-session-form" action="{{ url_for('interview.start_interview') }}" method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        {% if roles %}
+          <div class="form-group">
+            <label>Job Role Interviews <span class="badge badge-info" style="margin-left: 0.35rem;">Resume Required</span></label>
+            <div class="role-grid" id="role-card-grid">
+              {% for role in roles %}
+                <button
+                  type="button"
+                  class="role-card {% if selected_type == 'role:' ~ role.slug %}is-selected{% endif %}"
+                  data-select-type="role:{{ role.slug }}"
+                >
+                  <span class="role-card-title">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                    </svg>
+                    {{ role.display_name }}
+                  </span>
+                  <span class="role-card-desc">{{ role.short_description }}</span>
+                </button>
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+
+        <div class="form-group">
+          <label for="interview_type">Selected Interview Type / Role</label>
+          <select id="interview_type" name="interview_type" class="form-control">
+            {% if roles %}
+            <optgroup label="Job Role Interviews (Resume Required)">
+              {% for role in roles %}
+                <option value="role:{{ role.slug }}" {% if selected_type == 'role:' ~ role.slug %}selected{% endif %}>{{ role.display_name }} &mdash; {{ role.short_description }}</option>
+              {% endfor %}
+            </optgroup>
+            {% endif %}
+            <optgroup label="Generic Practice (No Resume Required)">
+              <option value="technical" {% if selected_type == 'technical' %}selected{% endif %}>Technical (Programming, Data Structures, Web)</option>
+              <option value="hr" {% if selected_type == 'hr' %}selected{% endif %}>HR / General (Introduction, Strengths &amp; Goals)</option>
+              <option value="behavioral" {% if selected_type == 'behavioral' %}selected{% endif %}>Behavioral (STAR Method, Teamwork, Challenges)</option>
+            </optgroup>
+          </select>
+          {% if resume_required and not has_resume %}
+            <span class="form-hint" style="color: var(--warning);">
+              Note: Role-based interviews require a resume. You will be redirected to <a href="{{ url_for('dashboard.resume_analyzer') }}">upload your resume</a> first.
+            </span>
+          {% endif %}
+        </div>
+
+        <div class="form-group" id="num-questions-group">
+          <label for="num_questions">Number of Questions (3 to 10)</label>
+          <input type="number" id="num_questions" name="num_questions" class="form-control" min="3" max="10" value="{{ selected_num or 5 }}" required>
+        </div>
+
+        {% if allow_mode_choice %}
+        <div class="form-group">
+          <label for="practice_mode">Practice Mode</label>
+          <select id="practice_mode" name="practice_mode" class="form-control">
+            <option value="adaptive" selected>Adaptive (Tailors questions to your weakest skills)</option>
+            <option value="fixed">Fixed (Random questions across difficulties)</option>
+          </select>
+        </div>
+        {% endif %}
+
+        <div class="form-group" id="persona-group">
+          <label for="persona">Interviewer Persona Mode</label>
+          <select id="persona" name="persona" class="form-control">
+            <option value="mentor" selected>🌱 The Supportive Mentor (Encouraging, patient hints, confidence building)</option>
+            <option value="skeptical_senior">🧐 The Skeptical Senior Engineer (Pushes back on trade-offs &amp; scaling limits)</option>
+            <option value="rapid_hr">⚡ The Rapid-Fire HR (Fast-paced, direct, tests composure under time pressure)</option>
+          </select>
+          <span class="form-hint">Simulate different interview atmospheres faced in campus placement rounds.</span>
+        </div>
+
+        {% if config.get('MULTILINGUAL_SPEECH_ENABLED', True) %}
+        <div class="form-group" id="speech-lang-group">
+          <label for="speech_lang">Voice Recognition Language</label>
+          <select id="speech_lang" name="speech_lang" class="form-control">
+            <option value="en-IN" selected>English (India — en-IN)</option>
+            <option value="ta-IN">Tamil (India — ta-IN)</option>
+            <option value="mixed">Tamil + English Mixed (prefers en-IN)</option>
+          </select>
+          <span class="form-hint">Tamil recognition accuracy depends on Chrome's Web Speech API. Code-mixing is never penalized.</span>
+        </div>
+        {% endif %}
+
+        {% if resume_required and has_resume %}
+          <div id="role-resume-choice" class="form-group" style="display: none; padding: 0.85rem 1rem; background: var(--surface-subtle); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+            <label style="margin-bottom: 0.45rem;">Resume for this role interview</label>
+            <div style="display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.9rem;">
+              <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: 500; cursor: pointer; margin: 0;">
+                <input type="radio" name="resume_action" value="upload_new" checked>
+                <span>Upload / paste an updated resume before starting</span>
+              </label>
+              <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: 500; cursor: pointer; margin: 0;">
+                <input type="radio" name="resume_action" value="use_existing">
+                <span>Use my saved resume{% if stored_resume and stored_resume.target_role %} ({{ stored_resume.target_role|replace('_', ' ')|title }}){% endif %}</span>
+              </label>
+            </div>
+          </div>
+        {% endif %}
+
+        <button type="submit" id="btn-start-interview" class="btn btn-primary btn-block">Begin Practice Session</button>
+      </form>
+    </div>
+
+    <!-- What to Expect Panel -->
+    <div class="stack-md">
+      <div class="card">
+        <h2 class="card-title">What to Expect</h2>
+        <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: var(--text-muted); line-height: 1.7;">
+          <li><strong>Role Interview Mix:</strong> Compulsory warm-up HR questions (intro, hobbies &amp; personal), 2&ndash;3 role technical, up to 2 from your resume, and 1 behavioral question.</li>
+          <li><strong>Coding Question:</strong> Supported technical roles include 1 typed code question (no execution, pause-free timer).</li>
+          <li><strong>Voice &amp; Typed Fallback:</strong> Questions are read aloud; speak naturally or type anytime if voice is unavailable.</li>
+          <li><strong>Optional Camera:</strong> Live local delivery estimates only &mdash; no audio or video is ever recorded or uploaded.</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h4>5-Dimension Rubric</h4>
+        <p>Answers are graded on Relevance, Clarity, Completeness, Technical Accuracy (technical/coding/resume only), and Communication. Delivery estimates never affect your score.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- User Gesture Unlock & Role Card Sync -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const form = document.getElementById("start-session-form");
+  const startBtn = document.getElementById("btn-start-interview");
+  const typeSelect = document.getElementById("interview_type");
+  const numGroup = document.getElementById("num-questions-group");
+  const roleCards = document.querySelectorAll("#role-card-grid .role-card");
+  if (!form) return;
+
+  function syncRoleUI() {
+    if (!typeSelect || !numGroup) return;
+    const isRole = typeSelect.value.startsWith("role:");
+    numGroup.style.display = isRole ? "none" : "block";
+    const resumeChoice = document.getElementById("role-resume-choice");
+    if (resumeChoice) {
+      resumeChoice.style.display = isRole ? "block" : "none";
+    }
+    roleCards.forEach(function (card) {
+      card.classList.toggle("is-selected", card.getAttribute("data-select-type") === typeSelect.value);
+    });
+  }
+  if (typeSelect) {
+    typeSelect.addEventListener("change", syncRoleUI);
+    roleCards.forEach(function (card) {
+      card.addEventListener("click", function () {
+        typeSelect.value = card.getAttribute("data-select-type");
+        syncRoleUI();
+      });
+    });
+    syncRoleUI();
+  }
+
+  let isSubmitting = false;
+
+  function releaseStream(stream) {
+    if (!stream) return;
+    stream.getTracks().forEach(function (track) {
+      try { track.stop(); } catch (err) {}
+    });
+  }
+
+  form.addEventListener("submit", function (e) {
+    if (isSubmitting) return;
+
+    if ("speechSynthesis" in window) {
+      try {
+        const silentUtterance = new SpeechSynthesisUtterance("");
+        silentUtterance.volume = 0;
+        window.speechSynthesis.speak(silentUtterance);
+      } catch (err) {}
+    }
+
+    const hasSpeechRec = Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
+    if (hasSpeechRec && navigator.mediaDevices && typeof navigator.mediaDevices.getUserMedia === "function") {
+      e.preventDefault();
+      isSubmitting = true;
+      if (startBtn) {
+        startBtn.disabled = true;
+        startBtn.textContent = "Checking mic & camera...";
+      }
+
+      navigator.mediaDevices
+        .getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true },
+          video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: "user" },
+        })
+        .then(function (stream) {
+          releaseStream(stream);
+        })
+        .catch(function () {
+          return navigator.mediaDevices
+            .getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } })
+            .then(releaseStream)
+            .catch(function () {});
+        })
+        .finally(function () {
+          form.submit();
+        });
+    }
+  });
+});
+</script>
+{% endblock %}

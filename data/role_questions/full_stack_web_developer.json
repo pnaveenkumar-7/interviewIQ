@@ -1,0 +1,414 @@
+[
+  {
+    "text": "What is the difference between frontend and backend development, and how do they communicate?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Frontend handles user interface.\nBackend manages server-side logic.\nThey use APIs for communication.\nCommunication ensures data integrity.",
+    "source": "bank",
+    "skill_tags": [
+      "frontend",
+      "backend",
+      "http"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What do HTML, CSS and JavaScript each do on a web page?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "completeness",
+    "ideal_points": "HTML structure\nCSS styling\nJavaScript interactivity\nAJAX updates",
+    "source": "bank",
+    "skill_tags": [
+      "html",
+      "css",
+      "javascript"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What is the difference between GET and POST requests, and when would you use each?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "relevance",
+    "ideal_points": "GET is for safe, idempotent requests.\nPOST is for actions that change data.\nUse GET for data retrieval.\nUse POST for data submission.\nGET should be idempotent.",
+    "source": "bank",
+    "skill_tags": [
+      "http",
+      "rest"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What is a REST API, and what makes an API RESTful?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Clear core definition and purpose for: What is a REST API, and what makes an API RESTful\nHow the mechanism or implementation works under the hood\nConcrete real-world or code usage example\nKey edge case, complexity, or production trade-off",
+    "source": "bank",
+    "skill_tags": [
+      "rest",
+      "api"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What is the CSS box model, and why does it matter when designing a layout?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Defines layout structure and spacing\nSeparates margin, border, padding, content\nEnsures consistent and predictable design\nImproves cross-browser compatibility",
+    "source": "bank",
+    "skill_tags": [
+      "css",
+      "box-model"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What is responsive design, and how do you make a website work on both mobile and desktop?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "completeness",
+    "ideal_points": "Define responsive design principles\nUse CSS Flexbox and Grid\nImplement media queries for breakpoints\nOptimize images and CSS for speed",
+    "source": "bank",
+    "skill_tags": [
+      "responsive-design",
+      "media-queries"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What is the difference between SQL and NoSQL databases, and how would you choose between them?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "relevance",
+    "ideal_points": "SQL databases: structured, relational, SQL queries\nNoSQL databases: unstructured, scalable, non-relational\nChoose based on data model, scalability needs\nData consistency vs. availability trade-off\nRead and write performance requirements",
+    "source": "bank",
+    "skill_tags": [
+      "sql",
+      "nosql",
+      "databases"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What is JSON, and why is it commonly used to exchange data between client and server?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "JSON stands for JavaScript Object Notation\nInterchangeable between client and server\nLightweight and human-readable format\nSimplifies data transfer in web applications",
+    "source": "bank",
+    "skill_tags": [
+      "json",
+      "api"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What is Git, and how do you use branches when working in a team?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "completeness",
+    "ideal_points": "Define Git as version control system.\nUse branches for feature development.\nMerge branches to mainline regularly.\nResolve conflicts to maintain code integrity.\nPractice branching and merging effectively.",
+    "source": "bank",
+    "skill_tags": [
+      "git",
+      "version-control"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What are HTTP status codes? Explain what 200, 404 and 500 mean.",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "200 OK - Request succeeded\n404 Not Found - Resource not found\n500 Internal Server Error - Server issue\n301 Moved Permanently - Resource moved",
+    "source": "bank",
+    "skill_tags": [
+      "http",
+      "status-codes"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What is the difference between var, let and const in JavaScript?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "var hoists to top\nlet and const are block scoped\nlet is block scoped\nconst is constant and value cannot be changed",
+    "source": "bank",
+    "skill_tags": [
+      "javascript",
+      "es6"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What is the DOM, and how does JavaScript use it to change a web page?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "DOM stands for Document Object Model\nJavaScript interacts with HTML elements\nManipulates DOM to update page content\nEnables dynamic web page behavior",
+    "source": "bank",
+    "skill_tags": [
+      "dom",
+      "javascript"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "How do cookies, sessions and tokens differ when keeping a user logged in?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Cookies store data on client side\nSessions store data on server side\nTokens are sent via API requests\nTokens are more secure and stateless",
+    "source": "bank",
+    "skill_tags": [
+      "authentication",
+      "sessions",
+      "jwt"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "How does CORS work, and why might a browser block a request to your API?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "CORS uses preflight OPTIONS request to check policies.\nBrowsers block cross-origin requests for security.\nAPI uses correct Access-Control-Allow-Origin header.\nServer-side CORS configuration is crucial.\nClient-side libraries may need polyfills for CORS.",
+    "source": "bank",
+    "skill_tags": [
+      "cors",
+      "security"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What is the difference between synchronous and asynchronous code in JavaScript, and how do promises and async await help?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Synchronous blocks execution sequentially.\nAsynchronous runs concurrently.\nPromises handle async operations.\nAsync Await simplifies promise usage.",
+    "source": "bank",
+    "skill_tags": [
+      "async",
+      "promises"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "How does SQL injection happen, and how can you prevent it in a web application?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Use parameterized queries\nValidate user inputs\nSanitize inputs\nEmploy ORM\nImplement input validation",
+    "source": "bank",
+    "skill_tags": [
+      "security",
+      "sql-injection"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What is cross-site scripting, and how do you protect a web application from it?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Define XSS\nPrevent via input validation\nUse Content Security Policy\nEscape user inputs",
+    "source": "bank",
+    "skill_tags": [
+      "security",
+      "xss"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "How would you design the database tables for a simple online store with users, products and orders?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": "User table with ID, name, email, password fields\nProduct table with ID, name, price, description fields\nOrder table with ID, user_id, total_price, order_date fields\nProduct_Order table for many-to-many relationship with product_id and order_id fields",
+    "source": "bank",
+    "skill_tags": [
+      "database-design",
+      "relationships"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What is the MVC pattern, and how does it help organise a web application?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Separates concerns (Model, View, Controller)\nImproves code maintainability\nEnables better separation of business logic and UI\nFacilitates testing and scalability",
+    "source": "bank",
+    "skill_tags": [
+      "mvc",
+      "architecture"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What is the difference between client-side and server-side rendering, and what are the trade-offs?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "relevance",
+    "ideal_points": "Client-side: Faster initial load, Server-side: SEO-friendly\nClient-side: Resource-intensive, Server-side: Scalable\nClient-side: Less server load, Server-side: More complex setup\nClient-side: Better user experience, Server-side: Better SEO and accessibility",
+    "source": "bank",
+    "skill_tags": [
+      "rendering",
+      "performance"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "How would you improve the loading speed of a slow web page?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "relevance",
+    "ideal_points": "Optimize images and videos\nMinify CSS and JavaScript\nEnable browser caching\nUse Content Delivery Networks (CDNs)",
+    "source": "bank",
+    "skill_tags": [
+      "performance",
+      "caching"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "What do component and state mean in a framework like React?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "clarity",
+    "ideal_points": "Component is a reusable UI building block.\nState holds component's current data.\nProps pass data from parent to child.\nState updates trigger re-render.\nLifecycle methods manage component lifecycle.",
+    "source": "bank",
+    "skill_tags": [
+      "react",
+      "state",
+      "components"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "How would you deploy a web application so that real users can access it?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": "Choose appropriate hosting service\nSet up domain name\nConfigure SSL for security\nImplement load balancing\nMonitor application performance",
+    "source": "bank",
+    "skill_tags": [
+      "deployment",
+      "hosting"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "Why should you validate user input on both the frontend and the backend?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": "Prevents SQL Injection attacks\nEnsures data integrity on backend\nValidates form data on frontend\nReduces server load",
+    "source": "bank",
+    "skill_tags": [
+      "validation",
+      "security"
+    ],
+    "ideal_points_reviewed": false
+  },
+  {
+    "text": "How do you design idempotent REST APIs and handle duplicate form or payment submissions under network retries?",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Require an Idempotency-Key header stored server-side\nWrap state change and key insert in one DB transaction\nReturn the cached response on duplicate key replay\nExpire old idempotency keys via TTL cleanup",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "rest",
+      "idempotency",
+      "reliability"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "Compare CSRF, XSS, and Clickjacking defenses in a modern SPA + API architecture.",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "completeness",
+    "ideal_points": "Escape/sanitize untrusted output and set strict CSP against XSS\nUse SameSite cookies or synchronizer CSRF tokens\nSet X-Frame-Options or CSP frame-ancestors against clickjacking\nValidate all inputs and authz server-side",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "security",
+      "xss",
+      "csrf"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "How do you diagnose and fix Cumulative Layout Shift (CLS) and slow Largest Contentful Paint (LCP) in a web app?",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "clarity",
+    "ideal_points": "Reserve explicit width/height for images and async slots for CLS\nPreload hero assets and inline critical CSS for LCP\nDefer non-critical JS and reduce server TTFB\nMeasure with Lighthouse and Real User Monitoring (RUM)",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "performance",
+      "core-web-vitals",
+      "frontend"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "Explain how database connection pooling and optimistic vs pessimistic locking prevent race conditions in web backends.",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Connection pools reuse TCP/auth handshakes under concurrency\nPessimistic SELECT FOR UPDATE locks rows during writes\nOptimistic locking checks version/timestamp on UPDATE\nChoose optimistic for low contention and pessimistic for hot rows",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "database",
+      "concurrency",
+      "backend"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "Write a function that debounces an input handler so it only executes after a specified delay in milliseconds has elapsed since the last call.",
+    "type": "coding",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Store a timer reference in closure\nClear previous timer on each call\nSchedule callback after delay ms\nPreserve this context and arguments",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "javascript",
+      "debounce"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "Write a function to flatten a nested JSON-like dictionary using dot-separated keys while preserving primitive values.",
+    "type": "coding",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": "Recurse on nested dict values\nTrack prefix path joined by dots\nHandle empty dicts cleanly\nReturn flat key-value mapping",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "json",
+      "recursion"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "Write a rate-limiter function using a sliding window log that returns true if a user request is allowed within N requests per minute.",
+    "type": "coding",
+    "difficulty": "hard",
+    "dimension_tag": "clarity",
+    "ideal_points": "Track timestamps per user key\nEvict timestamps older than window\nCompare remaining count against limit\nAppend current timestamp when allowed",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "rate-limiting",
+      "algorithms"
+    ],
+    "source": "bank"
+  }
+]

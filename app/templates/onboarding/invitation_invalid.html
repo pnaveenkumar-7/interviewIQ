@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Invitation Unavailable{% endblock %}
+
+{% block content %}
+<div class="auth-shell">
+  <div class="card">
+    <h1 class="card-title">Invitation unavailable</h1>
+    <p class="card-subtitle">This registration link is invalid, expired, or has already been used. Ask your administrator to send a new invitation.</p>
+    <a class="btn btn-primary btn-block" href="{{ url_for('auth.login') }}">Go to login</a>
+  </div>
+</div>
+{% endblock %}

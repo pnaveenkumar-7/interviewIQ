@@ -1,0 +1,279 @@
+{% extends "base.html" %}
+
+{% block title %}Student Details: {{ student.name }} - Placement Officer{% endblock %}
+
+{% block content %}
+<div style="max-width: 1000px; margin: 1rem auto; padding: 0 0.5rem;">
+
+  <!-- Header & Back Navigation -->
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+    <div>
+      <a href="{{ url_for('admin.students_list') }}" style="font-size: 0.85rem; color: var(--primary); text-decoration: none; font-weight: 600; display: inline-block; margin-bottom: 0.35rem;">
+        &larr; Back to Student Directory
+      </a>
+      <h1 class="card-title" style="font-size: 1.75rem; margin-bottom: 0.25rem;">{{ student.name }}</h1>
+      <p class="card-subtitle" style="margin: 0;">Performance metrics, rubric skill averages, and mock interview session history.</p>
+    </div>
+
+    <!-- Quick Batch Reassignment Form -->
+    <form method="POST" action="{{ url_for('admin.student_reassign_batch', student_id=student.id) }}" style="display: flex; align-items: center; gap: 0.5rem; margin: 0;">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label for="batch_id" style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin: 0;">Assigned Batch:</label>
+      <select id="batch_id" name="batch_id" onchange="this.form.submit()" class="form-control" style="padding: 0.4rem 0.65rem; font-size: 0.85rem;">
+        <option value="none" {% if not student.batch_id %}selected{% endif %}>Unassigned</option>
+        {% for b in batches %}
+          <option value="{{ b.id }}" {% if student.batch_id == b.id %}selected{% endif %}>{{ b.name }}</option>
+        {% endfor %}
+      </select>
+    </form>
+  </div>
+
+  <!-- Student Info Card -->
+  <div class="card" style="padding: 1.25rem 1.5rem; background: #ffffff; margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between; align-items: center;">
+    <div>
+      <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; display: block;">Email Address</span>
+      <strong style="font-size: 1rem; color: var(--text-main);">{{ student.email }}</strong>
+    </div>
+    <div>
+      <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; display: block;">Role</span>
+      <span class="role-tag">{{ student.role }}</span>
+    </div>
+    <div>
+      <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; display: block;">Total Sessions</span>
+      <strong style="font-size: 1.1rem; color: var(--primary);">{{ sessions|length }} session{% if sessions|length != 1 %}s{% endif %}</strong>
+    </div>
+    <div>
+      <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; display: block;">Batch</span>
+      <strong style="font-size: 1rem; color: #1e40af;">{{ student.batch.name if student.batch else "Unassigned" }}</strong>
+    </div>
+    {% if student.student_profile %}
+      {% if student.student_profile.registration_number %}
+      <div>
+        <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; display: block;">Registration Number</span>
+        <strong>{{ student.student_profile.registration_number }}</strong>
+      </div>
+      {% endif %}
+      {% if student.student_profile.course_name %}
+      <div>
+        <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; display: block;">Course</span>
+        <strong>{{ student.student_profile.course_name }}</strong>
+      </div>
+      {% endif %}
+      {% if student.student_profile.phone %}
+      <div>
+        <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; display: block;">Phone</span>
+        <strong>{{ student.student_profile.phone }}</strong>
+      </div>
+      {% endif %}
+      <div>
+        <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; display: block;">Face matching</span>
+        <strong>{{ "Enrolled" if student.student_profile.face_template else "Email code fallback" }}</strong>
+      </div>
+      {% if student.student_profile.reference_file_path %}
+      <div>
+        <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; display: block;">Reference</span>
+        <div style="display: flex; gap: 0.4rem; align-items: center; margin-top: 0.25rem;">
+          <a class="btn btn-outline btn-sm" href="{{ url_for('admin.student_reference', student_id=student.id, view=1) }}" target="_blank">View</a>
+          <a class="btn btn-outline btn-sm" href="{{ url_for('admin.student_reference', student_id=student.id) }}">Download</a>
+        </div>
+        {% if student.student_profile.reference_file_name and (student.student_profile.reference_file_name.lower().endswith('.png') or student.student_profile.reference_file_name.lower().endswith('.jpg') or student.student_profile.reference_file_name.lower().endswith('.jpeg')) %}
+        <div style="margin-top: 0.4rem;">
+          <a href="{{ url_for('admin.student_reference', student_id=student.id, view=1) }}" target="_blank">
+            <img src="{{ url_for('admin.student_reference', student_id=student.id, view=1) }}" alt="Student reference preview" style="max-width: 100px; max-height: 100px; object-fit: cover; border-radius: 4px; border: 1px solid var(--border-color);">
+          </a>
+        </div>
+        {% endif %}
+      </div>
+      {% endif %}
+    {% endif %}
+  </div>
+
+  <!-- Row: Rubric Skills & Score Progression Trend -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-bottom: 1.75rem;">
+    
+    <!-- 1. Rubric Skill Averages -->
+    <div class="card" style="padding: 1.5rem; background: #ffffff;">
+      <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.25rem;">
+        🎯 Rubric Skill Profile
+      </h3>
+      <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 1rem;">
+        Cumulative performance averages across rubric dimensions (0 to 10 scale).
+      </p>
+
+      <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+        <thead>
+          <tr style="border-bottom: 2px solid var(--border-color); color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">
+            <th style="padding: 0.5rem 0.5rem; text-align: left;">Dimension</th>
+            <th style="padding: 0.5rem 0.5rem; text-align: right;">Running Average</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for sk in skills %}
+          <tr style="border-bottom: 1px solid var(--border-color);">
+            <td style="padding: 0.6rem 0.5rem; font-weight: 600; color: var(--text-main);">
+              {{ sk.dimension }}
+            </td>
+            <td style="padding: 0.6rem 0.5rem; text-align: right; font-weight: 700; color: var(--primary);">
+              {{ "%.1f"|format(sk.score) }} / 10
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 2. Score Trend Progression -->
+    <div class="card" style="padding: 1.5rem; background: #ffffff;">
+      <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.25rem;">
+        📈 Score History Trend
+      </h3>
+      <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 1rem;">
+        Sequential scores from latest completed mock interviews.
+      </p>
+
+      {% if has_score_trend %}
+        <div style="position: relative; width: 100%; height: 220px;">
+          <canvas id="studentTrendChart" aria-label="Student score history line chart" role="img"></canvas>
+        </div>
+      {% else %}
+        <div style="padding: 2rem 1rem; background: #f8fafc; border: 1px dashed var(--border-color); border-radius: 6px; text-align: center; color: var(--text-muted); font-size: 0.85rem;">
+          Complete at least 2 scored interviews to view the progression trend line.
+        </div>
+      {% endif %}
+    </div>
+
+  </div>
+
+  <!-- Interview Sessions History Table -->
+  <div class="card" style="padding: 1.5rem; background: #ffffff; margin-bottom: 2rem;">
+    <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.25rem;">
+      🕒 Mock Interview Sessions
+    </h3>
+    <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 1rem;">
+      Record of student interview attempts. <em>(Note: Detailed student answer transcripts are kept confidential and are not rendered).</em>
+    </p>
+
+    {% if sessions %}
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+          <thead>
+            <tr style="border-bottom: 2px solid var(--border-color); text-align: left; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">
+              <th style="padding: 0.65rem 0.75rem;">Session Date (IST)</th>
+              <th style="padding: 0.65rem 0.75rem;">Type</th>
+              <th style="padding: 0.65rem 0.75rem;">Mode</th>
+              <th style="padding: 0.65rem 0.75rem; text-align: center;">Status</th>
+              <th style="padding: 0.65rem 0.75rem; text-align: right;">Overall Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for s in sessions %}
+            <tr style="border-bottom: 1px solid var(--border-color);">
+              <td style="padding: 0.75rem; font-weight: 500; color: var(--text-main);">
+                {{ s.date }}
+              </td>
+              <td style="padding: 0.75rem;">
+                <span class="role-tag" style="font-size: 0.75rem;">{{ s.type }}</span>
+              </td>
+              <td style="padding: 0.75rem; color: var(--text-muted); font-size: 0.85rem;">
+                {{ s.mode }}
+              </td>
+              <td style="padding: 0.75rem; text-align: center;">
+                <span style="font-size: 0.8rem; font-weight: 600; color: {% if s.status == 'Finished' %}#15803d{% elif s.status == 'Pending Evaluation' %}#d97706{% else %}#64748b{% endif %};">
+                  {{ s.status }}
+                </span>
+              </td>
+              <td style="padding: 0.75rem; text-align: right; font-weight: 700; color: var(--primary);">
+                {{ s.score_text }}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div style="padding: 2rem; background: #f8fafc; border: 1px dashed var(--border-color); border-radius: 6px; text-align: center; color: var(--text-muted); font-size: 0.9rem;">
+        This student has not started any mock interview sessions yet.
+      </div>
+    {% endif %}
+  </div>
+
+</div>
+
+<!-- Safely Injected JSON Chart Payload -->
+<script id="student-trend-data" type="application/json">
+{
+  "hasTrend": {{ has_score_trend|tojson }},
+  "trend": {{ score_trend|tojson }}
+}
+</script>
+
+<!-- Locally Pinned Chart.js 4.6.1 -->
+<script src="{{ url_for('static', filename='js/vendor/chart.umd.min.js') }}"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const dataEl = document.getElementById("student-trend-data");
+  if (!dataEl) return;
+
+  let trendData = {};
+  try {
+    trendData = JSON.parse(dataEl.textContent);
+  } catch (err) {
+    console.error("Error parsing student trend data:", err);
+    return;
+  }
+
+  if (trendData.hasTrend && document.getElementById("studentTrendChart")) {
+    const ctx = document.getElementById("studentTrendChart").getContext("2d");
+    const items = trendData.trend || [];
+
+    new Chart(ctx, {
+      type: "line",
+      data: {
+        labels: items.map(x => x.date),
+        datasets: [{
+          label: "Overall Score",
+          data: items.map(x => x.score),
+          borderColor: "#2563eb",
+          backgroundColor: "rgba(37, 99, 235, 0.1)",
+          fill: true,
+          tension: 0.25,
+          borderWidth: 2,
+          pointRadius: 4,
+          pointHoverRadius: 6,
+          pointBackgroundColor: "#ffffff",
+          pointBorderColor: "#2563eb",
+          pointBorderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function (item) {
+                const s = items[item.dataIndex];
+                return `Score: ${s.score}/10 (${s.type} - ${s.mode})`;
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            min: 0,
+            max: 10,
+            ticks: { stepSize: 2 },
+            grid: { color: "#f1f5f9" }
+          },
+          x: {
+            grid: { display: false }
+          }
+        }
+      }
+    });
+  }
+});
+</script>
+{% endblock %}

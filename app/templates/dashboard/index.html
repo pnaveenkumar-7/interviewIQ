@@ -1,0 +1,507 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard - AI Mock Interview Coach{% endblock %}
+
+{% block content %}
+<div class="stack-lg">
+
+  <!-- Welcome Header & Primary CTA -->
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Student Dashboard</h1>
+      <p class="page-subtitle">Track your practice progress, rubric skill benchmarks, and speech delivery.</p>
+    </div>
+    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+      <a href="{{ url_for('dashboard.resume_analyzer') }}" class="btn btn-outline">
+        Resume Analyzer
+      </a>
+      <a href="{{ url_for('interview.start_interview') }}" class="btn btn-primary">
+        Start New Interview &rarr;
+      </a>
+    </div>
+  </div>
+
+  <!-- Summary Stat Cards -->
+  <div class="grid-4">
+    <div class="stat-card">
+      <span class="stat-label">Interviews Completed</span>
+      <strong class="stat-value">{{ interviews_completed }}</strong>
+      <span class="stat-meta">Finished sessions</span>
+    </div>
+
+    <div class="stat-card stat-card--info">
+      <span class="stat-label">Average Overall Score</span>
+      <strong class="stat-value">
+        {% if avg_overall_score is not none %}{{ avg_overall_score }} <span style="font-size: 1rem; color: var(--text-muted); font-weight: 500;">/ 10</span>{% else %}&mdash;{% endif %}
+      </strong>
+      <span class="stat-meta">Across scored sessions</span>
+    </div>
+
+    <div class="stat-card stat-card--success">
+      <span class="stat-label">Best Overall Score</span>
+      <strong class="stat-value">
+        {% if best_overall_score is not none %}{{ best_overall_score }} <span style="font-size: 1rem; color: var(--text-muted); font-weight: 500;">/ 10</span>{% else %}&mdash;{% endif %}
+      </strong>
+      <span class="stat-meta">Personal best</span>
+    </div>
+
+    <div class="stat-card stat-card--accent">
+      <span class="stat-label">Total Answers Given</span>
+      <strong class="stat-value">{{ total_answers_given }}</strong>
+      <span class="stat-meta">
+        {% if recent_sessions %}Last attempt: {{ recent_sessions[0].date }}{% else %}No attempts yet{% endif %}
+      </span>
+    </div>
+  </div>
+
+  {% if is_empty_state %}
+    <!-- Empty State for New Students -->
+    <div class="empty-state">
+      <h2>Welcome to your AI Mock Interview Coach!</h2>
+      <p>
+        You haven't completed any mock interviews yet. Start your first session to receive instant AI scoring, personalized speech analytics, and a tailored practice improvement plan.
+      </p>
+      <a href="{{ url_for('interview.start_interview') }}" class="btn btn-primary">
+        Start Your First Interview
+      </a>
+    </div>
+  {% else %}
+
+    <!-- Score Progression (Inline SVG) & Skill Profile Bars -->
+    <div class="grid-2">
+      <!-- 1. Score History Card -->
+      <div class="card">
+        <div class="page-header" style="margin-bottom: 1rem;">
+          <div>
+            <h2 class="card-title" style="margin-bottom: 0.15rem;">Overall Score Progression</h2>
+            <span class="page-subtitle">Scores over time (latest 50 sessions)</span>
+          </div>
+
+          {% if has_score_history_chart %}
+          <div id="chart-filter-group" class="filter-tabs" role="group" aria-label="Filter score progression by type">
+            <button type="button" class="filter-tab filter-btn active is-active" data-type="all">All</button>
+            <button type="button" class="filter-tab filter-btn" data-type="technical">Tech</button>
+            <button type="button" class="filter-tab filter-btn" data-type="hr">HR</button>
+            <button type="button" class="filter-tab filter-btn" data-type="behavioral">Behavioral</button>
+          </div>
+          {% endif %}
+        </div>
+
+        {% if has_score_history_chart %}
+          <div style="width: 100%; overflow: hidden;">
+            <svg id="scoreHistoryChart" viewBox="0 0 520 200" width="100%" height="200" role="img" aria-label="Score history line chart showing mock interview overall scores over time" style="display: block;"></svg>
+          </div>
+
+          <details style="margin-top: 0.85rem; font-size: 0.85rem;">
+            <summary style="cursor: pointer; font-weight: 600; color: var(--text-muted);">View Score History Data Table (Accessible View)</summary>
+            <div class="table-wrap" style="margin-top: 0.6rem; max-height: 180px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Mode</th>
+                    <th style="text-align: right;">Score</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for s in score_history_data %}
+                  <tr>
+                    <td>{{ s.date }}</td>
+                    <td>{{ s.type }}</td>
+                    <td>{{ s.mode }}</td>
+                    <td style="text-align: right; font-weight: 700;">{{ s.score }}/10</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </details>
+        {% else %}
+          <div class="info-card" style="text-align: center; margin-bottom: 1rem;">
+            <p>Complete at least 2 scored interviews to view your score trend line.</p>
+            {% if score_history_data|length == 1 %}
+              <p style="font-weight: 700; color: var(--primary); margin-top: 0.4rem;">
+                Current session score: {{ score_history_data[0].score }}/10 ({{ score_history_data[0].type }})
+              </p>
+            {% endif %}
+          </div>
+
+          {% if score_history_data %}
+            <strong style="display: block; margin-bottom: 0.5rem; font-size: 0.85rem;">Score History Table:</strong>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Mode</th>
+                    <th style="text-align: right;">Score</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for s in score_history_data %}
+                  <tr>
+                    <td>{{ s.date }}</td>
+                    <td>{{ s.type }}</td>
+                    <td>{{ s.mode }}</td>
+                    <td style="text-align: right; font-weight: 700; color: var(--primary);">{{ s.score }}/10</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% endif %}
+        {% endif %}
+      </div>
+
+      <!-- 2. Rubric Skill Profile (Horizontal Bars + Callouts) -->
+      <div class="card">
+        <h2 class="card-title">Rubric Skill Profile</h2>
+        <p class="card-subtitle" style="margin-bottom: 0.75rem;">
+          Cumulative benchmark averages across the 5 dimensions (0 to 10 scale).
+        </p>
+
+        {% if is_non_technical_only %}
+          <div class="alert alert-warning" style="margin-bottom: 0.85rem; padding: 0.55rem 0.75rem; font-size: 0.8rem;">
+            Technical accuracy is omitted because you have only completed HR or Behavioral interviews.
+          </div>
+        {% endif %}
+
+        {% if has_radar_data %}
+          <div class="stack-sm">
+            {% for row in radar_table %}
+              <div class="dim-bar-row">
+                <span style="font-weight: 600; color: var(--text-main);">{{ row.dimension }}</span>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width: {{ ((row.score / 10) * 100)|round(0)|int }}%;"></div>
+                </div>
+                <strong style="text-align: right; color: var(--primary);">{{ "%.1f"|format(row.score) }}</strong>
+              </div>
+            {% endfor %}
+
+            <div class="grid-2" style="padding-top: 0.75rem; border-top: 1px solid var(--border-color); margin-top: 0.5rem;">
+              <div class="alert alert-success" style="margin: 0; padding: 0.75rem;">
+                <span style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; display: block; margin-bottom: 0.3rem;">Strongest Skills</span>
+                {% for sk in strongest_skills %}
+                  <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600;">
+                    <span>{{ sk.label }}</span>
+                    <span>{{ "%.1f"|format(sk.score) }}</span>
+                  </div>
+                {% endfor %}
+              </div>
+
+              <div class="alert alert-danger" style="margin: 0; padding: 0.75rem;">
+                <span style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; display: block; margin-bottom: 0.3rem;">Needs Work</span>
+                {% for sk in needs_work_skills %}
+                  <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600;">
+                    <span>{{ sk.label }}</span>
+                    <span>{{ "%.1f"|format(sk.score) }}</span>
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        {% else %}
+          <div class="info-card" style="text-align: center;">
+            <p>Complete evaluated mock interviews to populate your skill profile.</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Middle Row: Voice Delivery & Latest Improvement Plan -->
+    <div class="grid-2">
+      <div class="card">
+        <h2 class="card-title">Voice Speaking Delivery</h2>
+        <p class="card-subtitle">Acoustic metrics measured from voice-transcribed responses.</p>
+
+        {% if has_voice_metrics %}
+          <div class="grid-2" style="margin-bottom: 0.85rem;">
+            <div class="info-card" style="text-align: center;">
+              <span class="stat-label">Approximate Pace</span>
+              <strong class="stat-value" style="color: var(--info);">{{ avg_wpm }}</strong>
+              <span class="stat-meta">words / min (ideal 110&ndash;160)</span>
+            </div>
+            <div class="info-card" style="text-align: center;">
+              <span class="stat-label">Avg Fillers per Answer</span>
+              <strong class="stat-value" style="color: var(--warning);">{{ avg_fillers }}</strong>
+              <span class="stat-meta">fillers detected</span>
+            </div>
+          </div>
+          <p class="form-hint" style="font-style: italic;">
+            Note: Spoken metrics depend on browser speech-to-text accuracy. Subtle filler sounds like "um" and "uh" may occasionally be filtered by the browser.
+          </p>
+        {% else %}
+          <div class="info-card" style="text-align: center;">
+            <p>No voice answers with speech metrics recorded yet. Try microphone input in your next interview to unlock speaking pace (WPM) and filler word analytics.</p>
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="card">
+        <div class="page-header" style="margin-bottom: 0.75rem;">
+          <div>
+            <h2 class="card-title" style="margin-bottom: 0.15rem;">Current Improvement Plan</h2>
+            <p class="page-subtitle">Recommended practical drills from your latest scored interview.</p>
+          </div>
+          {% if latest_plan_session_id %}
+            <a href="{{ url_for('interview.report_view', session_id=latest_plan_session_id) }}" class="btn btn-outline btn-sm">
+              View Session #{{ latest_plan_session_id }} Report &rarr;
+            </a>
+          {% endif %}
+        </div>
+
+        {% if latest_plan_items %}
+          <div class="stack-sm">
+            {% for item in latest_plan_items %}
+              <div class="info-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+                  <span class="role-tag">{{ item.dimension|replace('_', ' ') }}</span>
+                  <span class="stat-meta">~{{ item.estimated_minutes }} mins</span>
+                </div>
+                <h4 style="margin-bottom: 0.2rem;">
+                  {{ item.position }}. {{ item.title }}
+                  {% if item.is_stretch %}<span class="badge badge-warning">Stretch</span>{% endif %}
+                </h4>
+                <p>{{ item.instructions }}</p>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="info-card" style="text-align: center;">
+            <p>Complete a mock interview to generate your first personalized practice action plan.</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+  {% endif %}
+
+  <!-- Recent Sessions Table -->
+  <div class="card">
+    <div class="page-header" style="margin-bottom: 1rem;">
+      <h2 class="card-title" style="margin-bottom: 0;">Recent Mock Interview Sessions</h2>
+      <span class="page-subtitle">Showing up to last 10 sessions (Asia/Kolkata Time)</span>
+    </div>
+
+    {% if recent_sessions %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Session Date</th>
+              <th>Type</th>
+              <th>Mode</th>
+              <th>Status</th>
+              <th style="text-align: center;">Overall Score</th>
+              <th style="text-align: right;">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for s in recent_sessions %}
+              <tr>
+                <td style="font-weight: 500;">{{ s.date }}</td>
+                <td><span class="role-tag">{{ s.type }}</span></td>
+                <td style="color: var(--text-muted);">{{ s.mode }}</td>
+                <td>
+                  {% if s.status == 'Finished' %}
+                    <span class="badge badge-success">{{ s.status }}</span>
+                  {% elif s.status == 'Pending Evaluation' %}
+                    <span class="badge badge-warning">{{ s.status }}</span>
+                  {% else %}
+                    <span class="badge badge-info">{{ s.status }}</span>
+                  {% endif %}
+                </td>
+                <td style="text-align: center; font-weight: 700; color: var(--primary);">{{ s.score_text }}</td>
+                <td style="text-align: right;">
+                  <a href="{{ s.action_url }}" class="{{ s.action_class }} btn-sm">{{ s.action_text }}</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="info-card" style="text-align: center;">
+        <p>No sessions recorded yet.</p>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Research Study Participation -->
+  <div id="research-consent-card" class="card">
+    <div class="page-header" style="margin-bottom: 0.75rem;">
+      <h2 class="card-title" style="margin-bottom: 0;">Research Study Participation (Optional)</h2>
+      {% if research_opt_in %}
+        <span class="badge badge-success">Opted In</span>
+      {% else %}
+        <span class="badge badge-neutral">Not Opted In</span>
+      {% endif %}
+    </div>
+    <p class="card-subtitle">
+      Allowing anonymized faculty review is completely optional and never affects your interviews or scores. If opted in, faculty reviewers only see anonymized transcripts (no name, email, or contact details) and never receive audio, video, or camera data. You can withdraw anytime and future exports will exclude your answers immediately.
+    </p>
+    <form action="{{ url_for('privacy.update_research_consent') }}" method="POST" style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      {% if research_opt_in %}
+        <input type="hidden" name="research_action" value="withdraw">
+        <button type="submit" class="btn btn-outline btn-sm">Withdraw from Research Exports</button>
+      {% else %}
+        <input type="hidden" name="research_action" value="opt_in">
+        <button type="submit" class="btn btn-primary btn-sm">Opt In to Anonymized Research Study</button>
+      {% endif %}
+      <a href="{{ url_for('privacy.privacy') }}" style="font-size: 0.85rem;">Read Privacy Notice</a>
+    </form>
+  </div>
+
+  <!-- Account & Privacy Danger Zone -->
+  <div class="card" style="border-color: var(--danger-border);">
+    <h2 class="card-title" style="color: var(--danger);">Account &amp; Data Deletion</h2>
+    <p class="card-subtitle" style="margin-bottom: 0.5rem;">
+      Participation in AI Mock Interviews is voluntary. You can permanently delete your account and all associated practice records at any time. This action will immediately remove your profile, sessions, answers, rubric scores, improvement plans, and consent records.
+    </p>
+    <p class="form-hint" style="margin-bottom: 1rem;">
+      <em>Note: Exported CSV research datasets already issued and transcripts processed by Google's Gemini API under its terms cannot be recalled.</em>
+    </p>
+
+    <form action="{{ url_for('privacy.delete_account') }}" method="POST" style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;" onsubmit="return confirm('Are you completely sure you want to permanently delete your account and all data? This cannot be undone.');">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label for="delete_confirmation" style="font-size: 0.85rem; font-weight: 600; margin: 0;">
+        Type <strong>DELETE</strong> to confirm:
+      </label>
+      <input type="text" id="delete_confirmation" name="confirmation" placeholder="DELETE" required pattern="DELETE" title="Type DELETE in capital letters" style="width: 140px;">
+      <button type="submit" class="btn btn-danger btn-sm">Permanently Delete My Account</button>
+    </form>
+  </div>
+
+</div>
+
+<script id="chart-data-source" type="application/json">
+{
+  "hasHistoryChart": {{ has_score_history_chart|tojson }},
+  "scoreHistory": {{ score_history_data|tojson }},
+  "hasRadar": {{ has_radar_data|tojson }},
+  "radarLabels": {{ radar_labels|tojson }},
+  "radarValues": {{ radar_values|tojson }}
+}
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var dataEl = document.getElementById("chart-data-source");
+  var svg = document.getElementById("scoreHistoryChart");
+  if (!dataEl || !svg) return;
+
+  var chartData = {};
+  try {
+    chartData = JSON.parse(dataEl.textContent);
+  } catch (err) {
+    return;
+  }
+
+  var fullHistory = chartData.scoreHistory || [];
+
+  function renderTrendSvg(items) {
+    var w = 520, h = 200, padL = 34, padR = 16, padT = 16, padB = 28;
+    var plotW = w - padL - padR;
+    var plotH = h - padT - padB;
+    var ns = "http://www.w3.org/2000/svg";
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+    // Horizontal grid lines (0, 2, 4, 6, 8, 10)
+    for (var g = 0; g <= 10; g += 2) {
+      var gy = padT + plotH - (g / 10) * plotH;
+      var line = document.createElementNS(ns, "line");
+      line.setAttribute("x1", padL);
+      line.setAttribute("x2", w - padR);
+      line.setAttribute("y1", gy);
+      line.setAttribute("y2", gy);
+      line.setAttribute("stroke", "var(--border-color)");
+      line.setAttribute("stroke-width", "1");
+      svg.appendChild(line);
+
+      var lbl = document.createElementNS(ns, "text");
+      lbl.setAttribute("x", padL - 6);
+      lbl.setAttribute("y", gy + 4);
+      lbl.setAttribute("text-anchor", "end");
+      lbl.setAttribute("font-size", "10");
+      lbl.setAttribute("fill", "var(--text-subtle)");
+      lbl.textContent = String(g);
+      svg.appendChild(lbl);
+    }
+
+    if (!items.length) {
+      var emptyTxt = document.createElementNS(ns, "text");
+      emptyTxt.setAttribute("x", w / 2);
+      emptyTxt.setAttribute("y", h / 2);
+      emptyTxt.setAttribute("text-anchor", "middle");
+      emptyTxt.setAttribute("font-size", "12");
+      emptyTxt.setAttribute("fill", "var(--text-muted)");
+      emptyTxt.textContent = "No sessions in this category yet.";
+      svg.appendChild(emptyTxt);
+      return;
+    }
+
+    var pts = [];
+    for (var i = 0; i < items.length; i++) {
+      var x = items.length === 1 ? padL + plotW / 2 : padL + (i / (items.length - 1)) * plotW;
+      var y = padT + plotH - (Math.max(0, Math.min(10, Number(items[i].score) || 0)) / 10) * plotH;
+      pts.push({ x: x, y: y, item: items[i] });
+    }
+
+    if (pts.length > 1) {
+      var poly = document.createElementNS(ns, "polyline");
+      poly.setAttribute("fill", "none");
+      poly.setAttribute("stroke", "var(--primary)");
+      poly.setAttribute("stroke-width", "2.5");
+      poly.setAttribute("stroke-linejoin", "round");
+      poly.setAttribute("stroke-linecap", "round");
+      poly.setAttribute("points", pts.map(function (p) { return p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" "));
+      svg.appendChild(poly);
+    }
+
+    pts.forEach(function (p, idx) {
+      var c = document.createElementNS(ns, "circle");
+      c.setAttribute("cx", p.x.toFixed(1));
+      c.setAttribute("cy", p.y.toFixed(1));
+      c.setAttribute("r", "4.5");
+      c.setAttribute("fill", "var(--surface)");
+      c.setAttribute("stroke", "var(--primary)");
+      c.setAttribute("stroke-width", "2.2");
+      var title = document.createElementNS(ns, "title");
+      title.textContent = p.item.type + " (" + p.item.mode + "): " + p.item.score + "/10 on " + p.item.date;
+      c.appendChild(title);
+      svg.appendChild(c);
+
+      if (pts.length <= 8 || idx === 0 || idx === pts.length - 1) {
+        var xl = document.createElementNS(ns, "text");
+        xl.setAttribute("x", p.x.toFixed(1));
+        xl.setAttribute("y", h - 8);
+        xl.setAttribute("text-anchor", "middle");
+        xl.setAttribute("font-size", "10");
+        xl.setAttribute("fill", "var(--text-subtle)");
+        xl.textContent = p.item.short_date;
+        svg.appendChild(xl);
+      }
+    });
+  }
+
+  if (chartData.hasHistoryChart) {
+    renderTrendSvg(fullHistory);
+    var filterButtons = document.querySelectorAll("#chart-filter-group .filter-btn");
+    filterButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        filterButtons.forEach(function (b) { b.classList.remove("active", "is-active"); });
+        this.classList.add("active", "is-active");
+        var selectedType = this.getAttribute("data-type");
+        var filtered = selectedType === "all"
+          ? fullHistory
+          : fullHistory.filter(function (item) { return item.type_raw === selectedType; });
+        renderTrendSvg(filtered);
+      });
+    });
+  }
+});
+</script>
+{% endblock %}

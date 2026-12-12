@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+
+{% block title %}Student Directory - Placement Officer{% endblock %}
+
+{% block content %}
+<div style="max-width: 1100px; margin: 1rem auto; padding: 0 0.5rem;">
+
+  <!-- Header -->
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+    <div>
+      <h1 class="card-title" style="font-size: 1.75rem; margin-bottom: 0.25rem;">Student Directory</h1>
+      <p class="card-subtitle" style="margin: 0;">View, search, and manage student batch assignments and interview progress.</p>
+    </div>
+    <a href="{{ url_for('admin.batches_list') }}" class="btn btn-outline" style="font-size: 0.85rem;">
+      🎓 Manage Batches
+    </a>
+  </div>
+
+  <div class="card" style="padding: 1.25rem; background: #ffffff; margin-bottom: 1.5rem;">
+    <h2 style="font-size: 1.1rem; margin: 0 0 0.75rem;">Invite a Student</h2>
+    <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0 0 1rem;">
+      The student receives a one-time email link to complete their profile and set a password.
+    </p>
+    <form method="POST" action="{{ url_for('admin.invite_student') }}" enctype="multipart/form-data" style="display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: end;">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="form-group" style="flex: 1; min-width: 220px; margin: 0;">
+        <label for="invite_email">Student email</label>
+        <input id="invite_email" type="email" name="email" class="form-control" required maxlength="120" placeholder="student@example.com">
+      </div>
+      <div class="form-group" style="min-width: 180px; margin: 0;">
+        <label for="invite_batch">Batch</label>
+        <select id="invite_batch" name="batch_id" class="form-control">
+          <option value="">Unassigned</option>
+          {% for b in batches %}
+            <option value="{{ b.id }}">{{ b.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group" style="flex: 1; min-width: 220px; margin: 0;">
+        <label for="reference_document">Reference document / Image (PDF, DOCX, PNG, JPG)</label>
+        <input id="reference_document" type="file" name="reference_document" class="form-control" accept=".pdf,.docx,.png,.jpg,.jpeg">
+      </div>
+      <button type="submit" class="btn btn-primary">Send Invite</button>
+    </form>
+
+    <details style="margin-top: 1rem; padding-top: 0.75rem; border-top: 1px dashed var(--border-color);">
+      <summary style="cursor: pointer; font-weight: 600; color: var(--primary); font-size: 0.9rem;">
+        📁 Or Bulk Invite Students via CSV / Email List
+      </summary>
+      <form method="POST" action="{{ url_for('admin.bulk_invite_students') }}" enctype="multipart/form-data" style="margin-top: 0.75rem;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
+          <div class="form-group" style="flex: 2; min-width: 260px; margin: 0;">
+            <label for="emails_text">Paste student emails (comma, space, or newline separated)</label>
+            <textarea id="emails_text" name="emails_text" class="form-control" rows="3" placeholder="student1@college.edu, student2@college.edu..."></textarea>
+          </div>
+          <div class="form-group" style="flex: 1; min-width: 200px; margin: 0;">
+            <label for="csv_file">Or upload CSV file</label>
+            <input id="csv_file" type="file" name="csv_file" class="form-control" accept=".csv,.txt">
+            <span class="form-hint">CSV or plain text containing email column</span>
+          </div>
+          <div class="form-group" style="min-width: 160px; margin: 0;">
+            <label for="bulk_invite_batch">Assign to Batch</label>
+            <select id="bulk_invite_batch" name="batch_id" class="form-control">
+              <option value="">Unassigned</option>
+              {% for b in batches %}
+                <option value="{{ b.id }}">{{ b.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-outline btn-sm">Dispatch Bulk Invitations</button>
+      </form>
+    </details>
+  </div>
+
+  <!-- Search & Filter Controls -->
+  <div class="card" style="padding: 1.25rem; background: #ffffff; margin-bottom: 1.5rem;">
+    <form method="GET" action="{{ url_for('admin.students_list') }}" style="display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; margin: 0;">
+      
+      <!-- Search Input -->
+      <div style="flex: 2; min-width: 220px;">
+        <input type="text" name="q" value="{{ search_query }}" class="form-control" placeholder="Search by student name or email..." style="padding: 0.5rem 0.75rem; font-size: 0.85rem;">
+      </div>
+
+      <!-- Batch Filter Dropdown -->
+      <div style="flex: 1; min-width: 180px;">
+        <select name="batch_id" class="form-control" style="padding: 0.5rem 0.75rem; font-size: 0.85rem;">
+          <option value="">All Batches</option>
+          {% for b in batches %}
+            <option value="{{ b.id }}" {% if selected_batch_id == b.id %}selected{% endif %}>{{ b.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <!-- Submit & Clear -->
+      <div style="display: flex; gap: 0.5rem;">
+        <button type="submit" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem; font-weight: 600;">
+          Search
+        </button>
+        {% if search_query or selected_batch_id %}
+          <a href="{{ url_for('admin.students_list') }}" class="btn btn-outline" style="padding: 0.5rem 0.85rem; font-size: 0.85rem;">
+            Clear
+          </a>
+        {% endif %}
+      </div>
+    </form>
+  </div>
+
+  <!-- Students Table -->
+  <div class="card" style="padding: 1.5rem; background: #ffffff; margin-bottom: 1.5rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+      <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin: 0;">
+        Students ({{ total_students }} total)
+      </h3>
+      <span style="font-size: 0.8rem; color: var(--text-muted);">
+        Page {{ page }} of {{ total_pages }}
+      </span>
+    </div>
+
+    {% if students %}
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+          <thead>
+            <tr style="border-bottom: 2px solid var(--border-color); text-align: left; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">
+              <th style="padding: 0.65rem 0.75rem;">Student Name</th>
+              <th style="padding: 0.65rem 0.75rem;">Email</th>
+              <th style="padding: 0.65rem 0.75rem;">Batch</th>
+              <th style="padding: 0.65rem 0.75rem; text-align: center;">Finished</th>
+              <th style="padding: 0.65rem 0.75rem; text-align: center;">Avg Score</th>
+              <th style="padding: 0.65rem 0.75rem;">Last Interview</th>
+              <th style="padding: 0.65rem 0.75rem; text-align: right;">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for s in students %}
+            <tr style="border-bottom: 1px solid var(--border-color);">
+              <td style="padding: 0.75rem; font-weight: 600; color: var(--text-main);">
+                <a href="{{ url_for('admin.student_detail', student_id=s.id) }}" style="color: var(--text-main); text-decoration: none;">
+                  {{ s.name }}
+                </a>
+              </td>
+              <td style="padding: 0.75rem; color: var(--text-muted); font-size: 0.85rem;">
+                {{ s.email }}
+              </td>
+              <td style="padding: 0.75rem;">
+                <span class="role-tag" style="font-size: 0.75rem;">
+                  {{ s.batch_name }}
+                </span>
+              </td>
+              <td style="padding: 0.75rem; text-align: center; font-weight: 600;">
+                {{ s.finished_count }}
+              </td>
+              <td style="padding: 0.75rem; text-align: center; font-weight: 700; color: {% if s.avg_score and s.avg_score >= 7 %}#15803d{% elif s.avg_score and s.avg_score < 5 %}#b91c1c{% else %}var(--primary){% endif %};">
+                {% if s.avg_score is not none %}{{ s.avg_score }} / 10{% else %}—{% endif %}
+              </td>
+              <td style="padding: 0.75rem; color: var(--text-muted); font-size: 0.85rem;">
+                {{ s.last_interview_date }}
+              </td>
+              <td style="padding: 0.75rem; text-align: right;">
+                <div style="display: inline-flex; gap: 0.5rem; align-items: center; justify-content: flex-end;">
+                  <!-- View Details Link -->
+                  <a href="{{ url_for('admin.student_detail', student_id=s.id) }}" class="btn btn-outline" style="padding: 0.3rem 0.65rem; font-size: 0.75rem;">
+                    Details
+                  </a>
+
+                  <!-- Quick Batch Reassign Dropdown Form -->
+                  <form method="POST" action="{{ url_for('admin.student_reassign_batch', student_id=s.id) }}" style="display: inline; margin: 0;">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <select name="batch_id" onchange="this.form.submit()" style="padding: 0.3rem 0.5rem; font-size: 0.75rem; border: 1px solid var(--border-color); border-radius: 4px; background: #fff; cursor: pointer;">
+                      <option value="none" {% if not s.batch_id %}selected{% endif %}>No Batch</option>
+                      {% for b in batches %}
+                        <option value="{{ b.id }}" {% if s.batch_id == b.id %}selected{% endif %}>{{ b.name }}</option>
+                      {% endfor %}
+                    </select>
+                  </form>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination Navigation -->
+      {% if total_pages > 1 %}
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+          <div>
+            {% if page > 1 %}
+              <a href="{{ url_for('admin.students_list', page=page-1, q=search_query, batch_id=selected_batch_id or '') }}" class="btn btn-outline" style="padding: 0.4rem 0.85rem; font-size: 0.8rem;">
+                &larr; Previous
+              </a>
+            {% else %}
+              <button class="btn btn-outline" disabled style="opacity: 0.5; padding: 0.4rem 0.85rem; font-size: 0.8rem;">&larr; Previous</button>
+            {% endif %}
+          </div>
+
+          <span style="font-size: 0.85rem; color: var(--text-muted);">
+            Page <strong>{{ page }}</strong> of {{ total_pages }}
+          </span>
+
+          <div>
+            {% if page < total_pages %}
+              <a href="{{ url_for('admin.students_list', page=page+1, q=search_query, batch_id=selected_batch_id or '') }}" class="btn btn-outline" style="padding: 0.4rem 0.85rem; font-size: 0.8rem;">
+                Next &rarr;
+              </a>
+            {% else %}
+              <button class="btn btn-outline" disabled style="opacity: 0.5; padding: 0.4rem 0.85rem; font-size: 0.8rem;">Next &rarr;</button>
+            {% endif %}
+          </div>
+        </div>
+      {% endif %}
+
+    {% else %}
+      <div style="padding: 2.5rem 1rem; text-align: center; color: var(--text-muted); background: #f8fafc; border-radius: 6px;">
+        No students matched your search criteria.
+      </div>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,510 @@
+{% extends "base.html" %}
+
+{% block title %}Question {{ current_number }} of {{ total_questions }} - AI Mock Interview{% endblock %}
+
+{% block content %}
+<div
+  id="voice-session-root"
+  class="{% if threed_room_enabled %}interview-workspace interview-workspace-3d{% else %}card interview-workspace{% endif %}"
+  data-question-type="{{ question.type if question and (question.type or '')|lower == 'coding' else session.interview_type }}"
+  data-current-number="{{ current_number }}"
+  data-total-questions="{{ total_questions }}"
+  data-is-followup="{% if pending_followup %}1{% else %}0{% endif %}"
+  data-camera-fps="{{ camera_sample_fps }}"
+  data-camera-delegate="{{ camera_delegate }}"
+  data-camera-debug="{{ '1' if camera_debug else '0' }}"
+  data-mediapipe-wasm-url="{{ url_for('static', filename='vendor/mediapipe/wasm') }}"
+  data-mediapipe-model-url="{{ url_for('static', filename='vendor/mediapipe/face_landmarker.task') }}"
+  data-room3d-enabled="{{ '1' if threed_room_enabled else '0' }}"
+  data-room3d-model-url="{{ url_for('static', filename='models/interview_room.glb') if threed_room_enabled else '' }}"
+  data-room3d-intro-ms="{{ threed_intro_duration_ms }}"
+  data-room3d-dpr="{{ threed_max_pixel_ratio }}"
+  data-speech-lang="{{ speech_recognition_lang or 'en-IN' }}"
+  data-conversational-bridge="{{ conversational_bridge or '' }}"
+  data-study-recording="{{ '1' if study_recording_enabled else '0' }}"
+  data-recording-upload-url="{{ url_for('interview.upload_study_recording', session_id=session.id) if study_recording_enabled else '' }}"
+>
+
+  {% if threed_room_enabled %}
+    <div id="room3d-stage" class="room3d-stage-fullscreen">
+      <canvas id="room3d-canvas" style="width: 100%; height: 100%; display: block;"></canvas>
+      <div
+        id="room3d-loading"
+        style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--surface); opacity: 0.92; color: var(--text-main); font-size: 0.85rem; font-weight: 600; gap: 0.35rem;"
+      >
+        <span id="room3d-loading-text">Loading 3D interview room...</span>
+      </div>
+      <button type="button" id="btn-skip-intro" class="btn btn-outline btn-sm room3d-skip-btn" style="display: none;">
+        Skip intro &rarr;
+      </button>
+    </div>
+    <div id="room3d-fallback-notice" class="alert alert-info" style="display: none; font-size: 0.82rem; margin-bottom: 0.75rem; position: relative; z-index: 2; pointer-events: auto;"></div>
+  {% endif %}
+
+  <div class="{% if threed_room_enabled %}interview-hud-top{% endif %}">
+  <!-- Progress Header -->
+  <div class="interview-progress-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
+    <div>
+      <span style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary);">
+        {{ session.interview_type|capitalize }} Mock Interview
+      </span>
+      <h1 style="font-size: 1.2rem; font-weight: 700; margin-top: 0.15rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+        <span>Question {{ current_number }} of {{ total_questions }}</span>
+        {% if question and question.source == 'resume' %}
+          <span class="role-tag badge-info">From your resume</span>
+        {% endif %}
+        {% if pending_followup %}
+          <span class="role-tag badge-warning">Follow-up Question</span>
+        {% endif %}
+      </h1>
+    </div>
+
+    <div style="display: flex; gap: 0.45rem; align-items: center;">
+      <span class="role-tag badge-neutral">{{ question.difficulty|capitalize }}</span>
+      <span class="role-tag">{{ question.dimension_tag|replace('_', ' ')|capitalize }}</span>
+    </div>
+  </div>
+
+  <!-- Progress Bar -->
+  <div class="interview-progress-track progress-track" style="margin-bottom: 0.75rem;">
+    <div class="progress-fill" style="width: {{ (current_number / total_questions) * 100 }}%;"></div>
+  </div>
+
+  {% if not threed_room_enabled %}
+  <!-- Question Prompt Box -->
+  <div class="interview-question-card" style="margin-bottom: 0;{% if pending_followup %} border-left-color: var(--warning);{% endif %}">
+    {% if conversational_bridge %}
+      <div id="conversational-bridge-box" style="font-size: 0.88rem; font-weight: 600; color: var(--primary); margin-bottom: 0.45rem; display: flex; align-items: center; gap: 0.4rem;">
+        <span style="font-size: 1rem;">💬</span>
+        <span>{{ conversational_bridge }}</span>
+      </div>
+    {% endif %}
+    {% if pending_followup %}
+      <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--warning); margin-bottom: 0.3rem;">
+        Follow-up on your previous answer
+      </div>
+    {% endif %}
+    <p id="question-text" style="font-size: 1.1rem; font-weight: 600; line-height: 1.48; color: var(--text-main);">
+      {% if pending_followup %}{{ pending_followup.question_text }}{% else %}{{ question.text }}{% endif %}
+    </p>
+
+    <div id="autoplay-prompt-wrap" style="display: none; margin-top: 0.75rem;">
+      <button type="button" id="btn-hear-question" class="btn btn-primary btn-sm">Tap to start</button>
+    </div>
+  </div>
+  {% endif %}
+  </div>
+
+  {% if threed_room_enabled %}
+  <!-- Top-Right Dock: Camera + All Action Buttons Below Camera -->
+  <div class="interview-3d-right-dock">
+    <div id="camera-self-view-box" class="camera-corner-card" style="display: none;">
+      <video
+        id="camera-preview"
+        autoplay
+        muted
+        playsinline
+        style="width: 100%; height: 118px; object-fit: cover; border-radius: 6px; background: #0f172a; transform: scaleX(-1); display: block;"
+      ></video>
+      <div id="camera-status-text" style="font-size: 0.72rem; font-weight: 600; color: #f8fafc; margin-top: 0.3rem;">
+        Camera active (local only)
+      </div>
+      {% if camera_debug %}
+        <div id="camera-debug-overlay" style="margin-top: 0.35rem; padding: 0.35rem; background: #0f172a; color: #e2e8f0; border-radius: 4px; font-family: var(--font-mono); font-size: 0.68rem;">
+          DEBUG: waiting for camera frame...
+        </div>
+      {% endif %}
+    </div>
+
+    <div id="interview-action-controls" class="interview-3d-right-buttons">
+      <button type="button" id="btn-toggle-camera-view" class="btn btn-outline btn-sm" style="display: none;">
+        Hide camera
+      </button>
+      <button type="button" id="btn-toggle-ai-voice" class="btn btn-outline btn-sm" title="Toggle AI voice spoken audio">
+        🔊 Voice: On
+      </button>
+      <button type="button" id="btn-repeat-question" class="btn btn-outline btn-sm">
+        Repeat question
+      </button>
+      <button type="button" id="btn-end-interview" class="btn btn-outline btn-sm" style="color: #fca5a5; border-color: rgba(248, 113, 113, 0.5);">
+        End interview
+      </button>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="{% if threed_room_enabled %}interview-hud-bottom{% endif %}">
+
+  <!-- Fallback / Error Alerts -->
+  <div id="voice-fallback-msg" class="alert alert-info" style="display: none; font-size: 0.85rem; margin-bottom: 0.75rem;">
+    <strong>Typed Fallback Mode:</strong> Voice input is unavailable in this browser or microphone access was denied. You can type your answer directly below.
+  </div>
+  <div id="voice-error-notice" class="alert alert-danger" style="display: none; font-size: 0.85rem; margin-bottom: 0.75rem;"></div>
+
+  <!-- Continuous Voice-Only Panel -->
+  <div id="voice-mode-panel" style="margin-bottom: 0.85rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.65rem;">
+      <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+        <span id="flow-status-badge" class="voice-state-pill" style="background: var(--info-bg); color: var(--info);">
+          <span class="voice-waveform" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>AI speaking</span>
+        </span>
+        <span id="flow-status-subtext" style="font-size: 0.85rem; color: var(--text-muted);">
+          Preparing question...
+        </span>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+        <button type="button" id="btn-done-answering" class="btn btn-outline btn-sm" style="display: none;">
+          Done answering
+        </button>
+        {% if not threed_room_enabled %}
+        <button type="button" id="btn-toggle-camera-view" class="btn btn-outline btn-sm" style="display: none;">
+          Hide camera
+        </button>
+        {% endif %}
+      </div>
+    </div>
+
+    <div id="no-speech-prompt" class="alert alert-info" style="display: none; font-size: 0.85rem; margin-bottom: 0.65rem;">
+      Take your time &mdash; you can start speaking whenever you're ready.
+    </div>
+
+    <div class="interview-live-grid">
+      <!-- Live Subtitles & Captions -->
+      <div class="interview-live-subtitles">
+        {% if not threed_room_enabled %}
+        <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin-bottom: 0.3rem;">
+          Live Subtitles &amp; Captions
+        </div>
+        {% endif %}
+        <div
+          id="live-captions"
+          aria-live="polite"
+          class="{% if threed_room_enabled %}interview-3d-subtitle{% endif %}"
+          {% if not threed_room_enabled %}style="min-height: 115px; max-height: 165px; overflow-y: auto; padding: 0.85rem 1rem; background: var(--surface-subtle); border: 1px solid var(--border-color); border-radius: 8px; font-size: 0.94rem; line-height: 1.55; color: var(--text-main); white-space: pre-wrap;"{% endif %}
+        >{% if not threed_room_enabled %}<span style="color: var(--text-muted); font-style: italic;">Listening will start automatically after the question is read...</span>{% endif %}</div>
+        {% if not threed_room_enabled %}
+        <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.35rem;">
+          Speak naturally &mdash; your answer submits automatically after a brief pause when you finish.
+        </div>
+        {% endif %}
+      </div>
+
+      {% if not threed_room_enabled %}
+      <!-- Rounded Corner Camera Self-View -->
+      <div id="camera-self-view-box" class="camera-corner-card" style="display: none;">
+        <video
+          id="camera-preview"
+          autoplay
+          muted
+          playsinline
+          style="width: 100%; height: 120px; object-fit: cover; border-radius: 6px; background: #0f172a; transform: scaleX(-1); display: block;"
+        ></video>
+        <div id="camera-status-text" style="font-size: 0.76rem; font-weight: 600; color: var(--text-main); margin-top: 0.35rem;">
+          Camera active (live local estimates)
+        </div>
+        <div style="font-size: 0.72rem; color: var(--text-muted); line-height: 1.35;">
+          Estimates only &mdash; never recorded or uploaded.
+        </div>
+        {% if camera_debug %}
+          <div id="camera-debug-overlay" style="margin-top: 0.4rem; padding: 0.4rem; background: #0f172a; color: #e2e8f0; border-radius: 4px; font-family: var(--font-mono); font-size: 0.7rem;">
+            DEBUG: waiting for camera frame...
+          </div>
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if threed_room_enabled %}
+  <!-- Bottom Transparent Question Prompt (Below Live Subtitle) -->
+  <div class="interview-question-card interview-3d-question" style="{% if pending_followup %}border-left-color: var(--warning);{% endif %}">
+    {% if conversational_bridge %}
+      <div id="conversational-bridge-box" style="font-size: 0.84rem; font-weight: 600; color: #93c5fd; margin-bottom: 0.35rem;">
+        💬 {{ conversational_bridge }}
+      </div>
+    {% endif %}
+    {% if pending_followup %}
+      <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #fcd34d; margin-bottom: 0.25rem;">
+        Follow-up on your previous answer
+      </div>
+    {% endif %}
+    <p id="question-text">
+      {% if pending_followup %}{{ pending_followup.question_text }}{% else %}{{ question.text }}{% endif %}
+    </p>
+
+    <div id="autoplay-prompt-wrap" style="display: none; margin-top: 0.65rem;">
+      <button type="button" id="btn-hear-question" class="btn btn-primary btn-sm">Tap to start</button>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Answer Form -->
+  <form id="answer-form" action="{{ url_for('interview.session_view', session_id=session.id, embedded='1' if is_embedded else None) }}" method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="question_id" value="{{ question.id }}">
+    {% if pending_followup %}
+      <input type="hidden" name="followup_id" value="{{ pending_followup.id }}">
+    {% endif %}
+    <input type="hidden" name="input_method" id="input_method" value="voice">
+    <input type="hidden" name="speech_duration_ms" id="speech_duration_ms" value="0">
+    <input type="hidden" name="long_pause_count" id="long_pause_count" value="0">
+    <input type="hidden" name="is_unanswered" id="is_unanswered" value="0">
+    <input type="hidden" name="tab_switch_count" id="tab_switch_count" value="{{ session.tab_switch_count or 0 }}">
+    <input type="hidden" name="metrics_json" id="metrics_json" value="">
+
+    <!-- Coding Editor Panel (Shown only for coding questions) -->
+    <div id="coding-editor-panel" style="{% if (question.type or '')|lower != 'coding' or pending_followup %}display: none;{% endif %} margin-bottom: 0.85rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; flex-wrap: wrap; gap: 0.5rem;">
+        <label for="coding-textarea" style="font-size: 0.88rem; font-weight: 700; margin: 0;">
+          Code Editor (Typed &mdash; no execution)
+        </label>
+        <div style="display: flex; gap: 1rem; font-size: 0.82rem; color: var(--text-muted);">
+          <span>Elapsed: <strong id="coding-elapsed">00:00</strong></span>
+          <span><strong id="coding-char-count">0</strong> / 3,000 chars</span>
+        </div>
+      </div>
+      <textarea
+        id="coding-textarea"
+        class="form-control coding-editor-textarea"
+        rows="10"
+        maxlength="3000"
+        spellcheck="false"
+        placeholder="Write your code here (Tab inserts 4 spaces)..."
+      ></textarea>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.75rem; gap: 0.75rem; flex-wrap: wrap;">
+        <button type="button" id="btn-skip-coding" class="btn btn-outline btn-sm">
+          Skip question
+        </button>
+        <button type="button" id="btn-submit-code" class="btn btn-primary">
+          Submit Code
+        </button>
+      </div>
+    </div>
+
+    <!-- Typed Fallback Panel (Hidden during normal voice interview) -->
+    <div id="typed-fallback-panel" style="display: none;">
+      <div class="form-group">
+        <label for="transcript">Your Answer (Typed Fallback)</label>
+        <textarea
+          id="transcript"
+          name="transcript"
+          class="form-control"
+          rows="6"
+          maxlength="3000"
+          placeholder="Type your answer here..."
+        >{{ transcript or '' }}</textarea>
+        <span class="form-hint" style="text-align: right;">Max 3,000 characters</span>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; margin-top: 0.75rem;">
+        <button type="submit" id="btn-submit-typed" class="btn btn-primary">
+          {% if current_number == total_questions %}
+            Submit &amp; Finish Interview &rarr;
+          {% else %}
+            Submit Answer &amp; Next &rarr;
+          {% endif %}
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <!-- Compact Speech & Camera Privacy Notice -->
+  <div id="interview-privacy-note" class="form-hint" style="padding: 0.5rem 0.75rem; background: var(--surface-subtle); border-radius: 6px; margin-bottom: 0.75rem; line-height: 1.45;">
+    <strong>Speech &amp; Camera Privacy:</strong> This app never records or stores your audio. If you use voice input, your browser converts speech to text using its own cloud speech service (in Chrome this is run by Google, in Edge by Microsoft), so your voice may be processed by them under their policies. You can type your answer instead. Microphone and optional camera are processed live in your browser to produce numeric delivery estimates only&mdash;no audio or video is ever recorded, stored, or uploaded, and camera use is optional.
+  </div>
+
+  {% if not threed_room_enabled %}
+  <!-- Always-Visible Controls: Repeat Question & End Interview -->
+  <div id="interview-action-controls" style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; border-top: 1px solid var(--border-color); padding-top: 0.75rem;">
+    <div style="display: flex; gap: 0.5rem; align-items: center;">
+      <button type="button" id="btn-toggle-ai-voice" class="btn btn-outline btn-sm" title="Toggle AI voice spoken audio">
+        🔊 Voice: On
+      </button>
+      <button type="button" id="btn-repeat-question" class="btn btn-outline btn-sm">
+        Repeat question
+      </button>
+    </div>
+
+    <button type="button" id="btn-end-interview" class="btn btn-outline btn-sm" style="color: var(--danger); border-color: var(--danger-border);">
+      End interview
+    </button>
+  </div>
+  {% endif %}
+
+  <!-- Inline End-Interview Confirmation Box -->
+  <div id="end-confirm-box" class="alert alert-danger" style="display: none; margin-top: 0.75rem; margin-bottom: 0;">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+      <span style="font-weight: 600;">
+        End this interview now? Any questions not yet answered will be skipped.
+      </span>
+      <div style="display: flex; gap: 0.5rem;">
+        <button type="button" id="btn-cancel-end" class="btn btn-outline btn-sm">Continue interview</button>
+        <form id="end-interview-form" action="{{ url_for('interview.end_interview', session_id=session.id) }}" method="POST" style="margin: 0;">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" id="btn-confirm-end" class="btn btn-danger btn-sm">Yes, end interview</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  </div>
+</div>
+
+<!-- Floating Viva Demo Inspector Trigger Button -->
+<button type="button" id="btn-toggle-viva-inspector" class="viva-inspector-toggle-btn" title="Toggle Viva Demo Inspector (Hotkeys: Ctrl+I or F2)">
+  <span class="viva-pulse-dot"></span> 🔬 Viva Inspector
+</button>
+
+<!-- Collapsible Viva Demo Inspector Panel -->
+<aside id="viva-inspector-drawer" class="viva-inspector-drawer" aria-label="Viva Demo Inspector">
+  <div class="viva-inspector-header">
+    <div style="display: flex; align-items: center; gap: 0.5rem;">
+      <span class="viva-badge-live">LIVE PIPELINE</span>
+      <span style="font-weight: 700; font-size: 0.85rem; color: #f8fafc;">AI Reasoning &amp; Telemetry</span>
+    </div>
+    <button type="button" id="btn-close-viva-inspector" class="viva-inspector-close-btn" title="Close Inspector">&times;</button>
+  </div>
+  
+  <div class="viva-inspector-body">
+    <!-- 1. AI Pipeline & State Machine -->
+    <div class="viva-card">
+      <div class="viva-card-title">🤖 AI State Machine</div>
+      <div class="viva-metric-row">
+        <span class="viva-label">Flow State:</span>
+        <span id="insp-flow-state" class="viva-val viva-highlight">INITIALIZING</span>
+      </div>
+      <div class="viva-metric-row">
+        <span class="viva-label">Interview Mode:</span>
+        <span class="viva-val">{{ session.interview_type|capitalize }} ({{ session.mode|capitalize }})</span>
+      </div>
+      <div class="viva-metric-row">
+        <span class="viva-label">Interviewer Persona:</span>
+        <span id="insp-persona" class="viva-val viva-highlight">{{ session.persona|replace('_', ' ')|title if session and session.persona else 'Supportive Mentor' }}</span>
+      </div>
+      <div class="viva-metric-row">
+        <span class="viva-label">Probe Depth:</span>
+        <span id="insp-probe-depth" class="viva-val">{% if pending_followup %}Level 2 (Follow-up Probe){% else %}Level 1 (Core Concept){% endif %}</span>
+      </div>
+      <div class="viva-metric-row">
+        <span class="viva-label">Active Role:</span>
+        <span class="viva-val">{{ session.target_role or 'General Technical' }}</span>
+      </div>
+    </div>
+
+    <!-- 2. Live MediaPipe Vision Telemetry -->
+    <div class="viva-card">
+      <div class="viva-card-title">👁️ Computer Vision (MediaPipe)</div>
+      <div class="viva-metric-row">
+        <span class="viva-label">Face Count:</span>
+        <span id="insp-face-count" class="viva-val">n/a</span>
+      </div>
+      <div class="viva-metric-row">
+        <span class="viva-label">Gaze / Eye Contact:</span>
+        <span id="insp-eye-contact" class="viva-val">n/a</span>
+      </div>
+      <div class="viva-progress-bar"><div id="insp-eye-bar" class="viva-bar-fill" style="width: 0%;"></div></div>
+      
+      <div class="viva-metric-row" style="margin-top: 0.4rem;">
+        <span class="viva-label">Head Steadiness:</span>
+        <span id="insp-head-steadiness" class="viva-val">n/a</span>
+      </div>
+      <div class="viva-progress-bar"><div id="insp-head-bar" class="viva-bar-fill" style="width: 0%; background: #38bdf8;"></div></div>
+
+      <div class="viva-metric-row" style="margin-top: 0.4rem;">
+        <span class="viva-label">Frame Latency:</span>
+        <span id="insp-cam-fps" class="viva-val">n/a</span>
+      </div>
+      <div class="viva-metric-row">
+        <span class="viva-label">Tab Switches:</span>
+        <span id="insp-tab-switches" class="viva-val" style="color: {% if session.tab_switch_count and session.tab_switch_count > 0 %}#f87171{% else %}#4ade80{% endif %};">
+          {{ session.tab_switch_count or 0 }} (Focus Monitored)
+        </span>
+      </div>
+    </div>
+
+    <!-- 3. Live Speech & Delivery Telemetry -->
+    <div class="viva-card">
+      <div class="viva-card-title">🎙️ Speech Telemetry (Live Web Speech)</div>
+      <div class="viva-metric-row">
+        <span class="viva-label">Word Count:</span>
+        <span id="insp-word-count" class="viva-val">0 words</span>
+      </div>
+      <div class="viva-metric-row">
+        <span class="viva-label">Speaking Pace:</span>
+        <span id="insp-wpm" class="viva-val" style="color: #38bdf8;">n/a</span>
+      </div>
+      <div class="viva-metric-row">
+        <span class="viva-label">Fillers Detected:</span>
+        <span id="insp-fillers" class="viva-val" style="color: #4ade80;">0 (clean)</span>
+      </div>
+      <div class="viva-metric-row">
+        <span class="viva-label">Long Pauses (>3s):</span>
+        <span id="insp-pauses" class="viva-val">0</span>
+      </div>
+    </div>
+
+    <!-- 4. Biometric Identity Verification -->
+    <div class="viva-card">
+      <div class="viva-card-title">🔐 Biometric Security (OpenCV SFace)</div>
+      <div class="viva-metric-row">
+        <span class="viva-label">Pre-Interview Gate:</span>
+        <span class="viva-val">{{ 'Enforced' if config.FACE_VERIFICATION_ENFORCED else 'Disabled' }}</span>
+      </div>
+      <div class="viva-metric-row">
+        <span class="viva-label">Match Threshold (&tau;):</span>
+        <span class="viva-val">{{ config.FACE_MATCH_THRESHOLD if config.FACE_VERIFICATION_ENFORCED else 'n/a' }}</span>
+      </div>
+      <div class="viva-metric-row">
+        <span class="viva-label">At-Rest Protection:</span>
+        <span class="viva-val">{{ 'Fernet AES-128' if config.FACE_ENCRYPTION_KEY else 'n/a' }}</span>
+      </div>
+    </div>
+
+    <!-- 5. Scoring & Local LLM Config -->
+    <div class="viva-card">
+      <div class="viva-card-title">⚡ Scoring &amp; Follow-Up Config</div>
+      <div class="viva-metric-row">
+        <span class="viva-label">Primary Scorer:</span>
+        <span class="viva-val">{{ config.GEMINI_MODEL if config.GEMINI_API_KEY else 'n/a (offline heuristic)' }}</span>
+      </div>
+      <div class="viva-metric-row">
+        <span class="viva-label">Follow-Up LLM:</span>
+        <span class="viva-val">{{ config.LOCAL_LLM_MODEL if config.FOLLOWUP_ENABLED else 'Disabled' }}</span>
+      </div>
+      <div class="viva-metric-row">
+        <span class="viva-label">Last Turn Latency:</span>
+        <span id="insp-ai-latency" class="viva-val">{{ last_turn_latency_text or 'n/a' }}</span>
+      </div>
+      <div class="viva-metric-row">
+        <span class="viva-label">Last Follow-Up:</span>
+        <span id="insp-followup-status" class="viva-val">{{ last_followup_status or 'n/a' }}</span>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<script src="{{ url_for('static', filename='vendor/mediapipe/vision_bundle.js') }}"></script>
+<script src="{{ url_for('static', filename='js/interview_flow.js', v='20261126g') }}"></script>
+<script src="{{ url_for('static', filename='js/interview_metrics.js') }}"></script>
+{% if threed_room_enabled %}
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "{{ url_for('static', filename='vendor/three/three.module.min.js') }}"
+      }
+    }
+  </script>
+  <script src="{{ url_for('static', filename='js/interview_room3d_logic.js', v='20261112b') }}"></script>
+  <script type="module" src="{{ url_for('static', filename='js/interview_room3d.js', v='20261112b') }}"></script>
+{% endif %}
+<script src="{{ url_for('static', filename='js/interview_voice.js', v='20261126g') }}"></script>
+{% if study_recording_enabled %}
+<div id="study-recording-toast" style="position:fixed;top:16px;right:16px;z-index:9999;background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:10px;padding:10px 14px;font-size:0.85rem;box-shadow:0 8px 24px rgba(0,0,0,.28);display:flex;align-items:center;gap:8px;max-width:360px;">
+  <span id="study-rec-dot" style="width:10px;height:10px;border-radius:50%;background:#f59e0b;display:inline-block;flex-shrink:0;"></span>
+  <span id="study-rec-text">Study recording active: please allow screen + microphone sharing.</span>
+</div>
+<script src="{{ url_for('static', filename='js/study_recorder.js', v='20261211a') }}"></script>
+{% endif %}
+{% endblock %}

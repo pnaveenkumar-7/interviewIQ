@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+
+{% block title %}Resume Analyzer - Student Portal{% endblock %}
+
+{% block content %}
+<div class="stack-lg">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">{% if from_interview %}Upload Resume for Your Interview{% else %}Resume Analyzer{% endif %}</h1>
+      <p class="page-subtitle">
+        {% if from_interview %}
+          Upload or paste your resume below. We will analyze it locally and take you straight into your interview.
+        {% else %}
+          Get role-specific feedback from your locally configured Ollama model.
+        {% endif %}
+      </p>
+    </div>
+    <a href="{{ url_for('dashboard.dashboard_index') }}" class="btn btn-outline">&larr; Back to Dashboard</a>
+  </div>
+
+  <div class="{% if from_interview %}auth-shell{% else %}grid-2{% endif %}" style="{% if from_interview %}max-width: 640px; margin: 0 auto;{% else %}align-items: start;{% endif %}">
+    <div class="card">
+      <h2 class="card-title">Upload or paste resume</h2>
+      <form id="resume-upload-form" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {% if from_interview %}
+          <input type="hidden" name="from_interview" value="1">
+        {% endif %}
+
+        <div class="form-group">
+          <label for="target_role">Target role <span style="font-weight: 400; color: var(--text-muted);">(optional)</span></label>
+          <input id="target_role" name="target_role" type="text" maxlength="100" value="{{ request.form.get('target_role', '') or (stored_resume.target_role if stored_resume and stored_resume.target_role else '') }}" placeholder="e.g. Python Developer">
+        </div>
+
+        <div class="form-group">
+          <label for="resume">Resume file</label>
+          <div class="dropzone" id="resume-dropzone">
+            <input id="resume" name="resume" type="file" accept=".txt,.md,.rtf,.pdf,.docx">
+            <p id="resume-file-meta" class="form-hint" style="margin-top: 0.5rem;">
+              Supported formats: PDF, DOCX, TXT, Markdown, and RTF. Maximum file size: 2 MB. Scanned PDFs are not supported. Uploaded files are deleted immediately after text extraction.
+            </p>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="resume_text">Or paste resume text</label>
+          <textarea id="resume_text" name="resume_text" rows="12" placeholder="Paste your resume here...">{{ request.form.get('resume_text', '') }}</textarea>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+          <button id="resume-submit-btn" type="submit" class="btn btn-primary">
+            {% if from_interview %}Upload &amp; Start Interview{% else %}Analyze Resume{% endif %}
+          </button>
+          {% if from_interview and stored_resume %}
+            <button type="submit" name="use_existing_resume" value="1" class="btn btn-outline">
+              Use Saved Resume &amp; Start &rarr;
+            </button>
+          {% endif %}
+          <span id="resume-analyzing-status" style="display: none; color: var(--primary); font-weight: 600; font-size: 0.9rem;">
+            {% if from_interview %}Preparing your interview...{% else %}Analyzing your resume...{% endif %}
+          </span>
+        </div>
+      </form>
+
+      {% if stored_resume %}
+        <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border-color); display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center;">
+          {% if stored_resume.analysis_status == 'pending_analysis' %}
+            <form method="POST" action="{{ url_for('dashboard.retry_resume_analysis') }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="btn btn-primary btn-sm">Retry Analysis</button>
+            </form>
+          {% endif %}
+          <form method="POST" action="{{ url_for('dashboard.delete_resume') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn btn-outline btn-sm" style="color: var(--danger); border-color: var(--danger-border);">Delete my resume</button>
+          </form>
+          <a href="{{ url_for('interview.start_interview') }}" class="btn btn-outline btn-sm">Start Practice Interview &rarr;</a>
+        </div>
+      {% endif %}
+    </div>
+
+    {% if not from_interview %}
+    <div class="card">
+      {% if analysis %}
+        <p class="form-hint" style="margin-bottom: 0.75rem;">
+          {{ analysis.analysis_notice }}
+          {% if analysis.truncated %} Only the first section of the resume was sent for analysis because it exceeded the configured model input limit.{% endif %}
+        </p>
+        <p class="form-hint" style="margin-bottom: 1rem;">Target role: <strong>{{ analysis.target_role }}</strong></p>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap;">
+          <div>
+            <span class="stat-label">Overall score</span>
+            {% if analysis.score is not none %}
+              <div class="stat-value">{{ analysis.score }}<span style="font-size: 0.9rem; color: var(--text-muted); font-weight: 600;"> / 100</span></div>
+            {% else %}
+              <div style="font-size: 1.15rem; font-weight: 700; color: var(--text-muted);">Unavailable</div>
+            {% endif %}
+          </div>
+          <span class="badge">{{ analysis.headline }}</span>
+        </div>
+
+        <p style="margin-bottom: 1rem; line-height: 1.6;">{{ analysis.summary }}</p>
+
+        {% if analysis.score_breakdown %}
+          <div style="margin-bottom: 1rem;">
+            <h3 style="font-size: 1rem; margin-bottom: 0.5rem;">Score breakdown</h3>
+            <ul style="padding-left: 1.2rem; line-height: 1.7;">
+              {% for category, score in analysis.score_breakdown.items() %}
+                <li>{{ category|replace('_', ' ')|title }}: {{ score }} / 25</li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+
+        <div style="margin-bottom: 1rem;">
+          <h3 style="font-size: 1rem; margin-bottom: 0.5rem;">Resume snapshot</h3>
+          <ul style="padding-left: 1.2rem; line-height: 1.7;">
+            <li>Words detected: {{ analysis.word_count }}</li>
+            <li>Sections present: {{ analysis.sections_present|join(', ') if analysis.sections_present else 'None detected' }}</li>
+            <li>Skills found: {{ analysis.skills_found|join(', ') if analysis.skills_found else 'No major skills detected' }}</li>
+            <li>Contact details: {{ 'Yes' if analysis.has_contact else 'Missing' }}</li>
+          </ul>
+        </div>
+
+        <div style="margin-bottom: 1rem;">
+          <h3 style="font-size: 1rem; margin-bottom: 0.5rem;">Strengths</h3>
+          <ul style="padding-left: 1.2rem; line-height: 1.7;">
+            {% for item in analysis.strengths %}
+              <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div>
+          <h3 style="font-size: 1rem; margin-bottom: 0.5rem;">Recommended improvements</h3>
+          <ul style="padding-left: 1.2rem; line-height: 1.7;">
+            {% for item in analysis.gaps %}
+              <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <h3>No analysis yet.</h3>
+          <p>Upload a resume or paste its contents to generate a structure and skills review.</p>
+        </div>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+
+  <section class="card">
+    <h2 class="card-title">How the analyzer works</h2>
+    <p class="card-subtitle" style="margin-bottom: 0;">
+      The analyzer extracts readable text, strips personal contact details (emails, phone numbers, and street addresses),
+      and sends the cleaned text only to the local Ollama model configured for this app. Uploaded files are deleted
+      immediately after extraction; only the cleaned text, structured analysis, and generated interview questions are
+      stored so role interviews can include personalized questions. Resume text and analysis are never sent to Gemini.
+      If Ollama is unavailable, your cleaned text is saved as pending analysis and you can retry anytime or delete it.
+    </p>
+  </section>
+
+  {% if resume_questions %}
+  <section class="card">
+    <h2 class="card-title">Generated Resume Questions ({{ resume_questions|length }})</h2>
+    <ul style="padding-left: 1.2rem; line-height: 1.7;">
+      {% for rq in resume_questions %}
+        <li>{{ rq.text }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var form = document.getElementById("resume-upload-form");
+  var btn = document.getElementById("resume-submit-btn");
+  var statusEl = document.getElementById("resume-analyzing-status");
+  var fileInput = document.getElementById("resume");
+  var fileMeta = document.getElementById("resume-file-meta");
+
+  if (fileInput && fileMeta) {
+    fileInput.addEventListener("change", function () {
+      if (fileInput.files && fileInput.files[0]) {
+        var f = fileInput.files[0];
+        var kb = Math.max(1, Math.round(f.size / 1024));
+        fileMeta.textContent = "Selected: " + f.name + " (" + kb + " KB)";
+      }
+    });
+  }
+
+  if (form && btn) {
+    form.addEventListener("submit", function () {
+      btn.disabled = true;
+      btn.classList.add("is-loading");
+      btn.textContent = "Analyzing your resume...";
+      if (statusEl) statusEl.style.display = "inline";
+    });
+  }
+});
+</script>
+{% endblock %}

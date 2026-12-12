@@ -1,0 +1,217 @@
+[
+  {
+    "id": "rel_01",
+    "dimension": "relevance",
+    "title": "Question Decomposition Drill",
+    "instructions": "Read an interview question, circle the core keyword, and write down 2 related ideas to keep and 1 common tangent to deliberately avoid.",
+    "estimated_minutes": 10
+  },
+  {
+    "id": "rel_02",
+    "dimension": "relevance",
+    "title": "30-Second Direct Answer Challenge",
+    "instructions": "Pick a technical or HR question and state your direct conclusion in the very first sentence without background filler.",
+    "estimated_minutes": 5
+  },
+  {
+    "id": "rel_03",
+    "dimension": "relevance",
+    "title": "Audience Alignment Audit",
+    "instructions": "Review a recent answer and identify whether every sentence directly answered what the interviewer asked or drifted into personal backstory.",
+    "estimated_minutes": 10
+  },
+  {
+    "id": "rel_04",
+    "dimension": "relevance",
+    "title": "Keyword Echo Technique",
+    "instructions": "Practice restating the question's central requirement in your opening sentence before delivering your explanation.",
+    "estimated_minutes": 8
+  },
+  {
+    "id": "rel_05",
+    "dimension": "relevance",
+    "title": "Tangents Identification Exercise",
+    "instructions": "Write out a full answer to a common interview question, then use a pen or highlighter to cross out every sentence that does not directly answer the prompt.",
+    "estimated_minutes": 12
+  },
+  {
+    "id": "rel_06",
+    "dimension": "relevance",
+    "title": "The 'So What?' Test",
+    "instructions": "After stating each point in your answer, ask yourself 'so what?' and verify it demonstrates value directly tied to the question asked.",
+    "estimated_minutes": 10
+  },
+
+  {
+    "id": "cla_01",
+    "dimension": "clarity",
+    "title": "STAR Method Behavioral Template",
+    "instructions": "Take a scenario question and write one sentence each for Situation, Task, Action, and Result to eliminate wandering storytelling.",
+    "estimated_minutes": 12
+  },
+  {
+    "id": "cla_02",
+    "dimension": "clarity",
+    "title": "Rule of Three Structuring",
+    "instructions": "Before answering any question, outline exactly three numbered points (e.g. 'First..., Second..., Finally...') before elaborating on each.",
+    "estimated_minutes": 10
+  },
+  {
+    "id": "cla_03",
+    "dimension": "clarity",
+    "title": "Feynman Concept Simplification",
+    "instructions": "Explain a complex computer science concept (such as polymorphism or recursion) as if explaining it to a non-technical friend without jargon.",
+    "estimated_minutes": 15
+  },
+  {
+    "id": "cla_04",
+    "dimension": "clarity",
+    "title": "Signposting and Transition Words",
+    "instructions": "Practice answering a question using verbal signposts like 'To begin with', 'In contrast', and 'The key outcome was' to connect your thoughts logically.",
+    "estimated_minutes": 8
+  },
+  {
+    "id": "cla_05",
+    "dimension": "clarity",
+    "title": "Headline + Detail Framing",
+    "instructions": "State your overall main takeaway as a one-sentence headline before giving the chronological steps or technical details.",
+    "estimated_minutes": 8
+  },
+  {
+    "id": "cla_06",
+    "dimension": "clarity",
+    "title": "Answer Blueprinting Drill",
+    "instructions": "Take 60 seconds to draft a 3-bullet blueprint on scratch paper before speaking your full answer out loud.",
+    "estimated_minutes": 10
+  },
+
+  {
+    "id": "cmp_01",
+    "dimension": "completeness",
+    "title": "Definition + Mechanism + Example Trio",
+    "instructions": "Pick any BCA technical topic and ensure your answer includes: (1) what it is, (2) how it works internally, and (3) a real-world coding example.",
+    "estimated_minutes": 15
+  },
+  {
+    "id": "cmp_02",
+    "dimension": "completeness",
+    "title": "Edge Case & Limitation Walkthrough",
+    "instructions": "When explaining an algorithm or feature, deliberately state one major advantage, one trade-off, and one edge case.",
+    "estimated_minutes": 12
+  },
+  {
+    "id": "cmp_03",
+    "dimension": "completeness",
+    "title": "STAR Result Quantification",
+    "instructions": "Review a past behavioral answer and add concrete metrics (percentages, team sizes, deadlines met) to complete the Result phase.",
+    "estimated_minutes": 10
+  },
+  {
+    "id": "cmp_04",
+    "dimension": "completeness",
+    "title": "360-Degree Topic Coverage",
+    "instructions": "For a DBMS or OOP topic, write down the syntax, memory behavior, performance implications, and standard best practices.",
+    "estimated_minutes": 18
+  },
+  {
+    "id": "cmp_05",
+    "dimension": "completeness",
+    "title": "The 'Why and When' Addition",
+    "instructions": "Supplement a technical explanation by adding an explicit sentence explaining when an engineer should choose this tool over its alternatives.",
+    "estimated_minutes": 10
+  },
+  {
+    "id": "cmp_06",
+    "dimension": "completeness",
+    "title": "Comprehensive Summary Wrap-up",
+    "instructions": "Conclude a technical explanation with a crisp 10-second summary sentence reiterating the primary principle.",
+    "estimated_minutes": 7
+  },
+
+  {
+    "id": "tec_01",
+    "dimension": "technical_accuracy",
+    "title": "Terminology Precision Flashcards",
+    "instructions": "Select 5 core terms (e.g. process vs thread, encapsulation vs abstraction) and write rigorous, textbook-accurate definitions.",
+    "estimated_minutes": 15
+  },
+  {
+    "id": "tec_02",
+    "dimension": "technical_accuracy",
+    "title": "Code Trace & Dry Run Exercise",
+    "instructions": "Write out a short 10-line code snippet for a data structure operation and verbally trace the execution line-by-line.",
+    "estimated_minutes": 15
+  },
+  {
+    "id": "tec_03",
+    "dimension": "technical_accuracy",
+    "title": "Myth Buster: Common BCA Misconceptions",
+    "instructions": "Clarify common interview confusion points such as mutable vs immutable types, or method overloading vs overriding.",
+    "estimated_minutes": 12
+  },
+  {
+    "id": "tec_04",
+    "dimension": "technical_accuracy",
+    "title": "Time and Space Complexity Analysis",
+    "instructions": "Pick 3 fundamental algorithms and write out their Big-O time and auxiliary space complexities for best, average, and worst cases.",
+    "estimated_minutes": 12
+  },
+  {
+    "id": "tec_05",
+    "dimension": "technical_accuracy",
+    "title": "SQL Query Verification Drill",
+    "instructions": "Write down a complex SQL query involving GROUP BY, HAVING, and JOINs, explaining the order in which SQL executes each clause.",
+    "estimated_minutes": 15
+  },
+  {
+    "id": "tec_06",
+    "dimension": "technical_accuracy",
+    "title": "API & Architecture Deep Dive",
+    "instructions": "Diagram and explain the HTTP request-response cycle, including status codes, headers, and payload structures.",
+    "estimated_minutes": 15
+  },
+
+  {
+    "id": "cmn_01",
+    "dimension": "communication",
+    "title": "Filler Word Self-Audit",
+    "instructions": "Record yourself speaking for 60 seconds on a familiar topic, replay the audio, and tally every instance of 'um', 'uh', 'you know', or 'basically'.",
+    "estimated_minutes": 10
+  },
+  {
+    "id": "cmn_02",
+    "dimension": "communication",
+    "title": "Pacing & Metronome Practice",
+    "instructions": "Read a 150-word answer out loud with a timer targeting exactly 60 to 75 seconds to practice a steady 120-140 WPM pace.",
+    "estimated_minutes": 10
+  },
+  {
+    "id": "cmn_03",
+    "dimension": "communication",
+    "title": "Intentional Pausing Technique",
+    "instructions": "Whenever you feel the urge to say a filler word like 'um', replace it with a silent 1-second pause to collect your thoughts with composure.",
+    "estimated_minutes": 8
+  },
+  {
+    "id": "cmn_04",
+    "dimension": "communication",
+    "title": "Professional Tone Elevation",
+    "instructions": "Rewrite casual spoken phrases (e.g., 'I messed up big time') into polished placement-ready language (e.g., 'I encountered an unforeseen setback and implemented corrective actions').",
+    "estimated_minutes": 12
+  },
+  {
+    "id": "cmn_05",
+    "dimension": "communication",
+    "title": "Opening & Closing Confidence Drill",
+    "instructions": "Practice speaking the first 10 seconds and final 10 seconds of an interview response with clear voice projection and steady eye contact.",
+    "estimated_minutes": 8
+  },
+  {
+    "id": "cmn_06",
+    "dimension": "communication",
+    "title": "Active Listening Simulation",
+    "instructions": "Have a peer or audio prompt ask a question, pause 2 full seconds before responding, and acknowledge the question before launching into your answer.",
+    "estimated_minutes": 10
+  }
+]
+

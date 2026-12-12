@@ -1,0 +1,7 @@
+mode,turn_index,latency_ms
+ollama_off,1,14.93
+ollama_off,2,8.22
+ollama_off,3,7.84
+ollama_on_warm,1,526.18
+ollama_on_warm,2,189.37
+ollama_on_warm,3,153.35

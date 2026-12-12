@@ -1,0 +1,7 @@
+﻿metric,label,n_used,ai_vs_fac_r,ai_vs_fac_mad,ai_vs_fac_within_1pt_pct,inter_fac_pairs_n,inter_fac_r,inter_fac_mad,inter_fac_within_1pt_pct
+relevance,Relevance,18,0.8367,3.0556,0.00,54,0.7913,3.2222,33.33
+clarity,Clarity,18,0.8376,3.0000,0.00,54,0.7885,2.8148,33.33
+completeness,Completeness,18,0.8403,3.6111,0.00,54,0.9020,2.0000,46.30
+technical_accuracy,Technical Accuracy,10,0.7480,3.4000,0.00,30,0.6103,2.6667,33.33
+communication,Communication,18,0.8062,3.4259,0.00,54,0.8457,2.4444,33.33
+overall,Overall (Active Mean),18,0.8818,3.2806,0.00,54,0.9253,2.6074,31.48

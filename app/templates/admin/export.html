@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% block title %}Research & Faculty CSV Exports - Placement Officer{% endblock %}
+
+{% block content %}
+<div class="stack-lg">
+
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Research &amp; Faculty CSV Exports</h1>
+      <p class="page-subtitle">Export anonymized interview evaluations and generate blind faculty evaluation scoring sheets.</p>
+    </div>
+    <div class="badge badge-info">
+      Research Opt-In Students: <strong>{{ opted_in_count }}</strong> / {{ total_students }}
+    </div>
+  </div>
+
+  <div class="alert alert-warning">
+    <h2 style="font-size: 1rem; margin-bottom: 0.4rem;">Data Privacy &amp; Confidentiality Notice</h2>
+    <p style="margin-bottom: 0.4rem;">
+      <strong>Warning:</strong> Automated redaction replaces obvious emails, phone numbers, and register-number-like IDs, but it cannot catch personal names. Read every blind sheet before sharing and remove any identifying details manually.
+    </p>
+    <p style="margin: 0; font-size: 0.85rem;">
+      Blind faculty scoring and follow-up sheets include <strong>only currently opted-in students</strong>. Audio, video, and camera metrics are never included. All exports include UTF-8 BOM encoding and CSV formula injection mitigation.
+    </p>
+  </div>
+
+  <div class="grid-3">
+    <!-- 1. Results Export -->
+    <div class="card">
+      <h2 class="card-title">1. Anonymized Results Export</h2>
+      <p class="card-subtitle">Download all scored interview responses with AI rubric evaluations and speech metrics.</p>
+      <ul style="font-size: 0.82rem; color: var(--text-muted); padding-left: 1.2rem; margin-bottom: 1.25rem; line-height: 1.6;">
+        <li>One row per scored answer.</li>
+        <li><strong>Strict Anonymity:</strong> Replaces names and emails with stable anonymous identifiers (<code>S001</code>, <code>S002</code>, ...).</li>
+        <li>Includes session ID, mode, interview type, question ID, 5 AI scores, and voice metrics (WPM, fillers).</li>
+        <li>Formula injection protection: Text cells starting with <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, tab, or CR are single-quote prefixed.</li>
+      </ul>
+
+      <form method="GET" action="{{ url_for('admin.export_results') }}">
+        <div class="form-group">
+          <label for="res_batch_id">Filter by Batch:</label>
+          <select id="res_batch_id" name="batch_id" class="form-control">
+            <option value="">All Batches (Full Cohort)</option>
+            {% for b in batches %}
+              <option value="{{ b.id }}">{{ b.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Download Results CSV</button>
+      </form>
+    </div>
+
+    <!-- 2. Blind Faculty Scoring Sheet -->
+    <div class="card">
+      <h2 class="card-title">2. Blind Faculty Scoring Sheet</h2>
+      <p class="card-subtitle">Generate a randomized, reproducible sample of responses for human faculty evaluation.</p>
+      <ul style="font-size: 0.82rem; color: var(--text-muted); padding-left: 1.2rem; margin-bottom: 1.25rem; line-height: 1.6;">
+        <li>Opted-in students only (<code>student_code</code> <code>S001</code>, <code>interview_type</code>, <code>answer_id</code>, question, ideal points, redacted transcript).</li>
+        <li><strong>Zero AI Bias:</strong> Contains NO AI scores, NO delivery/camera metrics, NO student names or emails.</li>
+        <li>Marks <code>faculty_technical_accuracy</code> as <code>N/A</code> for HR and Behavioral rows.</li>
+        <li>Balanced, reproducible sample controlled by a fixed random seed.</li>
+      </ul>
+
+      <form method="GET" action="{{ url_for('admin.export_faculty') }}">
+        <div class="form-group">
+          <label for="fac_batch_id">Filter by Batch:</label>
+          <select id="fac_batch_id" name="batch_id" class="form-control">
+            <option value="">All Batches</option>
+            {% for b in batches %}
+              <option value="{{ b.id }}">{{ b.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="sample_size">Sample Size (max {{ max_sample_size }}):</label>
+            <input type="number" id="sample_size" name="sample_size" value="{{ default_sample_size }}" min="1" max="{{ max_sample_size }}" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="seed">Random Seed:</label>
+            <input type="number" id="seed" name="seed" value="{{ default_seed }}" class="form-control" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label style="display: flex; align-items: center; gap: 0.45rem; cursor: pointer; font-weight: normal;">
+            <input type="checkbox" name="balanced" value="1" checked style="width: auto; min-height: auto;">
+            <span>Balance sample evenly across interview types</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Generate Faculty Sheet CSV</button>
+      </form>
+    </div>
+
+    <!-- 3. Blind Follow-Up Relevance Sheet -->
+    <div class="card">
+      <h2 class="card-title">3. Blind Follow-Up Relevance Sheet</h2>
+      <p class="card-subtitle">Export opted-in students' local AI follow-up questions with parent Q&amp;A context for 1&ndash;5 relevance rating.</p>
+      <ul style="font-size: 0.82rem; color: var(--text-muted); padding-left: 1.2rem; margin-bottom: 1.25rem; line-height: 1.6;">
+        <li>Opted-in students only (<code>followup_id</code>, <code>student_code</code>, <code>interview_type</code>, parent question, redacted excerpt, follow-up question).</li>
+        <li>Blank <code>relevance_rating_1_to_5</code> column for blind faculty review.</li>
+        <li>Balanced, reproducible sampling via fixed seed.</li>
+      </ul>
+
+      <form method="GET" action="{{ url_for('admin.export_followups') }}">
+        <div class="form-group">
+          <label for="fu_batch_id">Filter by Batch:</label>
+          <select id="fu_batch_id" name="batch_id" class="form-control">
+            <option value="">All Batches</option>
+            {% for b in batches %}
+              <option value="{{ b.id }}">{{ b.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="fu_sample_size">Sample Size (max {{ max_sample_size }}):</label>
+            <input type="number" id="fu_sample_size" name="sample_size" value="{{ default_sample_size }}" min="1" max="{{ max_sample_size }}" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="fu_seed">Random Seed:</label>
+            <input type="number" id="fu_seed" name="seed" value="{{ default_seed }}" class="form-control" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" style="background-color: var(--accent);">Generate Follow-Up Sheet CSV</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CLI Guide -->
+  <div class="card" style="border-style: dashed;">
+    <h2 class="card-title">Analyzing Study Results via <code>compare_scores.py</code></h2>
+    <p class="card-subtitle">
+      Once 1 to 3 faculty members have filled in their sheets, run the offline analysis script to compute correlations, MAD, &plusmn;1 agreement, inter-rater reliability, follow-up relevance ratings, and Adaptive vs. Fixed mode summaries (saved to <code>results/study_results.md</code> and CSV tables):
+    </p>
+    <pre class="code-block-pre" style="margin-bottom: 0.5rem;"><code>python compare_scores.py results_all.csv faculty1.csv faculty2.csv --followups followups_rated.csv --out-dir results</code></pre>
+    <p class="form-hint">Add <code>--no-db</code> if running purely on offline CSV files without querying Adaptive vs. Fixed mode metrics from the app database.</p>
+  </div>
+
+</div>
+{% endblock %}

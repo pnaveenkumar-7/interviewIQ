@@ -1,0 +1,372 @@
+[
+  {
+    "text": "What is the difference between verification and validation in software testing?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "qa-basics",
+      "verification",
+      "validation"
+    ]
+  },
+  {
+    "text": "Explain the software testing life cycle and its main phases.",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "stlc"
+    ]
+  },
+  {
+    "text": "What is the difference between functional and non-functional testing?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "testing-types"
+    ]
+  },
+  {
+    "text": "What is a test case, and what are the key parts of a good one?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "test-cases"
+    ]
+  },
+  {
+    "text": "What is the difference between an error, a defect and a failure?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "defects",
+      "qa-basics"
+    ]
+  },
+  {
+    "text": "Explain the bug life cycle from the moment a bug is found until it is closed.",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "bug-lifecycle"
+    ]
+  },
+  {
+    "text": "What is the difference between smoke testing and sanity testing?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "smoke-testing",
+      "sanity-testing"
+    ]
+  },
+  {
+    "text": "What is regression testing, and why is it important after every change?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "regression-testing"
+    ]
+  },
+  {
+    "text": "What are black-box testing and white-box testing?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "black-box",
+      "white-box"
+    ]
+  },
+  {
+    "text": "What is boundary value analysis? Give an example.",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "clarity",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "boundary-value-analysis",
+      "test-design"
+    ]
+  },
+  {
+    "text": "What is equivalence partitioning, and how does it reduce the number of tests you need?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "equivalence-partitioning",
+      "test-design"
+    ]
+  },
+  {
+    "text": "What is the difference between the severity and the priority of a defect?",
+    "type": "technical",
+    "difficulty": "easy",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "severity",
+      "priority"
+    ]
+  },
+  {
+    "text": "How do you decide what to test first when you have very little time?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "relevance",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "risk-based-testing",
+      "prioritization"
+    ]
+  },
+  {
+    "text": "What is the difference between manual testing and automation testing, and when would you automate?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "relevance",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "automation",
+      "manual-testing"
+    ]
+  },
+  {
+    "text": "How does Selenium automate a web browser, and what are locators?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "selenium",
+      "locators"
+    ]
+  },
+  {
+    "text": "What is a test plan, and what does it usually contain?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "test-plan"
+    ]
+  },
+  {
+    "text": "What is API testing, and how could you test a REST API using a tool like Postman?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "api-testing",
+      "postman"
+    ]
+  },
+  {
+    "text": "What is the difference between unit, integration, system and acceptance testing?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "completeness",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "test-levels"
+    ]
+  },
+  {
+    "text": "How would you test a login page?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "relevance",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "test-scenarios",
+      "login"
+    ]
+  },
+  {
+    "text": "How would you test a simple calculator application?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "relevance",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "test-scenarios"
+    ]
+  },
+  {
+    "text": "What is exploratory testing, and when is it more useful than scripted testing?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "relevance",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "exploratory-testing"
+    ]
+  },
+  {
+    "text": "What is a test automation framework, and why use one instead of separate scripts?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "automation-framework"
+    ]
+  },
+  {
+    "text": "How do you write a good bug report so that a developer can reproduce the problem easily?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "communication",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "bug-report",
+      "communication"
+    ]
+  },
+  {
+    "text": "What is performance testing, and how do load testing and stress testing differ?",
+    "type": "technical",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": null,
+    "source": "bank",
+    "skill_tags": [
+      "performance-testing",
+      "load-testing"
+    ]
+  },
+  {
+    "text": "How would you diagnose and resolve a sudden p99 latency spike in a production software tester qa system?",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Correlate metrics, distributed traces, and slow logs\nCheck resource saturation (CPU, memory, I/O, locks)\nIsolate recent deploys or traffic pattern shifts\nApply targeted mitigation and add regression alerts",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "software_tester_qa",
+      "architecture"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "Explain a critical security or data-integrity failure mode in software tester qa systems and how to prevent it.",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "completeness",
+    "ideal_points": "Identify the concrete threat vector or race condition\nExplain blast radius and detection signals\nImplement defense-in-depth validation and least privilege\nVerify recovery with automated tests",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "software_tester_qa",
+      "architecture"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "How do you design software tester qa workflows for high availability, graceful degradation, and zero-downtime rollouts?",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "clarity",
+    "ideal_points": "Eliminate single points of failure with health checks\nUse circuit breakers, timeouts, and safe fallbacks\nDeploy backward-compatible schema and canary rollouts\nMonitor error budgets and automate rollback",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "software_tester_qa",
+      "architecture"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "What key architectural trade-offs do you evaluate when scaling a software tester qa solution by 10x?",
+    "type": "technical",
+    "difficulty": "hard",
+    "dimension_tag": "relevance",
+    "ideal_points": "Clarify read/write ratio and consistency requirements\nIdentify the primary bottleneck before optimizing\nCompare horizontal scaling, caching, and async queues\nQuantify operational complexity vs latency gains",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "software_tester_qa",
+      "architecture"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "Write a function that validates a password string against length, uppercase, digit, and special-character rules and returns failing rule names.",
+    "type": "coding",
+    "difficulty": "easy",
+    "dimension_tag": "completeness",
+    "ideal_points": "Check minimum length requirement\nVerify uppercase, digit, and symbol presence\nCollect all failing rules instead of stopping early\nReturn empty list when valid",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "validation",
+      "testing"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "Write a function that compares two API response dictionaries and returns a list of keys whose values or nested types differ.",
+    "type": "coding",
+    "difficulty": "medium",
+    "dimension_tag": "technical_accuracy",
+    "ideal_points": "Compare key sets across both dicts\nRecurse on nested dictionaries\nFlag type mismatches and value diffs\nReturn clear dot-path differences",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "api-testing",
+      "diff"
+    ],
+    "source": "bank"
+  },
+  {
+    "text": "Write a retry helper that executes a flaky test action up to max attempts with exponential backoff and raises the last error on failure.",
+    "type": "coding",
+    "difficulty": "medium",
+    "dimension_tag": "clarity",
+    "ideal_points": "Loop up to max attempts\nCatch transient exceptions and sleep with backoff\nRe-raise final exception if all attempts fail\nReturn result immediately on success",
+    "ideal_points_reviewed": false,
+    "skill_tags": [
+      "automation",
+      "resilience"
+    ],
+    "source": "bank"
+  }
+]

@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}{{ 'Edit Question' if question else 'Add Question' }} - Admin{% endblock %}
+
+{% block content %}
+<div class="stack-lg" style="max-width: 760px;">
+  <div class="page-header">
+    <h1 class="page-title">{{ 'Edit Question #' ~ question.id if question else 'Add New Question' }}</h1>
+    <a href="{{ url_for('admin.questions_list') }}" class="btn btn-outline">Back to Questions</a>
+  </div>
+
+  <div class="card">
+    <form method="POST" class="stack-md">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <div>
+        <label class="form-label" for="text">Question Text *</label>
+        <textarea id="text" name="text" rows="3" class="form-control" required>{{ form_data.get('text', question.text if question else '') }}</textarea>
+      </div>
+
+      <div class="grid-3" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem;">
+        <div>
+          <label class="form-label" for="type">Type *</label>
+          {% set sel_type = form_data.get('type', question.type if question else 'technical') %}
+          <select id="type" name="type" class="form-control" required>
+            {% for t in valid_types %}
+              <option value="{{ t }}" {% if sel_type == t %}selected{% endif %}>{{ t }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div>
+          <label class="form-label" for="difficulty">Difficulty *</label>
+          {% set sel_diff = form_data.get('difficulty', question.difficulty if question else 'medium') %}
+          <select id="difficulty" name="difficulty" class="form-control" required>
+            {% for d in valid_difficulties %}
+              <option value="{{ d }}" {% if sel_diff == d %}selected{% endif %}>{{ d }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div>
+          <label class="form-label" for="dimension_tag">Dimension *</label>
+          {% set sel_dim = form_data.get('dimension_tag', question.dimension_tag if question else 'technical_accuracy') %}
+          <select id="dimension_tag" name="dimension_tag" class="form-control" required>
+            {% for dim in valid_dimensions %}
+              <option value="{{ dim }}" {% if sel_dim == dim %}selected{% endif %}>{{ dim }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label class="form-label" for="role_slug">Target Role (optional — leave blank for Generic)</label>
+        {% set sel_role = form_data.get('role_slug', question.role_slug if question else '') %}
+        <select id="role_slug" name="role_slug" class="form-control">
+          <option value="">Generic (All / No Role)</option>
+          {% for r in roles %}
+            <option value="{{ r.slug }}" {% if sel_role == r.slug %}selected{% endif %}>{{ r.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div>
+        <label class="form-label" for="ideal_points">Ideal Answer Points (one per line)</label>
+        <textarea id="ideal_points" name="ideal_points" rows="4" class="form-control">{{ form_data.get('ideal_points', question.ideal_points if question else '') }}</textarea>
+      </div>
+
+      <label style="display: flex; align-items: center; gap: 0.5rem;">
+        {% set is_rev = form_data.get('ideal_points_reviewed', question.ideal_points_reviewed if question else True) %}
+        <input type="checkbox" name="ideal_points_reviewed" value="1" {% if is_rev %}checked{% endif %}>
+        <span>Mark ideal points as reviewed (not draft)</span>
+      </label>
+
+      <div style="display: flex; gap: 0.75rem;">
+        <button type="submit" class="btn btn-primary">{{ 'Save Changes' if question else 'Create Question' }}</button>
+        <a href="{{ url_for('admin.questions_list') }}" class="btn btn-outline">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

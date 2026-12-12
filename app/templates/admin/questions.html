@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}Question Management - Admin{% endblock %}
+
+{% block content %}
+<div class="stack-lg">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Question Bank Management</h1>
+      <p class="page-subtitle">Add, edit, filter, or disable shared interview questions (changes persist in SQLite).</p>
+    </div>
+    <a href="{{ url_for('admin.question_create') }}" class="btn btn-primary">+ Add Question</a>
+  </div>
+
+  <div class="card">
+    <form method="GET" action="{{ url_for('admin.questions_list') }}" style="display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: end;">
+      <div style="flex: 1; min-width: 180px;">
+        <label class="form-label" for="q">Search</label>
+        <input id="q" name="q" type="text" class="form-control" value="{{ search_q }}" placeholder="Search question text...">
+      </div>
+      <div>
+        <label class="form-label" for="role_slug">Role</label>
+        <select id="role_slug" name="role_slug" class="form-control">
+          <option value="">All Roles</option>
+          <option value="__generic__" {% if filter_role == '__generic__' %}selected{% endif %}>Generic (No Role)</option>
+          {% for r in roles %}
+            <option value="{{ r.slug }}" {% if filter_role == r.slug %}selected{% endif %}>{{ r.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label class="form-label" for="type">Type</label>
+        <select id="type" name="type" class="form-control">
+          <option value="">All Types</option>
+          {% for t in valid_types %}
+            <option value="{{ t }}" {% if filter_type == t %}selected{% endif %}>{{ t }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label class="form-label" for="difficulty">Difficulty</label>
+        <select id="difficulty" name="difficulty" class="form-control">
+          <option value="">All Difficulties</option>
+          {% for d in valid_difficulties %}
+            <option value="{{ d }}" {% if filter_difficulty == d %}selected{% endif %}>{{ d }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label class="form-label" for="status">Status</label>
+        <select id="status" name="status" class="form-control">
+          <option value="all" {% if filter_status == 'all' %}selected{% endif %}>All</option>
+          <option value="enabled" {% if filter_status == 'enabled' %}selected{% endif %}>Enabled</option>
+          <option value="disabled" {% if filter_status == 'disabled' %}selected{% endif %}>Disabled</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-outline">Filter</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <div style="overflow-x: auto;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Question</th>
+            <th>Role</th>
+            <th>Type</th>
+            <th>Difficulty</th>
+            <th>Dimension</th>
+            <th>Ideal Points</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for q in pagination.items %}
+          <tr>
+            <td>#{{ q.id }}</td>
+            <td style="max-width: 360px;">{{ q.text }}</td>
+            <td>{{ q.role_slug or 'Generic' }}</td>
+            <td>{{ q.type }}</td>
+            <td><span class="role-tag badge-neutral">{{ q.difficulty }}</span></td>
+            <td>{{ q.dimension_tag }}</td>
+            <td>
+              {% if q.ideal_points %}
+                {% if q.ideal_points_reviewed %}Reviewed{% else %}<em>Draft</em>{% endif %}
+              {% else %}
+                <span class="text-muted">None</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if q.is_enabled %}
+                <span class="role-tag" style="background: #dcfce7; color: #166534;">Enabled</span>
+              {% else %}
+                <span class="role-tag" style="background: #fee2e2; color: #991b1b;">Disabled</span>
+              {% endif %}
+            </td>
+            <td style="white-space: nowrap;">
+              <a href="{{ url_for('admin.question_edit', question_id=q.id) }}" class="btn btn-outline btn-sm">Edit</a>
+              <form method="POST" action="{{ url_for('admin.question_toggle', question_id=q.id) }}" style="display: inline;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-outline btn-sm">
+                  {% if q.is_enabled %}Disable{% else %}Enable{% endif %}
+                </button>
+              </form>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="9" class="text-muted" style="text-align: center;">No questions match these filters.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if pagination.pages > 1 %}
+      <div style="display: flex; justify-content: space-between; margin-top: 1rem;">
+        <span>Page {{ pagination.page }} of {{ pagination.pages }} ({{ pagination.total }} total)</span>
+        <div style="display: flex; gap: 0.5rem;">
+          {% if pagination.has_prev %}
+            <a class="btn btn-outline btn-sm" href="{{ url_for('admin.questions_list', page=pagination.prev_num, q=search_q, role_slug=filter_role, type=filter_type, difficulty=filter_difficulty, status=filter_status) }}">Previous</a>
+          {% endif %}
+          {% if pagination.has_next %}
+            <a class="btn btn-outline btn-sm" href="{{ url_for('admin.questions_list', page=pagination.next_num, q=search_q, role_slug=filter_role, type=filter_type, difficulty=filter_difficulty, status=filter_status) }}">Next</a>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+
+  {% if recent_logs %}
+  <div class="card">
+    <h2 class="section-title">Recent Question Changes (Audit Log)</h2>
+    <ul style="font-size: 0.85rem; margin: 0; padding-left: 1.2rem;">
+      {% for log in recent_logs %}
+        <li>
+          <strong>#{{ log.question_id }}</strong> — {{ log.action }} by
+          {{ log.admin_user.email if log.admin_user else 'Admin' }}
+          at {{ log.created_at.strftime('%Y-%m-%d %H:%M') if log.created_at else '' }}
+          {% if log.changes_json %}<span class="text-muted">({{ log.changes_json }})</span>{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
