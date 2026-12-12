@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use InterviewIQ in academic work, please cite it using the metadata below."
+type: software
+title: "InterviewIQ: Adaptive AI Mock Interview System with Rubric Scoring and Feedback-Only Delivery Telemetry"
+version: "v1.0-study"
+date-released: "2026-12-12"
+license: MIT
+repository-code: "https://github.com/pnaveenkumar-7/interviewiq"
+keywords:
+  - mock interview
+  - adaptive assessment
+  - rubric scoring
+  - Flask
+  - Gemini API
+  - speech recognition
+authors:
+  - family-names: "P"
+    given-names: "Naveen Kumar"
+    affiliation: "Sri Krishna Arts and Science College"
+
+# -----------------------------------------------------------------------------
+# PLACEHOLDER: add the published paper details after publication.
+# Uncomment and fill in the real values; do not invent a DOI or URL.
+#
+# preferred-citation:
+#   type: article
+#   title: "REPLACE WITH PAPER TITLE"
+#   authors:
+#     - family-names: "P"
+#       given-names: "Naveen Kumar"
+#   year: 2026
+#   journal: "REPLACE WITH JOURNAL OR CONFERENCE NAME"
+#   doi: "REPLACE-WITH-REAL-DOI"
+#   url: "REPLACE-WITH-REAL-PAPER-URL"
+# -----------------------------------------------------------------------------
