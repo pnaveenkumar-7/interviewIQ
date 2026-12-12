@@ -179,3 +179,5 @@ class Config:
 
     # Optional local screen + microphone recording for faculty review (off by default)
     STUDY_RECORDING_ENABLED = os.environ.get("STUDY_RECORDING_ENABLED", "false").strip().lower() in ("true", "1", "yes")
+    # Per-recording upload cap (bytes); default 100 MB
+    STUDY_RECORDING_MAX_BYTES = int(os.environ.get("STUDY_RECORDING_MAX_BYTES", str(100 * 1024 * 1024)))

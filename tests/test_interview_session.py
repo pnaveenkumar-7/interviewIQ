@@ -646,6 +646,101 @@ def test_study_recording_upload_disabled_and_enabled(client, seeded_db, tmp_path
     seeded_db.config["STUDY_RECORDING_ENABLED"] = False
 
 
+def test_study_recording_validates_fields_and_content_type(client, seeded_db, tmp_path):
+    """question_number must be 'full' or digits; uploads must be video/webm."""
+    import io
+    import re
+
+    create_and_login_user(client, seeded_db, name="Rec Valid", email="recvalid@test.com")
+    res = client.get("/interview/start")
+    token = extract_csrf_token(res)
+    start_res = client.post("/interview/start", data={
+        "csrf_token": token,
+        "interview_type": "technical",
+        "num_questions": "3",
+    })
+    sid = int(start_res.headers["Location"].rstrip("/").split("/")[-1])
+    tok = extract_csrf_token(client.get(f"/interview/session/{sid}"))
+
+    seeded_db.config["STUDY_RECORDING_ENABLED"] = True
+    seeded_db.instance_path = str(tmp_path)
+    try:
+        # Path-traversal and junk question numbers must be rejected, not rewritten.
+        for bad_q in ("../evil", "..\\evil", "1;2", "1/2", "q1", "-1", ""):
+            resp = client.post(f"/interview/session/{sid}/recording", data={
+                "csrf_token": tok,
+                "question_number": bad_q,
+                "recording": (io.BytesIO(b"webmbytes"), "q1.webm", "video/webm"),
+            }, content_type="multipart/form-data")
+            assert resp.status_code == 400, f"question_number={bad_q!r} was accepted"
+
+        resp = client.post(f"/interview/session/{sid}/recording", data={
+            "csrf_token": tok,
+            "question_number": "1",
+            "recording": (io.BytesIO(b"not a webm"), "notes.txt", "text/plain"),
+        }, content_type="multipart/form-data")
+        assert resp.status_code == 415
+
+        resp = client.post(f"/interview/session/{sid}/recording", data={
+            "csrf_token": tok,
+            "question_number": "1",
+            "recording": (io.BytesIO(b""), "empty.webm", "video/webm"),
+        }, content_type="multipart/form-data")
+        assert resp.status_code == 400
+
+        for q_num, pattern in (("full", rf"session_{sid}_qfull_\d+\.webm"),
+                               ("12", rf"session_{sid}_q12_\d+\.webm")):
+            resp = client.post(f"/interview/session/{sid}/recording", data={
+                "csrf_token": tok,
+                "question_number": q_num,
+                "recording": (io.BytesIO(b"webmbytes"), "clip.webm", "video/webm"),
+            }, content_type="multipart/form-data")
+            assert resp.status_code == 200
+            name = resp.get_json()["filename"]
+            assert re.fullmatch(pattern, name)
+            assert (tmp_path / "recordings" / name).read_bytes() == b"webmbytes"
+
+        # Only the two valid uploads exist, all inside the recordings directory.
+        names = sorted(p.name for p in (tmp_path / "recordings").iterdir())
+        assert len(names) == 2
+        assert all(p.parent == tmp_path / "recordings" for p in (tmp_path / "recordings").iterdir())
+    finally:
+        seeded_db.config["STUDY_RECORDING_ENABLED"] = False
+
+
+def test_study_recording_enforces_size_limit(client, seeded_db, tmp_path):
+    """Oversized recordings are rejected and leave no file behind."""
+    import io
+
+    create_and_login_user(client, seeded_db, name="Rec Size", email="recsize@test.com")
+    res = client.get("/interview/start")
+    token = extract_csrf_token(res)
+    start_res = client.post("/interview/start", data={
+        "csrf_token": token,
+        "interview_type": "technical",
+        "num_questions": "3",
+    })
+    sid = int(start_res.headers["Location"].rstrip("/").split("/")[-1])
+    tok = extract_csrf_token(client.get(f"/interview/session/{sid}"))
+
+    seeded_db.config["STUDY_RECORDING_ENABLED"] = True
+    seeded_db.config["STUDY_RECORDING_MAX_BYTES"] = 10
+    seeded_db.instance_path = str(tmp_path)
+    try:
+        resp = client.post(f"/interview/session/{sid}/recording", data={
+            "csrf_token": tok,
+            "question_number": "1",
+            "recording": (io.BytesIO(b"x" * 50), "big.webm", "video/webm"),
+        }, content_type="multipart/form-data")
+        assert resp.status_code == 413
+
+        rec_dir = tmp_path / "recordings"
+        assert not rec_dir.exists() or not any(rec_dir.iterdir())
+    finally:
+        seeded_db.config["STUDY_RECORDING_ENABLED"] = False
+        seeded_db.config["STUDY_RECORDING_MAX_BYTES"] = 100 * 1024 * 1024
+
+
 def test_record_shell_renders_once_and_embeds_session(client, seeded_db):
     """When STUDY_RECORDING_ENABLED=True, top-level GET renders record_shell; embedded=1 renders session."""
     create_and_login_user(client, seeded_db, name="Shell Student", email="shell@test.com")

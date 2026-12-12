@@ -1032,14 +1032,58 @@ def upload_study_recording(session_id):
     if not media_file:
         return jsonify({"ok": False, "error": "Missing recording file."}), 400
 
-    q_num = request.form.get("question_number", "0").strip()
-    safe_q = "full" if q_num == "full" else ("".join(ch for ch in q_num if ch.isdigit()) or "0")
+    # Only "full" or a short digit-only question number may reach the filename.
+    # Anything else is rejected rather than silently rewritten, so the stored
+    # name is always session_<int>_q<full|digits>_<int>.webm.
+    q_num = (request.form.get("question_number") or "").strip()
+    if q_num != "full" and not (q_num.isdigit() and len(q_num) <= 3):
+        return jsonify({"ok": False, "error": "Invalid question number."}), 400
+    safe_q = q_num
+
+    content_type = (media_file.mimetype or "").split(";")[0].strip().lower()
+    if content_type != "video/webm":
+        return jsonify({"ok": False, "error": "Recording must be a video/webm file."}), 415
+
+    max_bytes = int(
+        current_app.config.get("STUDY_RECORDING_MAX_BYTES", 100 * 1024 * 1024)
+    )
+    if request.content_length and request.content_length > max_bytes:
+        return jsonify({"ok": False, "error": "Recording exceeds the upload size limit."}), 413
+
     ts = int(time.time())
     rec_dir = os.path.join(current_app.instance_path, "recordings")
     os.makedirs(rec_dir, exist_ok=True)
     filename = f"session_{session_id}_q{safe_q}_{ts}.webm"
     out_path = os.path.join(rec_dir, filename)
-    media_file.save(out_path)
+
+    # Defence in depth: never write outside the recordings directory.
+    if os.path.dirname(os.path.abspath(out_path)) != os.path.abspath(rec_dir):
+        return jsonify({"ok": False, "error": "Invalid recording path."}), 400
+
+    written = 0
+    too_large = False
+    with open(out_path, "wb") as out_file:
+        while True:
+            chunk = media_file.stream.read(1024 * 1024)
+            if not chunk:
+                break
+            written += len(chunk)
+            if written > max_bytes:
+                too_large = True
+                break
+            out_file.write(chunk)
+    if too_large:
+        try:
+            os.remove(out_path)
+        except OSError:
+            pass
+        return jsonify({"ok": False, "error": "Recording exceeds the upload size limit."}), 413
+    if written == 0:
+        try:
+            os.remove(out_path)
+        except OSError:
+            pass
+        return jsonify({"ok": False, "error": "Empty recording file."}), 400
     return jsonify({"ok": True, "filename": filename}), 200
 
 
