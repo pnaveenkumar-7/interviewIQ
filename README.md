@@ -41,9 +41,12 @@ collects typed or spoken responses, and evaluates them with a five-dimension
 rubric. Faculty and placement officers get batch-level analytics, progress
 tracking, placement-drive management, and CSV exports.
 
-Camera and audio analysis is **feedback-only**: it never changes a score. Raw
-audio and video stay in the browser; only text transcripts and derived metrics
-are sent to the server.
+Camera and audio analysis is **feedback-only**: it never changes a score. In
+the default configuration, raw audio and video never leave the browser; only
+text transcripts and derived metrics are sent to the server. The one exception
+is the opt-in study recorder (`STUDY_RECORDING_ENABLED`, off by default), which
+uploads a WebM screen-plus-microphone recording to the server for faculty
+review. See [Privacy notice](#privacy-notice).
 
 ## Features
 
@@ -259,9 +262,17 @@ camera preview. See `docs/screenshots/README.md`.
 
 ## Privacy notice
 
-- **Raw audio and video stay in the browser.** Speech recognition is provided by
-  the Web Speech API; MediaPipe face/pose analysis runs on-device. InterviewIQ
-  does not upload or store raw camera frames or microphone audio.
+- **Raw audio and video stay in the browser by default.** Speech recognition
+  uses the Web Speech API and MediaPipe face/pose analysis runs on-device, so
+  no camera frames or microphone audio are uploaded in the default
+  configuration. The single exception is the optional study recorder: with
+  `STUDY_RECORDING_ENABLED=true`, the browser asks the student to share the
+  entire screen plus audio, and one WebM recording per interview is uploaded
+  and stored under `<instance>/recordings/` for faculty review. It is off by
+  default and starts only after an explicit "Allow Screen + Audio Recording &
+  Start" click, but it has no stored consent record, no automatic retention
+  limit, and is not removed by in-app account deletion — deployers must add
+  consent, retention, and deletion controls before enabling it.
 - **Transcripts leave the machine when Gemini is configured.** Answer text,
   question text, and rubric context are sent to the Google Gemini API for
   evaluation, subject to Google's terms and data-handling policies. Deployers
@@ -271,6 +282,8 @@ camera preview. See `docs/screenshots/README.md`.
 - **Stored data.** The SQLite database stores accounts, transcripts, scores,
   consent records, and derived metrics. Face templates, when enabled, are
   encrypted with `FACE_ENCRYPTION_KEY`. Resume text is processed for feedback.
+  Interview recordings are written to disk only when the optional study
+  recorder is enabled.
 - **Deployer responsibility.** Institutions deploying InterviewIQ are responsible
   for student consent, age/guardian requirements, retention periods, access
   control, secure backups, and compliance with local data-protection law

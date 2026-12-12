@@ -153,9 +153,11 @@ def test_privacy_page_accessible_without_login_and_content(client, app):
     assert "words per minute" in html
     assert "filler word counts" in html
 
-    # 2. Audio & optional camera never recorded/stored
-    assert "This application never records, uploads, or stores your audio." in html
-    assert "No video is ever recorded, stored, or uploaded either." in html
+    # 2. Audio & optional camera: never recorded by default, optional study
+    #    recorder is the single, explicitly disclosed exception.
+    assert "By default, this application does not record, upload, or store your" in html
+    assert "One optional feature is the exception" in html
+    assert "study recorder" in html
     assert "Camera use is completely optional" in html
     assert "Web Speech API" in html
 
