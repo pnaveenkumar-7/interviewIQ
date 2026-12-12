@@ -6,7 +6,7 @@ evaluation, voice/text answering, and feedback-only delivery telemetry in a
 single Flask application.
 
 > **Status:** `v1.0-study` — the frozen version cited in the accompanying IEEE
-> paper. Paper title, DOI, and URL: **[PLACEHOLDER — add after publication]**.
+> paper. **Paper:** An IEEE-format system paper describing this release is under preparation. A link will be added here once it is available.
 > Some in-app strings still use the original working title “Adaptive AI Mock
 > Interview Coach”.
 
