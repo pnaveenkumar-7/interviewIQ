@@ -1,0 +1,26 @@
+# Gitleaks configuration for InterviewIQ.
+#
+# This repository contains no real credentials. The allowlists below are
+# deliberately narrow: they cover only clearly fake values used in unit-test
+# fixtures and an empty placeholder in the example environment file. Do not
+# add broad path-based exceptions here.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Fake passwords used only in auth unit-test fixtures"
+condition = "AND"
+paths = ['''tests/test_auth\.py$''']
+regexTarget = "line"
+regexes = [
+  '''StudentPass123''',
+  '''CorrectPass123''',
+]
+
+[[allowlists]]
+description = "Empty FACE_ENCRYPTION_KEY placeholder in the example env file"
+condition = "AND"
+paths = ['''\.env\.example$''']
+regexTarget = "match"
+regexes = ['''FACE_ENCRYPTION_KEY=\s*FACE_MATCH_THRESHOLD=0\.363''']
